@@ -31,20 +31,20 @@ jobs:
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: client/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Instalar dependencias
         run: npm ci
@@ -59,7 +59,7 @@ jobs:
         working-directory: client/android
 
       - name: Guardar APK de prueba
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: PasalO-android-prueba
           path: client/android/app/build/outputs/apk/debug/app-debug.apk
@@ -81,7 +81,7 @@ jobs:
 
       - name: Guardar APK y AAB firmados
         if: env.HAS_KEYSTORE == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: PasalO-android-google-play
           path: |
@@ -92,13 +92,16 @@ jobs:
   ios:
     name: iPhone (compila)
     runs-on: macos-15
+    # Los servidores Mac de GitHub a veces no tienen capacidad y el trabajo queda cancelado.
+    # Es solo un chequeo: que no marque como fallida toda la ejecución.
+    continue-on-error: true
     defaults:
       run:
         working-directory: client
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -120,7 +123,7 @@ jobs:
         working-directory: client/ios/App
 
       - name: Guardar la app compilada (sin firma, para referencia)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: PasalO-ios-sin-firma
           path: ${{ runner.temp }}/DerivedData/Build/Products/Release-iphoneos/App.app
