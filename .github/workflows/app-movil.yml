@@ -83,10 +83,15 @@ jobs:
           KPASS=$(printf '%s' "$KEY_PASS" | tr -d '\r\n' | sed 's/^ *//;s/ *$//')
           ALIAS=$(printf '%s' "$KS_ALIAS" | tr -d ' \t\r\n')
           echo "Keystore: $(wc -c < "$KS") bytes, alias '$ALIAS', contraseña de ${#PASS} caracteres"
-          if ! keytool -list -keystore "$KS" -storepass "$PASS" -alias "$ALIAS" > /dev/null 2> "$RUNNER_TEMP/keytool.err"; then
-            echo "::error title=Keystore::keytool no pudo abrir el keystore o el alias: $(tr '\n' ' ' < "$RUNNER_TEMP/keytool.err" | cut -c1-400)"
+          OUT=$(keytool -list -keystore "$KS" -storepass "$PASS" 2>&1) || {
+            echo "::error title=Keystore::No se pudo abrir el keystore ($(wc -c < "$KS") bytes, contraseña de ${#PASS} caracteres): $(printf '%s' "$OUT" | tr '\n' ' ' | cut -c1-400)"
+            exit 1
+          }
+          if ! printf '%s\n' "$OUT" | grep -qi "^$ALIAS,"; then
+            echo "::error title=Keystore::El alias '$ALIAS' no está en el keystore. Entradas: $(printf '%s\n' "$OUT" | grep -iE 'PrivateKeyEntry|trustedCertEntry' | cut -d, -f1 | tr '\n' ' ')"
             exit 1
           fi
+          echo "::notice title=Keystore::OK: $(wc -c < "$KS") bytes, alias '$ALIAS', contraseña de ${#PASS} caracteres"
           {
             echo "PASALO_KEYSTORE_FILE=$KS"
             echo "PASALO_KEYSTORE_PASSWORD=$PASS"
