@@ -26,7 +26,48 @@ La app le pide todo al sitio publicado, `https://pasalo.kazflow.com` (constante 
 
 Los pasos concretos para compilar en una Mac están en [MAC.md](MAC.md).
 
-## Compilar
+## Compilar en la nube, sin instalar nada (GitHub)
+
+Cada vez que se sube un cambio de `client/` a GitHub, el flujo **App móvil**
+(`.github/workflows/app-movil.yml`) compila la app en los servidores de GitHub.
+Es gratis porque el repositorio es público.
+
+1. Entrá a <https://github.com/jeshiriquelme02-collab/JESSICA-RIQUELME/actions>.
+2. A la izquierda, **App móvil**. Para lanzarlo a mano: botón **Run workflow** → **Run workflow**.
+3. Tarda unos 10 minutos. Cuando aparece la tilde verde, abrí la ejecución y bajá, en **Artifacts**:
+   - **PasalO-android-prueba**: un `.zip` con `app-debug.apk`. Pasalo a un celular Android
+     (WhatsApp, cable, Drive), tocalo y aceptá "instalar de orígenes desconocidos". Sirve para probar
+     con amigos y para las capturas de pantalla. **No sirve para Google Play.**
+   - **PasalO-android-google-play** (solo si cargaste el keystore, ver abajo): `app-release.aab`
+     para subir a Google Play y `app-release.apk` firmado para compartir.
+   - **PasalO-ios-sin-firma**: confirma que el proyecto de iPhone compila. No se puede instalar:
+     para el iPhone hace falta la cuenta Apple Developer (abajo).
+
+### Keystore para Google Play (una sola vez)
+
+Google exige que la app esté firmada con una clave tuya. Hay que crear un **keystore** (un archivo
+con contraseña) y cargarlo en GitHub → repositorio → **Settings → Secrets and variables → Actions**
+→ **New repository secret**, cuatro veces:
+
+| Nombre del secreto | Qué va |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | El archivo del keystore convertido a texto (base64) |
+| `ANDROID_KEYSTORE_PASSWORD` | La contraseña del keystore |
+| `ANDROID_KEY_ALIAS` | El nombre de la clave dentro del keystore (por ejemplo `pasalo`) |
+| `ANDROID_KEY_PASSWORD` | La contraseña de la clave (puede ser la misma) |
+
+**Guardá el archivo del keystore y las contraseñas en un lugar seguro (no en el repositorio): si se
+pierden, no se puede actualizar la app en Google Play nunca más.** Si querés, pedile a Claude que cree
+el keystore y te diga qué pegar en cada secreto.
+
+### iPhone
+
+Para que la app corra en un iPhone (TestFlight o App Store) hace falta **Apple Developer Program
+(USD 99/año)** y firmarla con los certificados de esa cuenta: desde una Mac con Xcode siguiendo
+[MAC.md](MAC.md), o desde la nube con un servicio como Codemagic. Sin la cuenta de Apple no hay
+forma de instalarla en un iPhone.
+
+## Compilar en tu computadora
 
 ```bash
 cd client
@@ -76,6 +117,6 @@ Tenelo listo antes de empezar, se tarda más en esto que en compilar:
 
 ## Después de publicar
 
-- Cada cambio en la web que quieras en la app: `npm run app:sync`, subir versión y volver a enviar.
+- Cada cambio en la web que quieras en la app: subir el cambio a GitHub (el flujo **App móvil** compila solo), subir `versionCode`/`versionName` y volver a enviar a las tiendas.
 - Las actualizaciones de la web (servidor) no necesitan reenviar la app, salvo que cambie el frontend.
 - Guardá el keystore de Android y la cuenta Apple en un lugar seguro, con las contraseñas.

@@ -1,0 +1,127 @@
+# Compila la app de celular de PasalO en la nube de GitHub (gratis en un repositorio público).
+#
+# - Android: genera siempre un APK de prueba (se instala directo en un celular Android).
+#   Si en Settings → Secrets están cargados los datos del keystore, genera además el
+#   APK y el AAB firmados, que son los que se suben a Google Play.
+# - iPhone: comprueba que el proyecto de Xcode compila. Para instalarlo en un iPhone o
+#   subirlo a la App Store hace falta la cuenta Apple Developer (ver MAC.md y STORES.md).
+#
+# Los archivos quedan en la pestaña Actions → la ejecución → "Artifacts".
+
+name: App móvil
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - '.github/workflows/app-movil.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android (APK y AAB)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar la web y copiarla al proyecto Android
+        run: npm run app:sync
+
+      - name: APK de prueba (debug)
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+        working-directory: client/android
+
+      - name: Guardar APK de prueba
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasalO-android-prueba
+          path: client/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Preparar el keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/pasalo.keystore"
+
+      - name: APK y AAB firmados (para Google Play)
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          PASALO_KEYSTORE_FILE: ${{ runner.temp }}/pasalo.keystore
+          PASALO_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          PASALO_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          PASALO_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
+        working-directory: client/android
+
+      - name: Guardar APK y AAB firmados
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasalO-android-google-play
+          path: |
+            client/android/app/build/outputs/apk/release/app-release.apk
+            client/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+  ios:
+    name: iPhone (compila)
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar la web y copiarla al proyecto iOS
+        run: npm run app:sync
+
+      - name: Compilar con Xcode (sin firma)
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+        working-directory: client/ios/App
+
+      - name: Guardar la app compilada (sin firma, para referencia)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasalO-ios-sin-firma
+          path: ${{ runner.temp }}/DerivedData/Build/Products/Release-iphoneos/App.app
+          if-no-files-found: warn

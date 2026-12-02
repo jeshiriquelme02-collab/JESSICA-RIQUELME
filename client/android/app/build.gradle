@@ -16,10 +16,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Firma para Google Play. Los datos del keystore llegan por variables de entorno:
+    // los carga .github/workflows/app-movil.yml desde los Secrets del repositorio.
+    // Sin keystore, la versión release queda sin firmar (y el APK de prueba usa la firma debug).
+    def keystoreFile = System.getenv('PASALO_KEYSTORE_FILE')
+    def hasKeystore = keystoreFile && file(keystoreFile).exists()
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile file(keystoreFile)
+                storePassword System.getenv('PASALO_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('PASALO_KEY_ALIAS')
+                keyPassword System.getenv('PASALO_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (hasKeystore) signingConfig signingConfigs.release
         }
     }
 }

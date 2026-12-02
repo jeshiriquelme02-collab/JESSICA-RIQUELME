@@ -90,7 +90,7 @@ Para agregar ciudades o categorías, editá `server/constants.js`.
 
 ## App para celular (Google Play y App Store)
 
-La misma web se empaqueta con Capacitor. Los proyectos nativos están en `client/android/` y `client/ios/`. Cómo compilar en la Mac: [MAC.md](MAC.md). Requisitos de las tiendas y costos: [STORES.md](STORES.md).
+La misma web se empaqueta con Capacitor. Los proyectos nativos están en `client/android/` y `client/ios/`. GitHub los compila solo en cada cambio (flujo **App móvil** en la pestaña Actions): el APK de prueba para Android se baja de ahí. Cómo bajarlo, firmar para Google Play y qué hace falta para el iPhone: [STORES.md](STORES.md). Cómo compilar en una Mac: [MAC.md](MAC.md).
 
 ## Publicarlo en internet
 
