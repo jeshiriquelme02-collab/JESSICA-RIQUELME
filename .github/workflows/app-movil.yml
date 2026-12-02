@@ -65,18 +65,44 @@ jobs:
           path: client/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Preparar el keystore
+      - name: Preparar y comprobar el keystore
         if: env.HAS_KEYSTORE == 'true'
-        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/pasalo.keystore"
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/pasalo.keystore"
+          # Se toleran espacios o saltos de línea pegados por error en los secrets
+          if ! printf '%s' "$KS_B64" | tr -d ' \t\r\n' | base64 -d > "$KS" 2>/dev/null; then
+            echo "::error title=Keystore::El secret ANDROID_KEYSTORE_BASE64 no es un base64 válido: volver a copiar todo el archivo pasalo-upload.keystore.base64.txt"
+            exit 1
+          fi
+          PASS=$(printf '%s' "$KS_PASS" | tr -d '\r\n' | sed 's/^ *//;s/ *$//')
+          KPASS=$(printf '%s' "$KEY_PASS" | tr -d '\r\n' | sed 's/^ *//;s/ *$//')
+          ALIAS=$(printf '%s' "$KS_ALIAS" | tr -d ' \t\r\n')
+          echo "Keystore: $(wc -c < "$KS") bytes, alias '$ALIAS', contraseña de ${#PASS} caracteres"
+          if ! keytool -list -keystore "$KS" -storepass "$PASS" -alias "$ALIAS" > /dev/null 2> "$RUNNER_TEMP/keytool.err"; then
+            echo "::error title=Keystore::keytool no pudo abrir el keystore o el alias: $(tr '\n' ' ' < "$RUNNER_TEMP/keytool.err" | cut -c1-400)"
+            exit 1
+          fi
+          {
+            echo "PASALO_KEYSTORE_FILE=$KS"
+            echo "PASALO_KEYSTORE_PASSWORD=$PASS"
+            echo "PASALO_KEY_ALIAS=$ALIAS"
+            echo "PASALO_KEY_PASSWORD=$KPASS"
+          } >> "$GITHUB_ENV"
 
       - name: APK y AAB firmados (para Google Play)
         if: env.HAS_KEYSTORE == 'true'
-        env:
-          PASALO_KEYSTORE_FILE: ${{ runner.temp }}/pasalo.keystore
-          PASALO_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          PASALO_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          PASALO_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease bundleRelease --no-daemon
+        run: |
+          set -o pipefail
+          if ! ./gradlew assembleRelease bundleRelease --no-daemon 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then
+            MSG=$(grep -A8 -m1 'What went wrong' "$RUNNER_TEMP/gradle.log" | tr '\n' ' ' | cut -c1-900)
+            echo "::error title=Gradle::${MSG:-fallo sin mensaje 'What went wrong'}"
+            exit 1
+          fi
         working-directory: client/android
 
       - name: Guardar APK y AAB firmados
