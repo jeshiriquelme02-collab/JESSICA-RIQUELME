@@ -123,8 +123,9 @@ jobs:
   ios:
     name: iPhone (compila)
     runs-on: macos-15
-    # Los servidores Mac de GitHub a veces no tienen capacidad y el trabajo queda cancelado.
-    # Es solo un chequeo: que no marque como fallida toda la ejecución.
+    # Solo cuando se lanza a mano (Actions → App móvil → Run workflow): los servidores Mac de
+    # GitHub suelen estar saturados y el trabajo queda cancelado, y es solo un chequeo.
+    if: github.event_name == 'workflow_dispatch'
     continue-on-error: true
     defaults:
       run:
