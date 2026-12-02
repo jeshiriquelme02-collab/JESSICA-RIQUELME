@@ -109,7 +109,7 @@ Tenelo listo antes de empezar, se tarda más en esto que en compilar:
 - **Ícono**: 512×512 (Google) y 1024×1024 (Apple). Ya están en `client/resources/icon-only.png`.
 - **Gráfico destacado** (solo Google): 1024×500. Hacelo con la frutilla y el eslogan.
 - **Categoría**: Compras. **Clasificación de edad**: completar el cuestionario; sale "Todos" / 4+ (hay contenido generado por usuarios, hay que declararlo).
-- **Política de privacidad**: la URL pública, `https://pasalo.com.py/privacidad`.
+- **Política de privacidad**: la URL pública, `https://pasalo.kazflow.com/privacidad` (cuando exista el dominio propio, `https://pasalo.com.py/privacidad`).
 - **Correo de soporte** y, en Apple, un teléfono de contacto.
 - **Formulario de datos** (Google "Seguridad de los datos", Apple "Privacidad de la app"): declarar que se recogen nombre, email, teléfono (opcional), fotos y mensajes; que se usan para el funcionamiento de la app; que no se comparten con terceros ni se usan para publicidad; que el usuario puede pedir su borrado.
 - **Cuenta de prueba** para los revisores: creá una cuenta demo con publicaciones y poné el email y la contraseña en las notas de revisión.
