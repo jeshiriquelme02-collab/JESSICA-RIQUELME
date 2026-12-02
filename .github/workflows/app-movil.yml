@@ -1,8 +1,8 @@
 # Compila la app de celular de PasalO en la nube de GitHub (gratis en un repositorio público).
 #
 # - Android: genera siempre un APK de prueba (se instala directo en un celular Android).
-#   Si en Settings → Secrets están cargados los datos del keystore, genera además el
-#   APK y el AAB firmados, que son los que se suben a Google Play.
+#   Si en Settings → Secrets están cargados los datos del keystore, primero los comprueba
+#   (keytool) y después genera el APK y el AAB firmados, que son los que se suben a Google Play.
 # - iPhone: comprueba que el proyecto de Xcode compila. Para instalarlo en un iPhone o
 #   subirlo a la App Store hace falta la cuenta Apple Developer (ver MAC.md y STORES.md).
 #
