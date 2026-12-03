@@ -12,7 +12,8 @@
     "build": "npm run build --prefix client -- --outDir ../dist --emptyOutDir",
     "start": "node server/index.js",
     "seed": "node server/seed.js",
-    "publicar": "node scripts/publicar.mjs"
+    "publicar": "node scripts/publicar.mjs",
+    "probar": "node scripts/probar.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

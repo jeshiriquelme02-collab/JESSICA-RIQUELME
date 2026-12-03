@@ -53,6 +53,10 @@ sh(npm, ['audit', '--audit-level=high']);
 step('Compilando la interfaz (npm run build)');
 sh(npm, ['run', 'build']);
 
+// 3b. Prueba automática en una copia temporal: si algo no funciona, no se publica
+step('Probando el servidor (npm run probar)');
+sh(npm, ['run', 'probar']);
+
 // 4. Empaquetar: sin node_modules, sin .git, sin base de datos ni fotos locales
 step('Creando pasalo.tar.gz');
 fs.rmSync(ARCHIVE, { force: true });
