@@ -800,11 +800,25 @@ if (DIST) {
     })
   );
 
-  // Vista previa (Open Graph) cuando se comparte un artículo en WhatsApp, Facebook, etc.
+  // Vista previa (Open Graph) cuando se comparte un enlace en WhatsApp, Facebook, etc.
+  // Para el sitio en general: la imagen con el logo y el lema.
+  const siteTags = [
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="PasalO" />`,
+    `<meta property="og:title" content="PasalO · Lo que ya no usás, hacelo plata" />`,
+    `<meta property="og:description" content="Comprá y vendé usado en Paraguay. Publicás gratis en un minuto y la plata es toda tuya: sin comisión." />`,
+    `<meta property="og:image" content="${PUBLIC_URL}/icons/compartir.jpg" />`,
+    `<meta property="og:image:width" content="1024" />`,
+    `<meta property="og:image:height" content="500" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+  ].join('\n    ');
+  const siteHtml = indexHtml.replace('</head>', `    ${siteTags}\n  </head>`);
+
+  // Para un artículo: su título, precio y primera foto.
   app.get('/articulo/:id', async (req, res) => {
     const id = parseInt(req.params.id, 10);
     const item = id > 0 ? await get('SELECT id, title, price, description FROM items WHERE id = ?', [id]) : null;
-    if (!item) return sendIndex(res);
+    if (!item) return sendIndex(res, siteHtml);
     const cover = await get('SELECT filename FROM item_photos WHERE item_id = ? ORDER BY position LIMIT 1', [id]);
     const base = PUBLIC_URL || `${req.protocol}://${req.get('host')}`;
     const image = cover ? photoUrl(cover.filename) : null;
@@ -826,7 +840,7 @@ if (DIST) {
   // Cualquier otra dirección devuelve index.html: React Router decide qué mostrar
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-    sendIndex(res);
+    sendIndex(res, siteHtml);
   });
 }
 

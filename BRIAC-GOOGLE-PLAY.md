@@ -5,9 +5,9 @@ avec le compte développeur Google Play **Kazflow**. Voici ce qu'il te reste à 
 
 ## 1. Récupérer le fichier à publier
 
-GitHub compile l'app à chaque push sur `main` (workflow « App móvil »). La dernière exécution réussie :
+GitHub compile l'app à chaque push sur `main` (workflow « App móvil »). Prendre l'exécution réussie (coche verte) la plus récente :
 
-<https://github.com/jeshiriquelme02-collab/JESSICA-RIQUELME/actions/runs/46930067939>
+<https://github.com/jeshiriquelme02-collab/JESSICA-RIQUELME/actions/workflows/app-movil.yml>
 
 Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte) :
 
@@ -16,7 +16,12 @@ Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte)
 | `PasalO-android-google-play` | `app-release.aab` + `app-release.apk` (signés) | **Le `.aab` est le fichier à envoyer sur Play Console** ; l'`.apk` sert à installer directement sur un téléphone |
 | `PasalO-android-prueba` | `app-debug.apk` | Build de test, signature debug, pas pour le store |
 
-Version actuelle : `versionCode 1`, `versionName "1.0"` (`client/android/app/build.gradle`).
+Version actuelle : `versionCode 3`, `versionName "1.2"` (`client/android/app/build.gradle`). Si une version
+précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.2.
+
+Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
+toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
+annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2).
 Pour une nouvelle version : incrémenter `versionCode`, pousser, et reprendre l'artifact.
 
 ## 2. Clé de signature (keystore)
@@ -42,8 +47,10 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
    - Description longue : marketplace d'occasion au Paraguay ; photos, prix en guaraníes, paiement en main propre,
      sans commission, chat et WhatsApp avec le vendeur, favoris, échanges acceptés.
    - Icône 512×512 : `client/resources/icon-only.png`
-   - Graphique de présentation 1024×500 : à faire (fraise + slogan), Jessica peut le préparer.
-   - Captures d'écran : au moins 2 pour téléphone, prises depuis l'app installée (test interne ou APK).
+   - Graphique de présentation 1024×500 : prêt, `tienda/google-play/imagen-de-cabecera-1024x500.png`.
+   - Captures d'écran : 8 captures 1080×2160 prêtes dans `tienda/google-play/capturas/` (Play en demande au moins 2).
+     Elles montrent des annonces de démonstration (photos remplacées par des pictogrammes) : suffisantes pour
+     publier, à remplacer par de vraies annonces quand il y en aura.
    - Catégorie : *Shopping*. E-mail de contact : à définir (voir aussi `client/src/pages/Legal.jsx`).
 4. **Contenu de l'application** (menu Règles → Contenu de l'application), tout est obligatoire :
    - **Règles de confidentialité** : `https://pasalo.kazflow.com/privacidad`
