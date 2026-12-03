@@ -122,7 +122,7 @@ Tenelo listo antes de empezar, se tarda más en esto que en compilar:
 
 - **Nombre**: PasalO. **Descripción corta** (80 caracteres): "Lo que ya no usás, hacelo plata. Comprá y vendé usado en Paraguay, sin comisión."
 - **Descripción larga**: qué es, cómo funciona (fotos, precio, cobrás en mano), sin comisión, acepta cambio, 100 fundadores.
-- **Capturas de pantalla**: mínimo 2 por tipo de dispositivo. Android: teléfono (y tablet si querés). Apple: iPhone 6.7" y 6.5" (y iPad si lo habilitás). Sacalas del celular real o del emulador. Para Google Play ya hay 8 capturas (1080×2160) y la imagen de cabecera (1024×500) en `tienda/google-play/`, hechas con publicaciones de ejemplo: sirven para publicar y conviene cambiarlas por publicaciones reales más adelante.
+- **Capturas de pantalla**: mínimo 2 por tipo de dispositivo. Android: teléfono (y tablet si querés). Apple: iPhone 6.7" y 6.5" (y iPad si lo habilitás). Sacalas del celular real o del emulador. Para Google Play ya hay 8 capturas (1080×2160) y la imagen de cabecera (1024×500) en `tienda/google-play/`, hechas con publicaciones de ejemplo: sirven para publicar y conviene cambiarlas por publicaciones reales más adelante. Para el App Store hay 8 capturas de iPhone 6,7" (1290×2796) en `tienda/app-store/capturas-iphone-6.7/`, también con publicaciones de ejemplo.
 - **Ícono**: 512×512 (Google) y 1024×1024 (Apple). Ya están en `client/resources/icon-only.png`.
 - **Gráfico destacado** (solo Google): 1024×500. Hacelo con la frutilla y el eslogan.
 - **Categoría**: Compras. **Clasificación de edad**: completar el cuestionario; sale "Todos" / 4+ (hay contenido generado por usuarios, hay que declararlo).
