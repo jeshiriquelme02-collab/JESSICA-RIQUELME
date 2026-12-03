@@ -24,7 +24,7 @@ concurrency:
 jobs:
   simulador:
     name: iPhone virtual (compila y saca capturas)
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
