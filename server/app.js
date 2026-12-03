@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { all, get, ready, run, transaction } from './db.js';
-import { PHOTOS_DIR, PhotoError, removePhotos, storePhotos } from './photos.js';
+import { PHOTOS_DIR, PhotoError, removePhotos, storePhotos, thumbOrFull } from './photos.js';
 import { CATEGORIES, CITIES, CONDITIONS, STATUSES } from './constants.js';
 
 // La app de Express. index.js la arranca en process.env.PORT.
@@ -53,6 +53,8 @@ const photoUrl = (filename) => {
   if (!filename) return null;
   return /^https?:/.test(filename) ? filename : `${PUBLIC_URL}/photos/${filename}`;
 };
+// Para las listas: la miniatura si existe, si no la foto completa.
+const thumbUrl = (filename) => photoUrl(thumbOrFull(filename));
 
 // Orígenes de la app de celular (Capacitor): Android usa https://localhost, iPhone capacitor://localhost.
 // La app se autentica con un token en la cabecera Authorization, nunca con la cookie.
@@ -216,7 +218,7 @@ async function toListItems(rows, user) {
     status: r.status,
     swap: Boolean(r.swap),
     createdAt: r.created_at,
-    cover: photoUrl(r.cover),
+    cover: thumbUrl(r.cover),
     favorites: r.fav_count,
     isFavorite: favs.has(r.id),
     seller: { id: r.user_id, name: r.seller_name },
@@ -740,7 +742,7 @@ app.get('/api/conversations', auth(true), async (req, res) => {
       unread: r.unread,
       lastMessage: r.last_body,
       lastFromMe: r.last_sender === uid,
-      item: { id: r.item_id, title: r.item_title, price: r.item_price, status: r.item_status, cover: photoUrl(r.cover) },
+      item: { id: r.item_id, title: r.item_title, price: r.item_price, status: r.item_status, cover: thumbUrl(r.cover) },
       other: { id: r.other_id, name: r.other_name },
     })),
   });
@@ -760,7 +762,7 @@ app.get('/api/conversations/:id', auth(true), async (req, res) => {
   res.json({
     id: conv.id,
     role: conv.seller_id === uid ? 'seller' : 'buyer',
-    item: { ...item, cover: photoUrl(cover?.filename) },
+    item: { ...item, cover: thumbUrl(cover?.filename) },
     other: publicUser(other),
     messages: messages.map((m) => ({
       id: m.id,
