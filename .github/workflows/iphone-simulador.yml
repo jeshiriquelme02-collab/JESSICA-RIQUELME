@@ -26,10 +26,11 @@ jobs:
     name: iPhone virtual (compila y saca capturas)
     runs-on: macos-15
     timeout-minutes: 45
-    env:
-      SALIDA: ${{ runner.temp }}/capturas
     steps:
       - uses: actions/checkout@v5
+
+      - name: Carpeta para las capturas
+        run: echo "SALIDA=$RUNNER_TEMP/capturas" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v5
         with:
