@@ -1,0 +1,114 @@
+# Firma la versión iPhone y la sube a TestFlight (App Store Connect) desde una Mac de GitHub.
+#
+# TODAVÍA SIN PROBAR: necesita la cuenta de Apple Developer, que aún no existe. Solo se lanza
+# a mano (Actions → "iPhone a TestFlight" → Run workflow). Mientras falten los datos de la
+# cuenta, termina enseguida con un aviso y no hace nada.
+#
+# Datos a cargar en Settings → Secrets and variables → Actions (ver STORES.md):
+#   APPLE_TEAM_ID             Team ID de la cuenta (10 letras y números)
+#   APPSTORE_API_KEY_ID       Key ID de la clave de App Store Connect
+#   APPSTORE_API_ISSUER_ID    Issuer ID de App Store Connect
+#   APPSTORE_API_PRIVATE_KEY  contenido completo del archivo AuthKey_XXXX.p8
+#
+# Con esa clave Xcode crea y renueva solo el certificado y el perfil (firma automática en la
+# nube): no hay que generar certificados a mano ni tener una Mac.
+name: iPhone a TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    name: Firmar y subir a TestFlight
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      APPSTORE_API_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+    steps:
+      - name: Comprobar los datos de la cuenta de Apple
+        run: |
+          faltan=""
+          for v in APPLE_TEAM_ID APPSTORE_API_KEY_ID APPSTORE_API_ISSUER_ID APPSTORE_API_PRIVATE_KEY; do
+            [ -n "${!v}" ] || faltan="$faltan $v"
+          done
+          if [ -n "$faltan" ]; then
+            echo "::error title=Falta la cuenta de Apple::Faltan estos secrets:$faltan. Ver la sección de iPhone en STORES.md."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/claves"
+          printf '%s\n' "$APPSTORE_API_PRIVATE_KEY" > "$RUNNER_TEMP/claves/AuthKey_${APPSTORE_API_KEY_ID}.p8"
+          chmod 600 "$RUNNER_TEMP/claves/AuthKey_${APPSTORE_API_KEY_ID}.p8"
+          echo "CLAVE=$RUNNER_TEMP/claves/AuthKey_${APPSTORE_API_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: client
+        run: npm ci
+
+      - name: Compilar la web y copiarla al proyecto iOS
+        working-directory: client
+        run: npm run app:sync
+
+      # El número de compilación tiene que subir en cada envío: se usa el número de ejecución.
+      - name: Archivar con firma automática
+        working-directory: client/ios/App
+        run: |
+          if ! xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+              -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/PasalO.xcarchive" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$CLAVE" \
+              -authenticationKeyID "$APPSTORE_API_KEY_ID" \
+              -authenticationKeyIssuerID "$APPSTORE_API_ISSUER_ID" \
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+              CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+              archive > "$RUNNER_TEMP/archive.log" 2>&1; then
+            echo "::error title=Xcode (archivar)::$(grep -m3 'error:' "$RUNNER_TEMP/archive.log" | tr '\n' ' ' | cut -c1-800)"
+            tail -60 "$RUNNER_TEMP/archive.log"
+            exit 1
+          fi
+
+      - name: Subir a TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+          </dict>
+          </plist>
+          PLIST
+          if ! xcodebuild -exportArchive \
+              -archivePath "$RUNNER_TEMP/PasalO.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+              -exportPath "$RUNNER_TEMP/export" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$CLAVE" \
+              -authenticationKeyID "$APPSTORE_API_KEY_ID" \
+              -authenticationKeyIssuerID "$APPSTORE_API_ISSUER_ID" > "$RUNNER_TEMP/export.log" 2>&1; then
+            echo "::error title=Xcode (subir)::$(grep -m3 -i 'error' "$RUNNER_TEMP/export.log" | tr '\n' ' ' | cut -c1-800)"
+            tail -60 "$RUNNER_TEMP/export.log"
+            exit 1
+          fi
+          echo "::notice title=TestFlight::La compilación $GITHUB_RUN_NUMBER se subió a App Store Connect. En unos minutos aparece en TestFlight."
+
+      - name: Borrar la clave
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/claves"

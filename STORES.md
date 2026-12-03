@@ -62,10 +62,38 @@ el keystore y te diga qué pegar en cada secreto.
 
 ### iPhone
 
-Para que la app corra en un iPhone (TestFlight o App Store) hace falta **Apple Developer Program
-(USD 99/año)** y firmarla con los certificados de esa cuenta: desde una Mac con Xcode siguiendo
-[MAC.md](MAC.md), o desde la nube con un servicio como Codemagic. Sin la cuenta de Apple no hay
-forma de instalarla en un iPhone.
+**Sin cuenta de Apple** ya se puede compilar y ver la app: el flujo **iPhone virtual**
+(`.github/workflows/iphone-simulador.yml`) la compila en una Mac de GitHub, la abre en un iPhone
+virtual y guarda capturas (modo claro y oscuro) en la rama `ios-capturas` del repositorio y como
+archivo `PasalO-iphone-capturas` en la página de la ejecución. Corre solo cuando cambia algo en
+`client/ios/`, o a mano desde Actions. Las Mac de GitHub suelen tener cola: puede tardar.
+
+Para que la app corra en un **iPhone de verdad** (TestFlight o App Store) hace falta **Apple
+Developer Program (USD 99/año)**. Sin esa cuenta no hay forma de instalarla en un iPhone. Con la
+cuenta no hace falta tener una Mac: el flujo **iPhone a TestFlight**
+(`.github/workflows/iphone-testflight.yml`, todavía sin probar) firma la app y la sube. Pasos:
+
+1. En [App Store Connect](https://appstoreconnect.apple.com) → Apps → "+" → Nueva app: plataforma
+   iOS, nombre *PasalO*, idioma español, identificador `py.com.pasalo.app` (si no aparece en la
+   lista, crearlo antes en developer.apple.com → Identifiers).
+2. En App Store Connect → Usuarios y acceso → Integraciones → Claves de App Store Connect API:
+   crear una clave con acceso **Admin** y descargar el archivo `AuthKey_XXXX.p8` (se descarga una
+   sola vez: guardarlo fuera del repositorio, como el keystore de Android).
+3. Cargar 4 secrets en GitHub (Settings → Secrets and variables → Actions):
+
+   | Secret | Qué va |
+   | --- | --- |
+   | `APPLE_TEAM_ID` | Team ID de la cuenta (developer.apple.com → Membership) |
+   | `APPSTORE_API_KEY_ID` | Key ID de la clave creada en el paso 2 |
+   | `APPSTORE_API_ISSUER_ID` | Issuer ID, arriba de la lista de claves |
+   | `APPSTORE_API_PRIVATE_KEY` | todo el contenido del archivo `.p8` |
+
+4. En GitHub → Actions → **iPhone a TestFlight** → Run workflow. A los minutos la compilación
+   aparece en TestFlight y se instala en el iPhone con la app TestFlight.
+
+La alternativa es hacerlo desde una Mac con Xcode siguiendo [MAC.md](MAC.md). El proyecto iOS está
+configurado solo para iPhone (sin iPad) para la primera versión: así no hacen falta capturas de
+iPad; se puede habilitar después.
 
 ## Probar en un celular virtual (PC de Jessica)
 
