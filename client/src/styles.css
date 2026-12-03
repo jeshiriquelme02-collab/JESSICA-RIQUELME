@@ -2496,3 +2496,34 @@ textarea {
     aspect-ratio: 1 / 1;
   }
 }
+
+/* Chat en celular: ocupa la pantalla entre la cabecera y la barra de abajo, con el
+   cuadro para escribir siempre a la vista (antes quedaba tapado por la barra). */
+@media (max-width: 720px) {
+  main:has(> .chat) {
+    padding-block: 12px 0;
+  }
+
+  body:has(main > .chat) .footer {
+    display: none;
+  }
+
+  .chat {
+    --chat-gap: calc(65px + env(safe-area-inset-top) + 12px + var(--bottom-nav-h) + env(safe-area-inset-bottom) + 10px);
+    height: calc(100vh - var(--chat-gap));
+    height: calc(100dvh - var(--chat-gap));
+    min-height: 300px;
+  }
+
+  .chat .messages {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    padding: 14px;
+  }
+
+  .chat > .alert {
+    flex: none;
+    margin: 0;
+  }
+}
