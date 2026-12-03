@@ -1,0 +1,52 @@
+# Corre la prueba automática del servidor (npm run probar) en cada cambio subido a GitHub.
+# Usa una copia temporal con datos de ejemplo: no toca el sitio en línea.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'server/**'
+      - 'client/src/**'
+      - 'client/index.html'
+      - 'client/public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'client/package.json'
+      - 'client/package-lock.json'
+      - '.github/workflows/pruebas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    name: Servidor (30 comprobaciones)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+
+      - name: Instalar dependencias
+        run: |
+          npm ci
+          npm ci --prefix client
+
+      - name: Auditoría de dependencias
+        run: npm audit --audit-level=high
+
+      - name: Compilar la interfaz
+        run: npm run build
+
+      - name: Probar el servidor
+        run: npm run probar
