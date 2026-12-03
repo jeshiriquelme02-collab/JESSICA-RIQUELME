@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { api, getToken, IS_NATIVE_APP, setToken } from './api.js';
+import { clearFeeds } from './feedCache.js';
+import { usePolling } from './usePolling.js';
 
 const AuthContext = createContext(null);
 
@@ -33,19 +35,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (!user) {
-      setUnread(0);
-      return;
-    }
-    refreshUnread();
-    const timer = setInterval(refreshUnread, 15000);
-    return () => clearInterval(timer);
-  }, [user, refreshUnread]);
+    if (!user) setUnread(0);
+  }, [user]);
+
+  usePolling(refreshUnread, 15000, Boolean(user));
 
   const login = async (email, password) => {
     const d = await api('/auth/login', { method: 'POST', body: { email, password } });
     setToken(d.token);
     setUser(d.user);
+    clearFeeds(); // los listados dicen qué es favorito de quien mira
     return d.user;
   };
 
@@ -54,6 +53,7 @@ export function AuthProvider({ children }) {
     const d = await api('/auth/google', { method: 'POST', body: { credential } });
     setToken(d.token);
     setUser(d.user);
+    clearFeeds(); // los listados dicen qué es favorito de quien mira
     return d;
   };
 
@@ -61,6 +61,7 @@ export function AuthProvider({ children }) {
     const d = await api('/auth/register', { method: 'POST', body: fields });
     setToken(d.token);
     setUser(d.user);
+    clearFeeds(); // los listados dicen qué es favorito de quien mira
     return d.user;
   };
 
@@ -72,6 +73,7 @@ export function AuthProvider({ children }) {
     }
     setToken(null);
     setUser(null);
+    clearFeeds();
     // Que Google no la vuelva a hacer entrar sola apenas abra "Ingresar"
     window.google?.accounts?.id?.disableAutoSelect?.();
   };

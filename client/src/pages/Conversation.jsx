@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCheck, SendHorizontal } from 'lucide-react';
 import { api } from '../api.js';
+import { usePolling } from '../usePolling.js';
 import { useAuth } from '../auth.jsx';
 import { formatGs, labelOf, timeAgo } from '../format.js';
 import Avatar from '../components/Avatar.jsx';
@@ -16,23 +17,26 @@ export default function Conversation() {
   const scroller = useRef(null);
   const lastCount = useRef(0);
 
+  const current = useRef(id);
+  current.current = id;
   useEffect(() => {
-    let cancelled = false;
-    const load = () =>
-      api(`/conversations/${id}`)
-        .then((d) => {
-          if (cancelled) return;
-          setConv(d);
-          refreshUnread();
-        })
-        .catch((e) => !cancelled && setError(e.message));
-    load();
-    const timer = setInterval(load, 4000);
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [id, refreshUnread]);
+    setConv(null);
+    setError('');
+    lastCount.current = 0;
+  }, [id]);
+
+  usePolling(() => {
+    const asked = id;
+    api(`/conversations/${asked}`)
+      .then((d) => {
+        if (current.current !== asked) return;
+        // Solo se vuelve a dibujar si llegó algo nuevo (mensajes o confirmaciones de lectura)
+        setConv((prev) => (prev && JSON.stringify(prev) === JSON.stringify(d) ? prev : d));
+        setError('');
+        refreshUnread();
+      })
+      .catch((e) => current.current === asked && setError(e.message));
+  }, 4000, true, id);
 
   useEffect(() => {
     if (conv && conv.messages.length !== lastCount.current) {

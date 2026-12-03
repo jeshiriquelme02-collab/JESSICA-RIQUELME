@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Heart } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import { patchFeedItem } from '../feedCache.js';
 
 export default function FavoriteButton({ itemId, initial, count, onChange, variant = 'overlay' }) {
   const { user } = useAuth();
@@ -26,6 +27,7 @@ export default function FavoriteButton({ itemId, initial, count, onChange, varia
       const d = await api(`/items/${itemId}/favorite`, { method: 'POST' });
       setActive(d.isFavorite);
       setTotal(d.favorites);
+      patchFeedItem(itemId, { isFavorite: d.isFavorite });
       onChange?.(d.isFavorite);
     } catch {
       setActive(active);

@@ -67,6 +67,23 @@ Para que la app corra en un iPhone (TestFlight o App Store) hace falta **Apple D
 [MAC.md](MAC.md), o desde la nube con un servicio como Codemagic. Sin la cuenta de Apple no hay
 forma de instalarla en un iPhone.
 
+## Probar en un celular virtual (PC de Jessica)
+
+La PC tiene instalado el emulador de Android en `D:/Android` (SDK + Java 21) y un teléfono virtual
+llamado **PasalO** (Pixel 8, Android 16).
+
+- **Abrirlo**: doble clic en `D:/Frutillita/Abrir celular virtual.bat`. La app PasalO ya está instalada adentro.
+- **Instalar una versión nueva** (desde Git Bash, con el celular virtual abierto):
+
+```bash
+cd client && npm run app:sync
+cd android && JAVA_HOME="D:\Android\jdk-21" ANDROID_HOME="D:\Android\Sdk" ./gradlew assembleDebug -q
+/d/Android/Sdk/platform-tools/adb.exe install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+La ruta del SDK está en `client/android/local.properties` (no va a git). En el emulador la app habla con
+el sitio real, `pasalo.kazflow.com`: lo que se publique ahí es de verdad.
+
 ## Compilar en tu computadora
 
 ```bash

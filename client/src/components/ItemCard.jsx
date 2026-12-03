@@ -15,7 +15,7 @@ export default function ItemCard({ item, onFavoriteChange }) {
       <Link to={`/articulo/${item.id}`} className="card-link">
         <div className="card-img">
           {item.cover ? (
-            <img src={item.cover} alt={item.title} loading="lazy" />
+            <img src={item.cover} alt={item.title} loading="lazy" decoding="async" />
           ) : (
             <div className="card-ph">
               <Icon size={40} strokeWidth={1.5} />

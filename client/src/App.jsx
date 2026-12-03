@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { SearchX } from 'lucide-react';
 import { RequireAuth } from './auth.jsx';
@@ -7,21 +8,27 @@ import EmptyState from './components/EmptyState.jsx';
 import Logo from './components/Logo.jsx';
 import Home from './pages/Home.jsx';
 import ItemDetail from './pages/ItemDetail.jsx';
-import Sell from './pages/Sell.jsx';
-import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
-import Profile from './pages/Profile.jsx';
-import Favorites from './pages/Favorites.jsx';
-import Inbox from './pages/Inbox.jsx';
-import Conversation from './pages/Conversation.jsx';
-import Account from './pages/Account.jsx';
-import { Privacy, Terms } from './pages/Legal.jsx';
+import ScrollManager from './components/ScrollManager.jsx';
+
+// La portada y el artículo se cargan de entrada; el resto, recién cuando se abre
+const Sell = lazy(() => import('./pages/Sell.jsx'));
+const Login = lazy(() => import('./pages/Login.jsx'));
+const Register = lazy(() => import('./pages/Register.jsx'));
+const Profile = lazy(() => import('./pages/Profile.jsx'));
+const Favorites = lazy(() => import('./pages/Favorites.jsx'));
+const Inbox = lazy(() => import('./pages/Inbox.jsx'));
+const Conversation = lazy(() => import('./pages/Conversation.jsx'));
+const Account = lazy(() => import('./pages/Account.jsx'));
+const Terms = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Terms })));
+const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })));
 
 export default function App() {
   return (
     <>
+      <ScrollManager />
       <Header />
       <main className="container">
+        <Suspense fallback={<div className="loading">Cargando…</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/articulo/:id" element={<ItemDetail />} />
@@ -44,6 +51,7 @@ export default function App() {
             }
           />
         </Routes>
+        </Suspense>
       </main>
       <footer className="footer">
         <div className="container footer-inner">

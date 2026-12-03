@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { api } from '../api.js';
+import { usePolling } from '../usePolling.js';
 import { formatGs, timeAgo } from '../format.js';
 import Avatar from '../components/Avatar.jsx';
 import EmptyState from '../components/EmptyState.jsx';
@@ -10,14 +11,17 @@ export default function Inbox() {
   const [list, setList] = useState(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const load = () => api('/conversations').then((d) => setList(d.conversations)).catch((e) => setError(e.message));
-    load();
-    const timer = setInterval(load, 15000);
-    return () => clearInterval(timer);
-  }, []);
+  usePolling(() => {
+    api('/conversations')
+      .then((d) => {
+        setList(d.conversations);
+        setError('');
+      })
+      .catch((e) => setError(e.message));
+  }, 15000);
 
-  if (error) return <div className="alert alert-error">{error}</div>;
+  // Si ya hay una lista en pantalla, un corte de conexión no la reemplaza por un error
+  if (error && !list) return <div className="alert alert-error">{error}</div>;
   if (!list) return <div className="loading">Cargando…</div>;
 
   return (

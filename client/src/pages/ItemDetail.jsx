@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, CalendarDays, ChevronRight, MapPin, Megaphone, MessageCircle, PackageX, Repeat, ShieldCheck, Trash2 } from 'lucide-react';
 import { api } from '../api.js';
+import { clearFeeds, patchFeedItem } from '../feedCache.js';
 import { useAuth } from '../auth.jsx';
 import { formatGs, labelOf, memberSince, timeAgo } from '../format.js';
 import Avatar from '../components/Avatar.jsx';
@@ -22,6 +23,18 @@ export default function ItemDetail() {
   const [message, setMessage] = useState('¡Hola! ¿Sigue disponible?');
   const [sending, setSending] = useState(false);
   const [actionError, setActionError] = useState('');
+  const track = useRef(null);
+
+  // La galería se desliza con el dedo; acá se sabe qué foto quedó a la vista
+  const onGalleryScroll = () => {
+    const el = track.current;
+    if (el?.clientWidth) setPhoto(Math.round(el.scrollLeft / el.clientWidth));
+  };
+  const showPhoto = (i) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' });
+    setPhoto(i);
+  };
 
   useEffect(() => {
     setItem(null);
@@ -58,6 +71,7 @@ export default function ItemDetail() {
     try {
       await api(`/items/${id}`, { method: 'PATCH', body: { status } });
       setItem({ ...item, status });
+      patchFeedItem(item.id, { status });
     } catch (err) {
       setActionError(err.message);
     }
@@ -68,6 +82,7 @@ export default function ItemDetail() {
     try {
       await api(`/items/${id}`, { method: 'PATCH', body: { swap } });
       setItem({ ...item, swap });
+      patchFeedItem(item.id, { swap });
     } catch (err) {
       setActionError(err.message);
     }
@@ -77,6 +92,7 @@ export default function ItemDetail() {
     if (!window.confirm('¿Seguro que querés eliminar esta publicación? No se puede deshacer.')) return;
     try {
       await api(`/items/${id}`, { method: 'DELETE' });
+      clearFeeds();
       navigate(`/u/${user.id}`);
     } catch (err) {
       setActionError(err.message);
@@ -105,7 +121,21 @@ export default function ItemDetail() {
       <div className="detail">
         <section className="gallery">
           <div className="gallery-main">
-            <img src={item.photos[photo]} alt={item.title} />
+            <div className="gallery-track" ref={track} onScroll={onGalleryScroll}>
+              {item.photos.map((src, i) => (
+                <img key={src} src={src} alt={i === 0 ? item.title : `${item.title}, foto ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+              ))}
+            </div>
+            {item.photos.length > 1 && (
+              <>
+                <span className="gallery-count">{photo + 1} / {item.photos.length}</span>
+                <div className="gallery-dots" aria-hidden="true">
+                  {item.photos.map((src, i) => (
+                    <span key={src} className={i === photo ? 'is-active' : ''} />
+                  ))}
+                </div>
+              </>
+            )}
             {item.status !== 'available' && (
               <span className={`badge badge-lg badge-${item.status}`}>{labelOf(meta?.statuses, item.status)}</span>
             )}
@@ -113,8 +143,8 @@ export default function ItemDetail() {
           {item.photos.length > 1 && (
             <div className="thumbs">
               {item.photos.map((src, i) => (
-                <button key={src} className={`thumb ${i === photo ? 'is-active' : ''}`} onClick={() => setPhoto(i)} aria-label={`Foto ${i + 1}`}>
-                  <img src={src} alt="" />
+                <button key={src} className={`thumb ${i === photo ? 'is-active' : ''}`} onClick={() => showPhoto(i)} aria-label={`Foto ${i + 1}`}>
+                  <img src={src} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

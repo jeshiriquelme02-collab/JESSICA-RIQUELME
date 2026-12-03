@@ -5,6 +5,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { formatNumber } from '../format.js';
 import { compressImage } from '../images.js';
+import { clearFeeds } from '../feedCache.js';
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 // Las fotos se achican antes de subir, así que se aceptan originales grandes del celular
@@ -74,6 +75,7 @@ export default function Sell() {
       for (const p of photos) data.append('photos', await compressImage(p.file));
       Object.entries(form).forEach(([k, v]) => data.append(k, v));
       const d = await api('/items', { method: 'POST', form: data });
+      clearFeeds();
       navigate(`/articulo/${d.id}`);
     } catch (err) {
       setError(err.message);

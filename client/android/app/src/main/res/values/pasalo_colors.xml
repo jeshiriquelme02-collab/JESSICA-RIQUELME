@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mismo color que el fondo de la app (styles.css, variable bg): así las franjas del sistema no se ven blancas -->
+    <color name="pasalo_background">#F7F5F0</color>
+</resources>

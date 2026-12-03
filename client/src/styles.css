@@ -2373,3 +2373,126 @@ textarea {
     border-radius: 22px;
   }
 }
+
+/* ---------------------------------------------------------- ajustes para celular y app */
+
+/* Nada puede ensanchar la página. Si algo se sale del ancho, se recorta: antes un texto largo
+   agrandaba toda la pantalla y la barra de abajo quedaba fuera de la vista. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Toques: sin destello gris ni la espera del doble toque */
+a,
+button,
+select,
+label,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.calc-copy,
+.calc-result {
+  min-width: 0;
+}
+
+/* Galería del artículo: las fotos se pasan deslizando con el dedo */
+.gallery-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track img {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  user-select: none;
+}
+
+.gallery-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.gallery-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.gallery-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.gallery-dots span.is-active {
+  background: #fff;
+  transform: scale(1.35);
+}
+
+.feed-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Con letra de menos de 16 px el iPhone hace zoom al tocar un campo y descoloca la pantalla */
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  /* En el celular la foto ocupa un cuadrado: el título y el precio se ven sin tener que bajar tanto */
+  .gallery-main {
+    aspect-ratio: 1 / 1;
+  }
+}
