@@ -11,7 +11,7 @@ export function Terms() {
 
       <h2>1. Qué es PasalO</h2>
       <p>
-        PasalO es una plataforma para que personas de Paraguay publiquen sus artículos y se contacten con otras personas
+        PasalO es una plataforma para que personas de Paraguay publiquen artículos usados y se contacten con otras personas
         interesadas en comprarlos o cambiarlos. PasalO <strong>no vende, no compra, no cobra comisión ni interviene en el pago ni
         en la entrega</strong>: cada operación se acuerda directamente entre comprador y vendedor.
       </p>
