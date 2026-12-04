@@ -24,6 +24,9 @@ export default function ItemCard({ item, onFavoriteChange }) {
           {item.status !== 'available' && (
             <span className={`badge badge-${item.status}`}>{labelOf(meta?.statuses, item.status)}</span>
           )}
+          {item.status === 'available' && item.condition?.startsWith('nuevo') && (
+            <span className="badge badge-new">Nuevo</span>
+          )}
           {item.swap && (
             <span className="badge badge-swap"><Repeat size={12} aria-hidden="true" /> Cambio</span>
           )}

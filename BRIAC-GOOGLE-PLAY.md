@@ -16,12 +16,12 @@ Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte)
 | `PasalO-android-google-play` | `app-release.aab` + `app-release.apk` (signés) | **Le `.aab` est le fichier à envoyer sur Play Console** ; l'`.apk` sert à installer directement sur un téléphone |
 | `PasalO-android-prueba` | `app-debug.apk` | Build de test, signature debug, pas pour le store |
 
-Version actuelle : `versionCode 3`, `versionName "1.2"` (`client/android/app/build.gradle`). Si une version
-précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.2.
+Version actuelle : `versionCode 4`, `versionName "1.3"` (`client/android/app/build.gradle`). Si une version
+précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.3.
 
 Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
 toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
-annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2).
+annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs.
 Pour une nouvelle version : incrémenter `versionCode`, pousser, et reprendre l'artifact.
 
 ## 2. Clé de signature (keystore)

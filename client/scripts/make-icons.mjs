@@ -12,8 +12,8 @@ fs.mkdirSync(PUB, { recursive: true });
 
 const CREAM = '#f7f5f0';
 const DARK = '#0f0e0c';
-const RED = '#e02f44';
-const GREEN = '#2f9e5b';
+const RED = '#d61f26';
+const GREEN = '#3e8e3c';
 
 // La frutilla en contorno, centrada en un lienzo cuadrado. `scale` es qué parte del lienzo ocupa.
 const berry = (size, scale, bg) => {

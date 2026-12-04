@@ -9,17 +9,21 @@
   --ink: #17140f;
   --ink-2: #6b665c;
   --line: #e7e2d8;
-  --brand: #e02f44;
-  --brand-soft: #fde4e7;
-  --brand-ink: #b3192e;
-  --accent: #1f7a4d;
-  --accent-soft: #dcefe3;
+  /* Paleta frutilla: rojos de la cáscara, rosado de la pulpa, verde de la hoja.
+     El amarillo (--new) se usa solo en la etiqueta "Nuevo". */
+  --brand: #d61f26;
+  --brand-soft: #fbe9e3;
+  --brand-ink: #a3121c;
+  --accent: #215c29;
+  --accent-soft: #dcebda;
+  --new: #e7b53a;
+  --new-ink: #4a3505;
   --hero-bg: #17140f;
   --hero-ink: #f7f5f0;
-  --hero-em: #ff8fa0;
+  --hero-em: #ef5b5f;
   --danger: #c0261c;
   --danger-soft: #fdecea;
-  --ok: #1f7a4d;
+  --ok: #215c29;
   --whatsapp: #1fa855;
   --glass: rgb(247 245 240 / 0.78);
   --shadow-sm: 0 1px 2px rgb(23 20 15 / 0.06);
@@ -41,17 +45,17 @@
     --ink: #f4f1ea;
     --ink-2: #a39d91;
     --line: #2f2b25;
-    --brand: #f2475a;
-    --brand-soft: #3a1519;
-    --brand-ink: #ff9aa8;
-    --accent: #4cc38a;
-    --accent-soft: #15301f;
+    --brand: #e5383d;
+    --brand-soft: #3a1315;
+    --brand-ink: #f6a6a2;
+    --accent: #7cc47a;
+    --accent-soft: #16301a;
     --hero-bg: #1d1a16;
     --hero-ink: #f4f1ea;
-    --hero-em: #ff8fa0;
+    --hero-em: #ef5b5f;
     --danger: #ff7b6e;
     --danger-soft: #3a1714;
-    --ok: #4cc38a;
+    --ok: #7cc47a;
     --glass: rgb(15 14 12 / 0.75);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.4);
@@ -211,7 +215,7 @@ textarea {
 }
 
 .btn-brand:hover {
-  box-shadow: 0 8px 28px rgb(224 47 68 / 0.45);
+  box-shadow: 0 8px 28px rgb(214 31 38 / 0.45);
 }
 
 .btn-glass {
@@ -441,8 +445,8 @@ textarea {
   padding: 56px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 100% 0%, rgb(224 47 68 / 0.35), transparent 45%),
-    radial-gradient(circle at 0% 100%, rgb(31 122 77 / 0.3), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgb(214 31 38 / 0.35), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(62 142 60 / 0.3), transparent 45%),
     var(--hero-bg);
   color: var(--hero-ink);
   overflow: hidden;
@@ -1073,13 +1077,19 @@ textarea {
   background: rgb(23 20 15 / 0.85);
 }
 
+/* Artículos sin uso: único lugar donde va el amarillo */
+.badge-new {
+  background: var(--new);
+  color: var(--new-ink);
+}
+
 .badge-swap {
   top: auto;
   bottom: 12px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgb(31 122 77 / 0.92);
+  background: rgb(33 92 41 / 0.92);
 }
 
 /* Casilla con ícono, para "acepto cambio" y filtros */
@@ -1835,8 +1845,8 @@ textarea {
 .profile-cover {
   height: 120px;
   background:
-    radial-gradient(circle at 90% 10%, rgb(224 47 68 / 0.55), transparent 50%),
-    radial-gradient(circle at 10% 90%, rgb(31 122 77 / 0.45), transparent 50%),
+    radial-gradient(circle at 90% 10%, rgb(214 31 38 / 0.55), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgb(62 142 60 / 0.45), transparent 50%),
     var(--hero-bg);
 }
 
