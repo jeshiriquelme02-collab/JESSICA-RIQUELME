@@ -61,7 +61,7 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
    testeurs. Permet d'installer l'app depuis le Play Store sur vos téléphones avant publication.
 3. **Fiche du Play Store** (Croissance → Fiche principale du Play Store) :
    - Nom : `PasalO`
-   - Description courte (80 car.) : `Lo que ya no usás, pasalo. Comprá y vendé usado en Paraguay, sin comisión.`
+   - Description courte (80 car.) : `Lo que ya no usás, pasalo. Comprá y vendé sin comisión.`
    - Description longue : texte complet en espagnol, prêt à coller, dans `tienda/google-play/textos-de-la-ficha.txt`
      (avec aussi le nom, la description courte et les notes de version).
    - Icône 512×512 : `tienda/google-play/icono-512x512.png`

@@ -899,7 +899,7 @@ if (DIST) {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="PasalO" />`,
     `<meta property="og:title" content="PasalO · Lo que ya no usás, pasalo" />`,
-    `<meta property="og:description" content="Comprá y vendé usado en Paraguay. Publicás gratis en un minuto, sin comisión." />`,
+    `<meta property="og:description" content="Comprá y vendé sin comisión en Paraguay. Publicás gratis en un minuto." />`,
     `<meta property="og:image" content="${PUBLIC_URL}/icons/compartir.jpg" />`,
     `<meta property="og:image:width" content="1024" />`,
     `<meta property="og:image:height" content="500" />`,
