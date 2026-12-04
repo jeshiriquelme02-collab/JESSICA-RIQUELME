@@ -6,6 +6,10 @@ avec le compte développeur Google Play **Kazflow**. Voici ce qu'il te reste à 
 Jessica t'envoie aussi `PasalO-google-play-para-Briac.zip` : ce guide, les textes de la fiche prêts à coller,
 l'icône 512×512, l'image d'en-tête et les 8 captures. Les mêmes fichiers sont dans `tienda/google-play/` du dépôt.
 
+**Si tu passes par ton Claude** : le fichier `INSTRUCTIONS-POUR-CLAUDE.md` du même dossier lui est destiné. Il contient
+chaque écran de Play Console avec les valeurs exactes à saisir, les réponses aux déclarations et les points où il
+doit s'arrêter pour te demander confirmation. Dépose le dossier dans ta session et dis-lui de le lire et de l'exécuter.
+
 **À régler avec Jessica avant d'envoyer en révision** (détails plus bas) :
 
 1. une adresse e-mail de contact qui fonctionne (la fiche Play en exige une, et les pages légales affichent
