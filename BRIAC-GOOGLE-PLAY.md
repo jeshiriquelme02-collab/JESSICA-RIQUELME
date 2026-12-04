@@ -10,7 +10,8 @@ l'icône 512×512, l'image d'en-tête et les 8 captures. Les mêmes fichiers son
 
 1. une adresse e-mail de contact qui fonctionne (la fiche Play en exige une, et les pages légales affichent
    encore `hola@pasalo.com.py`, un domaine pas encore actif) ;
-2. un compte de démonstration sur le site pour les reviewers de Google ;
+2. le mot de passe du compte de démonstration pour les reviewers de Google (compte créé le 4 décembre 2026 :
+   `revision@pasalo.kazflow.com` ; Jessica te donne le mot de passe, il n'est écrit nulle part dans le dépôt) ;
 3. ta copie du dossier `pasalo-keystore/` (à transmettre par un canal sûr, pas dans le dépôt).
 
 ## 1. Récupérer le fichier à publier
@@ -68,8 +69,10 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
 4. **Contenu de l'application** (menu Règles → Contenu de l'application), tout est obligatoire :
    - **Règles de confidentialité** : `https://pasalo.kazflow.com/privacidad`
      (STORES.md mentionne encore `pasalo.com.py` : c'est le futur domaine, pas encore actif).
-   - **Accès à l'application** : fournir un compte de test pour les reviewers (e-mail + mot de passe d'un compte
-     démo avec quelques annonces). À créer sur <https://pasalo.kazflow.com>.
+   - **Accès à l'application** : choisir « Tout ou partie des fonctionnalités sont limitées », puis indiquer le
+     compte de test : identifiant `revision@pasalo.kazflow.com` (nom affiché « Revisión Google »), mot de passe
+     donné par Jessica. L'adresse n'a pas de boîte aux lettres : le site n'envoie aucun e-mail de vérification.
+     Le compte n'a pas encore d'annonces à lui ; il peut en publier depuis le bouton « Vender ».
    - **Annonces** : non. **Classification du contenu** : questionnaire, contenu généré par les utilisateurs → oui.
    - **Public cible** : 18 ans et plus (le plus simple ; évite les règles « familles »).
    - **Sécurité des données** : données collectées = nom, e-mail, téléphone (facultatif), photos, messages ;
