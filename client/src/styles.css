@@ -454,7 +454,7 @@ textarea {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(520px, 1.6fr) 1fr 1fr 1fr;
+  grid-template-columns: minmax(520px, 1.5fr) 1fr 1fr;
   gap: 5px;
   background: var(--surface);
 }
@@ -471,15 +471,11 @@ textarea {
 }
 
 .hero-photo-espejo {
-  object-position: 50% 45%;
+  object-position: 50% 30%;
 }
 
 .hero-photo-lobby {
-  object-position: 50% 40%;
-}
-
-.hero-photo-ascensor {
-  object-position: 50% 40%;
+  object-position: 50% 25%;
 }
 
 .hero-copy {
@@ -2092,10 +2088,6 @@ textarea {
     grid-template-columns: minmax(440px, 1.4fr) 1fr 1fr;
   }
 
-  .hero-photo-ascensor {
-    display: none;
-  }
-
   .calc {
     grid-template-columns: 1fr;
   }
@@ -2228,8 +2220,7 @@ textarea {
     overflow: hidden;
   }
 
-  .hero-photo-edificio,
-  .hero-photo-ascensor {
+  .hero-photo-edificio {
     display: none;
   }
 
