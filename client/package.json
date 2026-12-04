@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android --ios --iconBackgroundColor #d61f26 --iconBackgroundColorDark #d61f26 --splashBackgroundColor #f7f5f0 --splashBackgroundColorDark #0f0e0c",
+    "icons": "node scripts/make-icons.mjs && capacitor-assets generate --android --ios --iconBackgroundColor #fbe9e3 --iconBackgroundColorDark #fbe9e3 --splashBackgroundColor #f7f5f0 --splashBackgroundColorDark #0f0e0c",
     "app:sync": "vite build && cap sync",
     "app:android": "npm run app:sync && cap open android",
     "app:ios": "npm run app:sync && cap open ios"

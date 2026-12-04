@@ -1,9 +1,10 @@
 // Genera los íconos y las pantallas de inicio de la app (tiendas y PWA).
 // Uso: npm run icons   (corre esto y después capacitor-assets generate)
 //
-// El ícono es un cuadrado rojo con la "P" de PasalO en blanco; la pantalla de inicio lleva el
-// nombre completo. Las letras salen de resources/marca/ (dibujadas con la tipografía del sitio,
-// Bricolage Grotesque 800, y guardadas como imagen porque sharp no conoce esa tipografía).
+// El ícono de la app (el que se ve en el celular y en las tiendas) es la frutillita con anteojos
+// de sol caminando, sobre el rosa del ropero. La pantalla de inicio lleva el nombre completo, y
+// la pestaña del navegador conserva la "P" blanca sobre rojo. Los dibujos salen de
+// resources/marca/ (guardados como imagen porque sharp no conoce la tipografía del sitio).
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -17,6 +18,8 @@ fs.mkdirSync(PUB, { recursive: true });
 const CREAM = '#f7f5f0';
 const DARK = '#0f0e0c';
 const RED = '#d61f26';
+const PINK = '#fbe9e3';
+const TIENDA = path.join(ROOT, '..', 'tienda', 'google-play');
 
 // Un lienzo cuadrado de color `bg` (o transparente) con `art` centrado. `scale` es qué parte
 // del alto (letra) o del ancho (nombre) ocupa. `radius` redondea las esquinas (0 a 0.5).
@@ -37,19 +40,23 @@ async function compose(out, size, art, { bg = null, scale, by = 'height', radius
 }
 
 const P = 'p-blanca.png';
+const F = 'frutillita.png';
 await Promise.all([
-  // Para @capacitor/assets
-  compose(path.join(RES, 'icon-only.png'), 1024, P, { bg: RED, scale: 0.56 }),
-  compose(path.join(RES, 'icon-foreground.png'), 1024, P, { scale: 0.36 }),
-  compose(path.join(RES, 'icon-background.png'), 1024, P, { bg: RED, scale: 0.001 }),
+  // Para @capacitor/assets. En Android el celular recorta el ícono (círculo, cuadrado redondeado…):
+  // por eso en icon-foreground el dibujo va más chico, dentro de la zona que nunca se recorta.
+  compose(path.join(RES, 'icon-only.png'), 1024, F, { bg: PINK, scale: 0.8 }),
+  compose(path.join(RES, 'icon-foreground.png'), 1024, F, { scale: 0.5 }),
+  compose(path.join(RES, 'icon-background.png'), 1024, F, { bg: PINK, scale: 0.001 }),
   compose(path.join(RES, 'splash.png'), 2732, 'nombre-negro.png', { bg: CREAM, scale: 0.24, by: 'width' }),
   compose(path.join(RES, 'splash-dark.png'), 2732, 'nombre-claro.png', { bg: DARK, scale: 0.24, by: 'width' }),
   // Para la PWA y el navegador
-  compose(path.join(PUB, 'icon-192.png'), 192, P, { bg: RED, scale: 0.56 }),
-  compose(path.join(PUB, 'icon-512.png'), 512, P, { bg: RED, scale: 0.56 }),
-  compose(path.join(PUB, 'maskable-512.png'), 512, P, { bg: RED, scale: 0.4 }),
-  compose(path.join(PUB, 'apple-touch-icon.png'), 180, P, { bg: RED, scale: 0.56 }),
+  compose(path.join(PUB, 'icon-192.png'), 192, F, { bg: PINK, scale: 0.8 }),
+  compose(path.join(PUB, 'icon-512.png'), 512, F, { bg: PINK, scale: 0.8 }),
+  compose(path.join(PUB, 'maskable-512.png'), 512, F, { bg: PINK, scale: 0.58 }),
+  compose(path.join(PUB, 'apple-touch-icon.png'), 180, F, { bg: PINK, scale: 0.8 }),
   compose(path.join(PUB, 'favicon.png'), 96, P, { bg: RED, scale: 0.6, radius: 0.22 }),
+  // Para la ficha de Google Play
+  compose(path.join(TIENDA, 'icono-512x512.png'), 512, F, { bg: PINK, scale: 0.8 }),
 ]);
 
-console.log('Íconos generados en resources/ y public/icons/');
+console.log('Íconos generados en resources/, public/icons/ y tienda/google-play/');
