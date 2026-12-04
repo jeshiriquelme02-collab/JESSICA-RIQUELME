@@ -466,9 +466,25 @@ textarea {
   object-fit: cover;
 }
 
-/* La primera columna queda libre: ahí va la tarjeta sobre el fondo liso */
+/* La primera columna es el closet dibujado: la tarjeta va encima */
+.hero-closet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.hero-closet-shelf {
+  fill: #e8cdc3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-closet-shelf {
+    fill: #5c2a2d;
+  }
+}
+
 .hero-photo-cebra {
-  grid-column-start: 2;
   object-position: 50% 35%;
 }
 
@@ -2218,8 +2234,8 @@ textarea {
     overflow: hidden;
   }
 
-  .hero-photo-cebra {
-    grid-column-start: auto;
+  .hero-closet {
+    display: none;
   }
 
   .hero-photo-lobby {
