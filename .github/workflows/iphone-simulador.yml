@@ -93,13 +93,24 @@ jobs:
           xcrun simctl boot "$ID"
           xcrun simctl bootstatus "$ID" -b
           xcrun simctl status_bar "$ID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          echo "Archivos web dentro de la app:"; ls "$APP/public" | head -20
           xcrun simctl install "$ID" "$APP"
-          xcrun simctl launch "$ID" py.com.pasalo.app
-          sleep 45
+          # La salida de la app (incluye los mensajes y errores de la página) queda guardada
+          xcrun simctl launch --stdout="$SALIDA/app-salida.txt" --stderr="$SALIDA/app-errores.txt" "$ID" py.com.pasalo.app
+          # Espera a que la pantalla tenga contenido (una pantalla vacía pesa menos de 200 KB)
+          for i in $(seq 1 24); do
+            sleep 10
+            xcrun simctl io "$ID" screenshot "$SALIDA/01-inicio-claro.png" > /dev/null 2>&1
+            PESO=$(stat -f%z "$SALIDA/01-inicio-claro.png")
+            echo "Intento $i: la captura pesa $PESO bytes"
+            if [ "$PESO" -gt 200000 ]; then break; fi
+          done
+          sleep 5
           xcrun simctl io "$ID" screenshot "$SALIDA/01-inicio-claro.png"
           xcrun simctl ui "$ID" appearance dark
-          sleep 6
+          sleep 8
           xcrun simctl io "$ID" screenshot "$SALIDA/02-inicio-oscuro.png"
+          xcrun simctl spawn "$ID" log show --last 8m --style compact             --predicate 'process == "App" OR process CONTAINS "WebContent"' 2>/dev/null | tail -250 > "$SALIDA/registro-del-sistema.txt" || true
           xcrun simctl ui "$ID" appearance light
           xcrun simctl shutdown "$ID" || true
 
