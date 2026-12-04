@@ -3,7 +3,11 @@
 #
 # Las capturas quedan en dos lugares:
 #   - en la rama "ios-capturas" del repositorio (se ven directo en GitHub);
-#   - como archivo descargable "PasalO-iphone-capturas" en la página de la ejecución.
+#   - como archivo descargable "PasalO-iphone-capturas-…" en la página de la ejecución.
+#
+# Se pide en dos tipos de Mac a la vez (la nueva y la Intel): las Mac de GitHub suelen estar
+# saturadas y a veces una de las dos nunca llega a arrancar. La Intel guarda sus capturas en
+# la rama "ios-capturas-intel".
 name: iPhone virtual
 
 on:
@@ -23,14 +27,29 @@ concurrency:
 
 jobs:
   simulador:
-    name: iPhone virtual (compila y saca capturas)
-    runs-on: macos-latest
-    timeout-minutes: 45
+    name: iPhone virtual (${{ matrix.mac }})
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mac: macos-latest
+            rama: ios-capturas
+          - mac: macos-15-intel
+            rama: ios-capturas-intel
     steps:
       - uses: actions/checkout@v5
 
       - name: Carpeta para las capturas
         run: echo "SALIDA=$RUNNER_TEMP/capturas" >> "$GITHUB_ENV"
+
+      - name: Usar el Xcode más nuevo instalado
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          NUEVO=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          if [ -n "$NUEVO" ]; then sudo xcode-select -s "$NUEVO"; fi
+          xcodebuild -version
 
       - uses: actions/setup-node@v5
         with:
@@ -50,7 +69,7 @@ jobs:
         working-directory: client/ios/App
         run: |
           mkdir -p "$SALIDA"
-          xcodebuild -version | tee "$SALIDA/entorno.txt"
+          { echo "Mac: ${{ matrix.mac }} ($(uname -m))"; xcodebuild -version; } | tee "$SALIDA/entorno.txt"
           if ! xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
               -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
               -derivedDataPath "$RUNNER_TEMP/DD" \
@@ -76,7 +95,7 @@ jobs:
           xcrun simctl status_bar "$ID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           xcrun simctl install "$ID" "$APP"
           xcrun simctl launch "$ID" py.com.pasalo.app
-          sleep 30
+          sleep 45
           xcrun simctl io "$ID" screenshot "$SALIDA/01-inicio-claro.png"
           xcrun simctl ui "$ID" appearance dark
           sleep 6
@@ -93,20 +112,21 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          RAMA: ${{ matrix.rama }}
         run: |
           mkdir -p "$SALIDA" && cd "$SALIDA"
           echo "Commit: $GITHUB_SHA · $(date -u '+%Y-%m-%d %H:%M') UTC" >> entorno.txt
-          git init -q -b ios-capturas
+          git init -q -b "$RAMA"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -q -m "Capturas del iPhone virtual (${GITHUB_SHA::7})"
-          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-capturas
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RAMA"
 
       - name: Guardar las capturas como archivo descargable
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: PasalO-iphone-capturas
+          name: PasalO-iphone-capturas-${{ matrix.mac }}
           path: ${{ runner.temp }}/capturas
           if-no-files-found: warn
