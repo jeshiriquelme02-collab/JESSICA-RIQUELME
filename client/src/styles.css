@@ -442,7 +442,7 @@ textarea {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 520px;
+  min-height: 560px;
   padding: 48px;
   border-radius: var(--radius-lg);
   background: var(--surface-2);
@@ -454,9 +454,9 @@ textarea {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(520px, 1.6fr) 1fr 1fr 1fr;
+  grid-template-columns: minmax(520px, 1.8fr) 1fr 1fr;
   gap: 5px;
-  background: var(--surface);
+  background: var(--brand-soft);
 }
 
 .hero-photo {
@@ -466,16 +466,10 @@ textarea {
   object-fit: cover;
 }
 
-.hero-photo-edificio {
-  object-position: 50% 30%;
-}
-
+/* La primera columna queda libre: ahí va la tarjeta sobre el fondo liso */
 .hero-photo-cebra {
+  grid-column-start: 2;
   object-position: 50% 35%;
-}
-
-.hero-photo-espejo {
-  object-position: 50% 30%;
 }
 
 .hero-photo-lobby {
@@ -2092,10 +2086,6 @@ textarea {
     grid-template-columns: minmax(440px, 1.4fr) 1fr 1fr;
   }
 
-  .hero-photo-espejo {
-    display: none;
-  }
-
   .calc {
     grid-template-columns: 1fr;
   }
@@ -2228,9 +2218,8 @@ textarea {
     overflow: hidden;
   }
 
-  .hero-photo-edificio,
-  .hero-photo-espejo {
-    display: none;
+  .hero-photo-cebra {
+    grid-column-start: auto;
   }
 
   .hero-photo-lobby {

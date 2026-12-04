@@ -8,8 +8,8 @@ import ItemFeed from '../components/ItemFeed.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import RoperoCalc from '../components/RoperoCalc.jsx';
 
-// Fotos del cartel de inicio (client/public/portada). La primera queda detrás de la tarjeta.
-const HERO_PHOTOS = ['edificio', 'cebra', 'lobby', 'espejo'];
+// Fotos del cartel de inicio (client/public/portada). Detrás de la tarjeta va un fondo liso.
+const HERO_PHOTOS = ['cebra', 'lobby'];
 
 function Hero() {
   return (
