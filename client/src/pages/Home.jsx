@@ -8,24 +8,27 @@ import ItemFeed from '../components/ItemFeed.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import RoperoCalc from '../components/RoperoCalc.jsx';
 
-// Fotos del cartel de inicio (client/public/portada). Detrás de la tarjeta va el closet dibujado.
+// Fotos del cartel de inicio (client/public/portada): van como cuadros sobre el closet dibujado.
 const HERO_PHOTOS = ['cebra', 'lobby'];
 
 // Closet dibujado: cuatro estantes con pilas de ropa, cajas y carteras en los colores de la marca.
+// Es un mosaico de 660 x 560 que se repite a lo ancho, así llena todo el cartel sin deformarse.
 const CLOSET_SHELVES = [130, 270, 410, 550];
 const CLOSET_COLORS = { r: '#d61f26', d: '#a3121c', n: '#17140f', w: '#ffffff', p: '#f3cfc6', s: '#ef8e86' };
 const CLOSET_EDGE = 'rgb(23 20 15 / 0.18)';
 // [qué es, posición horizontal, estante, colores]
 const CLOSET_ITEMS = [
-  ['pila', 30, 0, 'nwrw'], ['pila', 136, 0, 'snw'], ['caja', 250, 0, 'w'], ['pila', 372, 0, 'wdwnp'], ['pila', 476, 0, 'rw'], ['cartera', 584, 0, 'n'],
-  ['pila', 30, 1, 'wrw'], ['caja', 140, 1, 'r'], ['pila', 372, 1, 'nws'], ['caja', 484, 1, 'w'], ['pila', 584, 1, 'dwp'],
-  ['cartera', 40, 2, 'r'], ['pila', 136, 2, 'pwd'], ['pila', 372, 2, 'wn'], ['pila', 476, 2, 'wnwr'], ['caja', 572, 2, 'w'],
-  ['pila', 30, 3, 'wnr'], ['pila', 136, 3, 'pwdw'], ['caja', 250, 3, 'w'], ['cartera', 386, 3, 'n'], ['pila', 476, 3, 'nwsw'], ['caja', 572, 3, 'r'],
+  ['pila', 22, 0, 'nwrw'], ['pila', 128, 0, 'snw'], ['caja', 240, 0, 'w'], ['pila', 364, 0, 'wdwnp'], ['pila', 468, 0, 'rw'], ['cartera', 578, 0, 'n'],
+  ['pila', 22, 1, 'wrw'], ['caja', 128, 1, 'r'], ['cartera', 256, 1, 'n'], ['pila', 364, 1, 'nws'], ['caja', 468, 1, 'w'], ['pila', 570, 1, 'dwp'],
+  ['cartera', 32, 2, 'r'], ['pila', 128, 2, 'pwd'], ['pila', 240, 2, 'wnr'], ['pila', 364, 2, 'wn'], ['pila', 468, 2, 'wnwr'], ['caja', 560, 2, 'w'],
+  ['pila', 22, 3, 'wnr'], ['pila', 128, 3, 'pwdw'], ['caja', 240, 3, 'w'], ['cartera', 380, 3, 'n'], ['pila', 468, 3, 'nwsw'], ['caja', 560, 3, 'r'],
 ];
 
 function HeroCloset() {
   return (
-    <svg className="hero-closet" viewBox="0 0 660 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="hero-closet" aria-hidden="true">
+      <defs>
+        <pattern id="closet-mosaico" width="660" height="560" patternUnits="userSpaceOnUse">
       {CLOSET_SHELVES.map((y) => (
         <rect key={y} className="hero-closet-shelf" x="0" y={y} width="660" height="8" />
       ))}
@@ -57,6 +60,9 @@ function HeroCloset() {
           </g>
         );
       })}
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#closet-mosaico)" />
     </svg>
   );
 }
@@ -66,9 +72,11 @@ function Hero() {
     <section className="hero">
       <div className="hero-photos" aria-hidden="true">
         <HeroCloset />
-        {HERO_PHOTOS.map((name) => (
-          <img key={name} className={`hero-photo hero-photo-${name}`} src={`/portada/${name}.webp`} alt="" decoding="async" />
-        ))}
+        <div className="hero-frames">
+          {HERO_PHOTOS.map((name) => (
+            <img key={name} className={`hero-photo hero-photo-${name}`} src={`/portada/${name}.webp`} alt="" decoding="async" />
+          ))}
+        </div>
       </div>
       <div className="hero-copy">
         <h1>

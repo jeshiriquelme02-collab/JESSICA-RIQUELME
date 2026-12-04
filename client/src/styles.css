@@ -437,7 +437,7 @@ textarea {
 
 /* ---------------------------------------------------------- portada */
 
-/* Cartel de inicio: fotos de fondo y una tarjeta blanca encima con la frase y el botón. */
+/* Cartel de inicio: closet dibujado de fondo, tarjeta blanca con la frase y las fotos como cuadros. */
 .hero {
   position: relative;
   display: flex;
@@ -453,25 +453,14 @@ textarea {
 .hero-photos {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: minmax(520px, 1.8fr) 1fr 1fr;
-  gap: 5px;
   background: var(--brand-soft);
 }
 
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
-}
-
-/* La primera columna es el closet dibujado: la tarjeta va encima */
 .hero-closet {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 0;
 }
 
 .hero-closet-shelf {
@@ -484,12 +473,47 @@ textarea {
   }
 }
 
+/* Los cuadros: a la derecha de la tarjeta, con marco blanco y apenas inclinados */
+.hero-frames {
+  position: absolute;
+  inset: 0 0 0 536px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 28px;
+}
+
+.hero-photo {
+  height: 78%;
+  aspect-ratio: 27 / 44;
+  object-fit: cover;
+  border: 8px solid #fff;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.25);
+}
+
 .hero-photo-cebra {
   object-position: 50% 35%;
+  transform: rotate(-3deg);
 }
 
 .hero-photo-lobby {
   object-position: 50% 25%;
+  transform: rotate(2.5deg);
+}
+
+/* Si no entran los dos cuadros, queda uno; si no entra ninguno, queda solo el closet */
+@media (max-width: 1100px) {
+  .hero-photo-lobby {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-frames {
+    display: none;
+  }
 }
 
 .hero-copy {
@@ -2098,8 +2122,8 @@ textarea {
     padding: 32px;
   }
 
-  .hero-photos {
-    grid-template-columns: minmax(440px, 1.4fr) 1fr 1fr;
+  .hero-frames {
+    left: 488px;
   }
 
   .calc {
@@ -2228,8 +2252,6 @@ textarea {
     position: relative;
     inset: auto;
     height: min(108vw, 440px);
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
     border-radius: 22px;
     overflow: hidden;
   }
@@ -2238,8 +2260,27 @@ textarea {
     display: none;
   }
 
+  .hero-frames {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    height: 100%;
+    padding: 0;
+    background: var(--surface);
+  }
+
+  .hero-photo,
   .hero-photo-lobby {
-    object-position: 50% 25%;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
   }
 
   .hero-copy {
