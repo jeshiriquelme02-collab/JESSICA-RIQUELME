@@ -190,6 +190,62 @@ async function main() {
   const spy = await diego('GET', `/api/conversations/${conv.body.id}`);
   check('Una tercera persona no puede leer la conversación', spy.status === 403 || spy.status === 404, `respondió ${spy.status}`);
 
+  // --- denunciar un mensaje o a un usuario
+  const received = thread.body.messages.find((m) => !m.mine);
+  const own = thread.body.messages.find((m) => m.mine);
+  const lorenaId = thread.body.other.id;
+  const repMsg = await fatima('POST', `/api/messages/${received.id}/report`, { json: { reason: 'acoso', detail: 'Prueba automática' } });
+  const repMsgAgain = await fatima('POST', `/api/messages/${received.id}/report`, { json: { reason: 'acoso' } });
+  check('Se puede denunciar un mensaje recibido', repMsg.status === 201 && repMsgAgain.status === 200 && repMsgAgain.body.already === true, `respondió ${repMsg.status} y ${repMsgAgain.status}`);
+  const repOwn = await fatima('POST', `/api/messages/${own.id}/report`, { json: { reason: 'spam' } });
+  const repSpy = await diego('POST', `/api/messages/${received.id}/report`, { json: { reason: 'spam' } });
+  check('Solo se denuncian mensajes recibidos en una conversación propia', repOwn.status === 400 && repSpy.status === 404, `respondió ${repOwn.status} y ${repSpy.status}`);
+  const repUser = await fatima('POST', `/api/users/${lorenaId}/report`, { json: { reason: 'estafa' } });
+  const repSelf = await lorena('POST', `/api/users/${lorenaId}/report`, { json: { reason: 'estafa' } });
+  const repAnon = await visitor('POST', `/api/users/${lorenaId}/report`, { json: { reason: 'estafa' } });
+  check('Se puede denunciar a otro usuario (no a uno mismo, ni sin cuenta)', repUser.status === 201 && repSelf.status === 400 && repAnon.status === 401, `respondió ${repUser.status}, ${repSelf.status} y ${repAnon.status}`);
+
+  // --- bloquear a un usuario
+  const fatimaId = (await lorena('GET', `/api/conversations/${conv.body.id}`)).body.other.id;
+  const fatimaItem = (await visitor('GET', `/api/items?user=${fatimaId}`)).body.items[0];
+  await fatima('POST', `/api/conversations/${conv.body.id}/messages`, { json: { body: 'Mensaje antes del bloqueo' } });
+  const block = await lorena('POST', `/api/users/${fatimaId}/block`);
+  const blockSelf = await lorena('POST', `/api/users/${lorenaId}/block`);
+  check('Se puede bloquear a otro usuario (no a uno mismo)', block.status === 201 && blockSelf.status === 400, `respondió ${block.status} y ${blockSelf.status}`);
+  const fromBlocked = await fatima('POST', `/api/conversations/${conv.body.id}/messages`, { json: { body: '¿Hola?' } });
+  const toBlocked = await lorena('POST', `/api/conversations/${conv.body.id}/messages`, { json: { body: 'Hola' } });
+  const newChat = await lorena('POST', `/api/items/${fatimaItem.id}/conversations`, { json: { body: 'Hola' } });
+  check('Con un bloqueo ninguno de los dos puede escribirle al otro', fromBlocked.status === 403 && toBlocked.status === 403 && newChat.status === 403, `respondió ${fromBlocked.status}, ${toBlocked.status} y ${newChat.status}`);
+  const inbox = await lorena('GET', '/api/conversations');
+  const unreadBlocked = await lorena('GET', '/api/me/unread');
+  const feed = await lorena('GET', `/api/items?q=${encodeURIComponent(fatimaItem.title)}`);
+  check(
+    'Quien bloquea deja de ver los mensajes y las publicaciones de esa persona',
+    !inbox.body.conversations.some((c) => c.id === conv.body.id) && unreadBlocked.body.count === 0 && !feed.body.items.some((i) => i.id === fatimaItem.id),
+    `sin leer ${unreadBlocked.body.count}`
+  );
+  const seenL = await lorena('GET', `/api/conversations/${conv.body.id}`);
+  const seenF = await fatima('GET', `/api/conversations/${conv.body.id}`);
+  const blocks = await lorena('GET', '/api/me/blocks');
+  const profile = await lorena('GET', `/api/users/${fatimaId}`);
+  check(
+    'El bloqueo se muestra a quien bloqueó y se puede consultar la lista',
+    seenL.body.blockedByMe === true && seenL.body.canMessage === false && seenF.body.blockedByMe === false && seenF.body.canMessage === false &&
+      blocks.body.users.some((u) => u.id === fatimaId) && profile.body.user.blockedByMe === true
+  );
+  const unblock = await lorena('DELETE', `/api/users/${fatimaId}/block`);
+  const afterUnblock = await fatima('POST', `/api/conversations/${conv.body.id}/messages`, { json: { body: 'Gracias por desbloquearme' } });
+  check('Al desbloquear se pueden volver a escribir', unblock.status === 200 && afterUnblock.status === 201, `respondió ${unblock.status} y ${afterUnblock.status}`);
+
+  // --- registro: hay que aceptar los términos
+  const nueva = client();
+  const account = { name: 'Cuenta De Prueba', email: 'nueva@demo.test', password: `${password}-nueva`, city: meta.body.cities[0], phone: '' };
+  const noTerms = await nueva('POST', '/api/auth/register', { json: account });
+  const withTerms = await nueva('POST', '/api/auth/register', { json: { ...account, acceptTerms: true } });
+  check('No se crea una cuenta sin aceptar los términos', noTerms.status === 400 && withTerms.status === 201, `respondió ${noTerms.status} y ${withTerms.status}`);
+  const bye = await nueva('DELETE', '/api/me');
+  check('Una cuenta nueva se puede borrar', bye.status < 300, `respondió ${bye.status}`);
+
   // --- vista previa al compartir (solo si la interfaz está compilada)
   if (fs.existsSync(path.join(ROOT, 'dist', 'index.html'))) {
     const home = await visitor('GET', '/');

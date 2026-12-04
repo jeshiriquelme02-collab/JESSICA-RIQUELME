@@ -53,9 +53,13 @@ Site en production : <https://pasalo.kazflow.com>.
 - Sans compte on peut parcourir et chercher. Il faut un compte pour publier, discuter, mettre en favori.
 - Contenu généré par les utilisateurs : annonces (photos, titre, description, prix), messages privés entre deux
   utilisateurs, profil public (nom, ville, date d'inscription, annonces).
-- Modération : bouton **« Denunciar publicación »** sur chaque annonce, conditions d'utilisation qui interdisent
-  le contenu illégal, suppression d'annonces et blocage de comptes par l'administrateur. Il n'y a pas de fonction
-  permettant à un utilisateur d'en bloquer un autre.
+- Inscription : case obligatoire **« Acepto los Términos y condiciones y la Política de privacidad »** (liens vers
+  `/terminos` et `/privacidad`) ; le serveur refuse la création du compte sans elle.
+- Modération : bouton **« Denunciar publicación »** sur chaque annonce ; **« Denunciar usuario »** et
+  **« Bloquear usuario »** sur le profil et dans le chat (les trois points en haut à droite) ; un drapeau
+  **« Denunciar este mensaje »** sous chaque message reçu. Un blocage coupe les messages dans les deux sens et se
+  retire depuis *Mi cuenta → Usuarios bloqueados*. Conditions d'utilisation qui interdisent le contenu illégal,
+  suppression d'annonces et suspension de comptes par l'administrateur.
 - Suppression du compte par l'utilisateur lui-même : **Mi cuenta → Eliminar mi cuenta** (efface profil, annonces,
   photos, favoris et messages).
 - Permissions Android : `INTERNET` et `CAMERA` (photographier l'article). **Pas de localisation**, pas de contacts,
@@ -63,7 +67,7 @@ Site en production : <https://pasalo.kazflow.com>.
 - La ville est choisie par l'utilisateur dans une liste : ce n'est pas la position de l'appareil.
 - Les photos sont recodées en WebP côté serveur et leurs métadonnées EXIF (dont le GPS) sont supprimées.
 - Connexions chiffrées (HTTPS). Mots de passe hachés avec scrypt.
-- Version à publier : `versionName 1.5`, `versionCode 6`.
+- Version à publier : `versionName 1.6`, `versionCode 7`.
 
 ## Tâches
 
@@ -94,8 +98,8 @@ l'exportation) et de créer l'application.
 
 1. **Tests → Test interne → Créer une release**.
 2. Signature : laisser **Play App Signing** activé (choix par défaut).
-3. Envoyer `app-release.aab`. Play Console doit afficher le package `py.com.pasalo.app`, version `6 (1.5)`.
-4. Nom de la release : `1.5 (6)`.
+3. Envoyer `app-release.aab`. Play Console doit afficher le package `py.com.pasalo.app`, version `7 (1.6)`.
+4. Nom de la release : `1.6 (7)`.
 5. Notes de version, langue `es-419` : le bloc « NOVEDADES DE ESTA VERSIÓN » de `textos-de-la-ficha.txt`.
 6. Onglet **Testeurs** : créer une liste `PasalO interno`. Demande à Briac les adresses Gmail à y mettre
    (la sienne et celle de Jessica au minimum).
@@ -129,8 +133,7 @@ Enregistre. Vérifie qu'aucun champ n'affiche d'erreur de longueur ou de dimensi
   (`fr.vinted`, vérifié le 4 décembre 2026) : Jessica veut que PasalO soit classée au même endroit.
 - Tags : Shopping, et les tags liés à la mode ou à la seconde main s'ils sont proposés.
 - Site web : `https://pasalo.kazflow.com`
-- Adresse e-mail de contact : **à demander à Briac.** Elle doit exister et être relevée. Si elle n'est pas encore
-  décidée, laisse le champ en attente et signale-le dans le rapport (c'est bloquant pour la production).
+- Adresse e-mail de contact : `jeshiriquelme02@gmail.com` (décidée par Jessica ; c'est aussi celle des pages légales).
 - Téléphone : laisser vide.
 
 ### 6. Contenu de l'application
@@ -156,7 +159,8 @@ application utilitaire / de communication (pas « jeu »). Réponses :
 - Les utilisateurs peuvent interagir ou échanger du contenu (messages, annonces, photos) : **Oui**.
 - Partage de la position de l'utilisateur avec d'autres utilisateurs : **Non**.
 - Achat de biens numériques : **Non**.
-- Signalement de contenu : **Oui** (bouton sur chaque annonce). Blocage d'un utilisateur par un autre : **Non**.
+- Signalement de contenu : **Oui** (annonces, utilisateurs et messages). Blocage d'un utilisateur par un autre :
+  **Oui**.
 
 **6.5 Public cible et contenu** : **18 ans et plus** uniquement. L'application n'est pas conçue pour les enfants.
 
@@ -222,9 +226,8 @@ sans son accord : les corrections passent par Jessica (son Claude publie avec `n
 ### 9. Production — seulement quand tout ceci est vrai
 
 - [ ] Le test interne s'installe et fonctionne sur le téléphone de Briac et celui de Jessica.
-- [ ] Une adresse e-mail de contact réelle est renseignée dans Play Console **et** sur le site (aujourd'hui
-      `client/src/pages/Legal.jsx` affiche `hola@pasalo.com.py`, un domaine pas encore actif : demander à Jessica
-      de la remplacer).
+- [ ] L'adresse de contact `jeshiriquelme02@gmail.com` est renseignée dans Play Console (elle est déjà sur le site
+      depuis la 1.6).
 - [ ] Les pages `/terminos` et `/privacidad` ont été relues (ce sont des brouillons).
 - [ ] La revue de sécurité (tâche 8) n'a plus de constat grave ouvert.
 - [ ] Toutes les déclarations de la tâche 6 sont au vert dans Play Console.

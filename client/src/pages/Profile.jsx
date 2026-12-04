@@ -8,6 +8,7 @@ import Avatar from '../components/Avatar.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import FounderBadge from '../components/FounderBadge.jsx';
 import ItemFeed from '../components/ItemFeed.jsx';
+import UserSafety from '../components/UserSafety.jsx';
 
 export default function Profile() {
   const { id } = useParams();
@@ -20,7 +21,7 @@ export default function Profile() {
     setProfile(null);
     setError('');
     api(`/users/${id}`).then((d) => setProfile(d.user)).catch((e) => setError(e.message));
-  }, [id]);
+  }, [id, user?.id]);
 
   if (error) return <div className="alert alert-error">{error}</div>;
   if (!profile) return <div className="loading">Cargando…</div>;
@@ -52,6 +53,14 @@ export default function Profile() {
             </div>
           )}
         </div>
+        {!isMe && (
+          <UserSafety
+            other={profile}
+            blocked={profile.blockedByMe}
+            next={`/u/${profile.id}`}
+            onBlockedChange={(value) => setProfile((p) => ({ ...p, blockedByMe: value }))}
+          />
+        )}
       </section>
 
       <h2 className="section-title">{isMe ? 'Mis publicaciones' : 'Publicaciones'}</h2>

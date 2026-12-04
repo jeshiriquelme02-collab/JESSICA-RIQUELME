@@ -12,8 +12,7 @@ doit s'arrêter pour te demander confirmation. Dépose le dossier dans ta sessio
 
 **À régler avec Jessica avant d'envoyer en révision** (détails plus bas) :
 
-1. une adresse e-mail de contact qui fonctionne (la fiche Play en exige une, et les pages légales affichent
-   encore `hola@pasalo.com.py`, un domaine pas encore actif) ;
+1. ~~l'adresse e-mail de contact~~ : réglé en 1.6, c'est `jeshiriquelme02@gmail.com` (fiche Play et pages légales) ;
 2. le mot de passe du compte de démonstration pour les reviewers de Google (compte créé le 4 décembre 2026 :
    `revision@pasalo.kazflow.com` ; Jessica te donne le mot de passe, il n'est écrit nulle part dans le dépôt) ;
 3. ta copie du dossier `pasalo-keystore/` (à transmettre par un canal sûr, pas dans le dépôt).
@@ -34,12 +33,12 @@ Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte)
 | `PasalO-android-google-play` | `app-release.aab` + `app-release.apk` (signés) | **Le `.aab` est le fichier à envoyer sur Play Console** ; l'`.apk` sert à installer directement sur un téléphone |
 | `PasalO-android-prueba` | `app-debug.apk` | Build de test, signature debug, pas pour le store |
 
-Version actuelle : `versionCode 6`, `versionName "1.5"` (`client/android/app/build.gradle`). Si une version
-précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.5.
+Version actuelle : `versionCode 7`, `versionName "1.6"` (`client/android/app/build.gradle`). Si une version
+précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.6.
 
 Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
 toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
-annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF. Sur ordinateur, le bandeau a en plus un dressing dessiné en fond et les photos sont présentées comme des cadres ; sur téléphone (donc dans l'app) rien ne change.
+annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF. Sur ordinateur, le bandeau a en plus un dressing dessiné en fond et les photos sont présentées comme des cadres ; sur téléphone (donc dans l'app) rien ne change. La 1.6 ajoute ce que Google exige pour les apps avec messagerie : dans le chat et sur le profil, « Denunciar usuario » et « Bloquear usuario » ; sous chaque message reçu, un petit drapeau « Denunciar este mensaje » ; à l'inscription, une case obligatoire « Acepto los Términos y condiciones y la Política de privacidad » ; et l'adresse de contact `jeshiriquelme02@gmail.com` dans les pages légales.
 Pour une nouvelle version : incrémenter `versionCode`, pousser, et reprendre l'artifact.
 
 ## 2. Clé de signature (keystore)
@@ -70,7 +69,7 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
      Elles montrent des annonces de démonstration (photos remplacées par des pictogrammes) : suffisantes pour
      publier, à remplacer par de vraies annonces quand il y en aura.
    - Catégorie : *Shopping* (la même que Vinted). Pays : Paraguay seulement au lancement ; le reste de l'Amérique
-     du Sud plus tard, après adaptation de la monnaie et des villes. E-mail de contact : à définir (voir aussi `client/src/pages/Legal.jsx`).
+     du Sud plus tard, après adaptation de la monnaie et des villes. E-mail de contact : `jeshiriquelme02@gmail.com` (la même que dans les pages légales).
 4. **Contenu de l'application** (menu Règles → Contenu de l'application), tout est obligatoire :
    - **Règles de confidentialité** : `https://pasalo.kazflow.com/privacidad`
      (STORES.md mentionne encore `pasalo.com.py` : c'est le futur domaine, pas encore actif).
@@ -83,8 +82,11 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
    - **Sécurité des données** : données collectées = nom, e-mail, téléphone (facultatif), photos, messages ;
      finalité = fonctionnement de l'app ; pas de partage avec des tiers, pas de publicité ; chiffrées en transit ;
      l'utilisateur peut demander la suppression (depuis l'app : *Mi cuenta → Eliminar mi cuenta*).
-   - **Contenu généré par les utilisateurs** : modération = bouton de signalement sur chaque annonce
-     (table `reports`), conditions interdisant le contenu illégal, blocage de comptes.
+   - **Contenu généré par les utilisateurs** : conditions à accepter à l'inscription (case obligatoire) ;
+     signalement d'une annonce (table `reports`), d'un utilisateur ou d'un message (table `user_reports`) ;
+     blocage d'un utilisateur par un autre (table `blocks` : plus aucun message dans les deux sens) ;
+     conditions interdisant le contenu illégal. **Attention** : les signalements sont enregistrés dans la base,
+     mais il n'y a pas encore d'écran pour les lire ; pour l'instant il faut les consulter dans la base du serveur.
    - **Applications financières / Santé / Actualités** : non concernées.
 5. **Production** : quand tout est au vert, créer une release de production avec le même AAB et envoyer en révision
    (1 à 7 jours la première fois).
@@ -93,8 +95,8 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
 
 - Le compte Kazflow étant un compte d'organisation déjà établi, le test fermé obligatoire de 14 jours
   (imposé aux comptes personnels créés après nov. 2023) ne devrait pas s'appliquer. À vérifier dans Play Console.
-- Les textes légaux (`/terminos`, `/privacidad`) sont des brouillons : à relire avant la mise en production,
-  et mettre une vraie adresse e-mail de contact dans `client/src/pages/Legal.jsx`.
+- Les textes légaux (`/terminos`, `/privacidad`) sont des brouillons : à relire avant la mise en production.
+  L'adresse de contact affichée est `jeshiriquelme02@gmail.com`.
 - Permissions Android demandées : `INTERNET` et `CAMERA` (prendre en photo l'article à publier). Pas de
   localisation, pas de contacts, pas de notifications. `minSdk 24`, `targetSdk 36`.
 - La connexion Google n'est pas disponible dans l'app native (seulement e-mail + mot de passe) ; prévu plus tard

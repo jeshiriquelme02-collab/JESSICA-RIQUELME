@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { LogOut, Trash2 } from 'lucide-react';
@@ -34,6 +34,20 @@ export default function Account() {
   const signOut = async () => {
     await logout();
     navigate('/');
+  };
+
+  // Usuarios bloqueados: desde acá se pueden desbloquear
+  const [blocks, setBlocks] = useState([]);
+  useEffect(() => {
+    api('/me/blocks').then((d) => setBlocks(d.users)).catch(() => {});
+  }, []);
+  const unblock = async (id) => {
+    try {
+      await api(`/users/${id}/block`, { method: 'DELETE' });
+      setBlocks((list) => list.filter((u) => u.id !== id));
+    } catch (err) {
+      setStatus({ type: 'error', text: err.message });
+    }
   };
 
   // Borrar la cuenta: dos pasos para evitar toques accidentales
@@ -81,6 +95,20 @@ export default function Account() {
       <button className="btn btn-soft btn-block" onClick={signOut}>
         <LogOut size={16} /> Cerrar sesión
       </button>
+
+      {blocks.length > 0 && (
+        <div className="blocked-list">
+          <h2>Usuarios bloqueados</h2>
+          <ul>
+            {blocks.map((u) => (
+              <li key={u.id}>
+                <Link to={`/u/${u.id}`}>{u.name}</Link>
+                <button type="button" className="btn btn-soft btn-sm" onClick={() => unblock(u.id)}>Desbloquear</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="danger-zone">
         {confirmDelete ? (

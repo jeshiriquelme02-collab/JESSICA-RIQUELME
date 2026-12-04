@@ -9,7 +9,7 @@ export default function Register() {
   const { user, register, meta } = useAuth();
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: '', email: '', password: '', city: 'Asunción', phone: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', city: 'Asunción', phone: '', acceptTerms: false });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const next = safeNext(params);
@@ -72,6 +72,18 @@ export default function Register() {
           <span>Celular / WhatsApp <em className="muted">(opcional)</em></span>
           <input type="tel" value={form.phone} onChange={set('phone')} placeholder="0981 123 456" autoComplete="tel" />
           <small className="muted">Si lo cargás, los compradores podrán escribirte por WhatsApp.</small>
+        </label>
+        <label className="terms-check">
+          <input
+            type="checkbox"
+            checked={form.acceptTerms}
+            onChange={(e) => setForm({ ...form, acceptTerms: e.target.checked })}
+            required
+          />
+          <span>
+            Acepto los <Link to="/terminos" target="_blank">Términos y condiciones</Link> y la{' '}
+            <Link to="/privacidad" target="_blank">Política de privacidad</Link>.
+          </span>
         </label>
         {error && <div className="alert alert-error">{error}</div>}
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creando cuenta…' : 'Crear cuenta'}</button>

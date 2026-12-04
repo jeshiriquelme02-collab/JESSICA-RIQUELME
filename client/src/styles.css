@@ -807,6 +807,145 @@ textarea {
   gap: 8px;
 }
 
+/* Denunciar o bloquear a un usuario (perfil y chat) */
+.user-safety {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 18px;
+}
+
+.user-safety .alert {
+  flex-basis: 100%;
+}
+
+.safety-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.profile-head > .user-safety,
+.profile-head > .report-form {
+  margin-top: 14px;
+  padding: 0 16px 14px;
+}
+
+.report-quote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--line);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+.chat-more {
+  margin-left: auto;
+}
+
+.chat-panel {
+  flex: none;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.chat-panel .report-form {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.bubble-report {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -4px -4px -4px 2px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bubble-report:hover {
+  background: var(--line);
+}
+
+.chat-blocked {
+  flex: none;
+  margin: 0;
+  padding: 12px 16px;
+  text-align: center;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+/* Casilla para aceptar los términos al registrarse */
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.terms-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--ink);
+}
+
+.google-terms {
+  margin: 0;
+}
+
+.blocked-list {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.blocked-list h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.blocked-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.blocked-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+}
+
 .danger-zone {
   margin-top: 24px;
   padding-top: 16px;

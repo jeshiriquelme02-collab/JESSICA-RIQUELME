@@ -58,6 +58,7 @@ const SCHEMA = `
     city          TEXT NOT NULL,
     phone         TEXT NOT NULL DEFAULT '',
     google_sub    TEXT NOT NULL DEFAULT '',
+    terms_accepted_at TEXT NOT NULL DEFAULT '',
     created_at    TEXT NOT NULL
   );
 
@@ -130,6 +131,27 @@ const SCHEMA = `
     detail     TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL
   );
+
+  -- Quién bloqueó a quién: ninguno de los dos puede escribirle al otro
+  CREATE TABLE IF NOT EXISTS blocks (
+    blocker_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    blocked_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (blocker_id, blocked_id)
+  );
+  CREATE INDEX IF NOT EXISTS idx_blocks_blocked ON blocks(blocked_id);
+
+  -- Denuncias a un usuario o a un mensaje (se guarda una copia del texto denunciado)
+  CREATE TABLE IF NOT EXISTS user_reports (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    reporter_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    target_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    message_id   INTEGER,
+    message_body TEXT NOT NULL DEFAULT '',
+    reason       TEXT NOT NULL,
+    detail       TEXT NOT NULL DEFAULT '',
+    created_at   TEXT NOT NULL
+  );
 `;
 
 async function init() {
@@ -146,6 +168,9 @@ async function init() {
   }
   if (!(await columns('users')).includes('google_sub')) {
     await db.execute("ALTER TABLE users ADD COLUMN google_sub TEXT NOT NULL DEFAULT ''");
+  }
+  if (!(await columns('users')).includes('terms_accepted_at')) {
+    await db.execute("ALTER TABLE users ADD COLUMN terms_accepted_at TEXT NOT NULL DEFAULT ''");
   }
 }
 

@@ -391,6 +391,8 @@ app.post('/api/auth/register', registerLimit, async (req, res) => {
   if (password.length > 200) fail(400, 'La contraseña es demasiado larga');
   const city = oneOf(body.city, CITY_SET, 'Ciudad');
   const phone = normalizePhone(body.phone);
+  // Las tiendas exigen aceptar las reglas antes de poder publicar o escribir
+  if (!parseBool(body.acceptTerms)) fail(400, 'Para crear la cuenta tenés que aceptar los Términos y la Política de privacidad');
 
   if (await get('SELECT 1 FROM users WHERE email = ?', [email])) {
     fail(409, 'Ya existe una cuenta con ese email. Ingresá con tu contraseña o con Google.');
@@ -398,8 +400,8 @@ app.post('/api/auth/register', registerLimit, async (req, res) => {
 
   const { hash, salt } = hashPassword(password);
   const result = await run(
-    'INSERT INTO users (name, email, password_hash, password_salt, city, phone, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [name, email, hash, salt, city, phone, now()]
+    'INSERT INTO users (name, email, password_hash, password_salt, city, phone, terms_accepted_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [name, email, hash, salt, city, phone, now(), now()]
   );
   const user = await get('SELECT * FROM users WHERE id = ?', [result.lastInsertRowid]);
   res.status(201).json({ token: await startSession(req, res, user.id), user: selfUser(user) });
@@ -441,11 +443,12 @@ app.post('/api/auth/google', loginLimit, async (req, res) => {
   if (user) {
     if (!user.google_sub) await run('UPDATE users SET google_sub = ? WHERE id = ?', [payload.sub, user.id]);
   } else {
-    // Sin contraseña (no se puede entrar con una vacía) y sin ciudad: se elige al publicar
+    // Sin contraseña (no se puede entrar con una vacía) y sin ciudad: se elige al publicar.
+    // Junto al botón de Google se avisa que crear la cuenta implica aceptar los términos.
     const name = String(payload.name || email.split('@')[0]).trim().slice(0, 60);
     const result = await run(
-      'INSERT INTO users (name, email, password_hash, password_salt, city, phone, google_sub, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      [name, email, '', '', '', '', payload.sub, now()]
+      'INSERT INTO users (name, email, password_hash, password_salt, city, phone, google_sub, terms_accepted_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [name, email, '', '', '', '', payload.sub, now(), now()]
     );
     user = await get('SELECT * FROM users WHERE id = ?', [result.lastInsertRowid]);
     created = true;
@@ -477,6 +480,8 @@ app.delete('/api/me', auth(true), async (req, res) => {
     await tx.run('DELETE FROM conversations WHERE buyer_id = ? OR seller_id = ?', [uid, uid]);
     await tx.run('DELETE FROM favorites WHERE user_id = ?', [uid]);
     await tx.run('DELETE FROM reports WHERE user_id = ?', [uid]);
+    await tx.run('DELETE FROM user_reports WHERE reporter_id = ? OR target_id = ?', [uid, uid]);
+    await tx.run('DELETE FROM blocks WHERE blocker_id = ? OR blocked_id = ?', [uid, uid]);
     await tx.run('DELETE FROM sessions WHERE user_id = ?', [uid]);
     await tx.run('DELETE FROM users WHERE id = ?', [uid]);
   });
@@ -497,8 +502,9 @@ app.patch('/api/me', auth(true), async (req, res) => {
 app.get('/api/me/unread', auth(true), async (req, res) => {
   const { n } = await get(
     `SELECT COUNT(*) AS n FROM messages m JOIN conversations c ON c.id = m.conversation_id
-     WHERE (c.buyer_id = ? OR c.seller_id = ?) AND m.sender_id <> ? AND m.read_at IS NULL`,
-    [req.user.id, req.user.id, req.user.id]
+     WHERE (c.buyer_id = ? OR c.seller_id = ?) AND m.sender_id <> ? AND m.read_at IS NULL
+       AND m.sender_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?)`,
+    [req.user.id, req.user.id, req.user.id, req.user.id]
   );
   res.json({ count: n });
 });
@@ -518,6 +524,10 @@ app.get('/api/items', auth(false), async (req, res) => {
     params.push(sellerId);
   } else {
     where.push("i.status <> 'sold'");
+    if (req.user) {
+      where.push('i.user_id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?)');
+      params.push(req.user.id);
+    }
   }
   if (q) {
     const like = `%${q.replace(/[\\%_]/g, (m) => '\\' + m)}%`;
@@ -672,15 +682,77 @@ app.get('/api/favorites', auth(true), async (req, res) => {
 
 // --- perfiles
 
-app.get('/api/users/:id', async (req, res) => {
+app.get('/api/users/:id', auth(false), async (req, res) => {
   const id = idParam(req.params.id);
   const user = await get('SELECT * FROM users WHERE id = ?', [id]);
   if (!user) fail(404, 'Este usuario no existe');
+  const blockedByMe = req.user ? await isBlocked(req.user.id, id) : false;
   const stats = await get(
     `SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'sold' THEN 1 ELSE 0 END) AS sold FROM items WHERE user_id = ?`,
     [id]
   );
-  res.json({ user: { ...publicUser(user), itemCount: stats.total, soldCount: stats.sold ?? 0 } });
+  res.json({ user: { ...publicUser(user), itemCount: stats.total, soldCount: stats.sold ?? 0, blockedByMe } });
+});
+
+// --- bloquear y denunciar usuarios (las tiendas lo exigen cuando hay mensajes privados)
+
+async function otherUser(req) {
+  const id = idParam(req.params.id);
+  if (id === req.user.id) fail(400, 'No podés hacer esto con tu propia cuenta');
+  if (!(await get('SELECT 1 FROM users WHERE id = ?', [id]))) fail(404, 'Este usuario no existe');
+  return id;
+}
+
+app.post('/api/users/:id/block', auth(true), async (req, res) => {
+  const id = await otherUser(req);
+  await run('INSERT INTO blocks (blocker_id, blocked_id, created_at) VALUES (?, ?, ?) ON CONFLICT (blocker_id, blocked_id) DO NOTHING', [req.user.id, id, now()]);
+  res.status(201).json({ blocked: true });
+});
+
+app.delete('/api/users/:id/block', auth(true), async (req, res) => {
+  const id = idParam(req.params.id);
+  await run('DELETE FROM blocks WHERE blocker_id = ? AND blocked_id = ?', [req.user.id, id]);
+  res.json({ blocked: false });
+});
+
+app.get('/api/me/blocks', auth(true), async (req, res) => {
+  const rows = await all(
+    'SELECT u.id, u.name FROM blocks b JOIN users u ON u.id = b.blocked_id WHERE b.blocker_id = ? ORDER BY b.created_at DESC',
+    [req.user.id]
+  );
+  res.json({ users: rows.map((u) => ({ id: u.id, name: u.name })) });
+});
+
+const USER_REPORT_REASONS = new Set(['estafa', 'acoso', 'ofensivo', 'spam', 'otro']);
+async function saveUserReport(req, res, targetId, message) {
+  const reason = oneOf(req.body?.reason, USER_REPORT_REASONS, 'Motivo');
+  const detail = text(req.body?.detail, { field: 'Detalle', max: 500 });
+  const already = message
+    ? await get('SELECT 1 FROM user_reports WHERE reporter_id = ? AND message_id = ?', [req.user.id, message.id])
+    : await get('SELECT 1 FROM user_reports WHERE reporter_id = ? AND target_id = ? AND message_id IS NULL', [req.user.id, targetId]);
+  if (already) return res.json({ ok: true, already: true });
+  await run(
+    'INSERT INTO user_reports (reporter_id, target_id, message_id, message_body, reason, detail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [req.user.id, targetId, message?.id ?? null, message?.body ?? '', reason, detail, now()]
+  );
+  res.status(201).json({ ok: true });
+}
+
+app.post('/api/users/:id/report', auth(true), reportLimit, async (req, res) => {
+  await saveUserReport(req, res, await otherUser(req), null);
+});
+
+// Solo se puede denunciar un mensaje recibido en una conversación propia
+app.post('/api/messages/:id/report', auth(true), reportLimit, async (req, res) => {
+  const id = idParam(req.params.id);
+  const message = await get(
+    `SELECT m.id, m.body, m.sender_id FROM messages m JOIN conversations c ON c.id = m.conversation_id
+     WHERE m.id = ? AND (c.buyer_id = ? OR c.seller_id = ?)`,
+    [id, req.user.id, req.user.id]
+  );
+  if (!message) fail(404, 'Mensaje no encontrado');
+  if (message.sender_id === req.user.id) fail(400, 'No podés denunciar un mensaje tuyo');
+  await saveUserReport(req, res, message.sender_id, message);
 });
 
 // --- mensajes
@@ -690,6 +762,14 @@ async function addMessage(conn, conversationId, senderId, body) {
   const result = await conn.run('INSERT INTO messages (conversation_id, sender_id, body, created_at) VALUES (?, ?, ?, ?)', [conversationId, senderId, body, t]);
   await conn.run('UPDATE conversations SET updated_at = ? WHERE id = ?', [t, conversationId]);
   return { id: result.lastInsertRowid, mine: true, body, createdAt: t, read: false };
+}
+
+const isBlocked = async (blockerId, blockedId) =>
+  Boolean(await get('SELECT 1 FROM blocks WHERE blocker_id = ? AND blocked_id = ?', [blockerId, blockedId]));
+
+async function assertCanMessage(user, otherId) {
+  if (await isBlocked(user.id, otherId)) fail(403, 'Bloqueaste a este usuario. Desbloquealo para poder escribirle.');
+  if (await isBlocked(otherId, user.id)) fail(403, 'No podés enviarle mensajes a este usuario.');
 }
 
 async function getConversation(id, user) {
@@ -703,6 +783,7 @@ app.post('/api/items/:id/conversations', auth(true), async (req, res) => {
   const item = await get('SELECT id, user_id, status FROM items WHERE id = ?', [itemId]);
   if (!item) fail(404, 'Esta publicación no existe');
   if (item.user_id === req.user.id) fail(400, 'No podés enviarte mensajes a vos mismo');
+  await assertCanMessage(req.user, item.user_id);
   const body = text(req.body?.body, { field: 'Mensaje', min: 1, max: 1000, required: true });
 
   const conversationId = await transaction(async (tx) => {
@@ -731,9 +812,10 @@ app.get('/api/conversations', auth(true), async (req, res) => {
      FROM conversations c
      JOIN items i ON i.id = c.item_id
      JOIN users o ON o.id = CASE WHEN c.buyer_id = ? THEN c.seller_id ELSE c.buyer_id END
-     WHERE c.buyer_id = ? OR c.seller_id = ?
+     WHERE (c.buyer_id = ? OR c.seller_id = ?)
+       AND o.id NOT IN (SELECT blocked_id FROM blocks WHERE blocker_id = ?)
      ORDER BY c.updated_at DESC`,
-    [uid, uid, uid, uid]
+    [uid, uid, uid, uid, uid]
   );
   res.json({
     conversations: rows.map((r) => ({
@@ -758,10 +840,13 @@ app.get('/api/conversations/:id', auth(true), async (req, res) => {
   const otherId = conv.buyer_id === uid ? conv.seller_id : conv.buyer_id;
   const other = await get('SELECT * FROM users WHERE id = ?', [otherId]);
   const messages = await all('SELECT * FROM messages WHERE conversation_id = ? ORDER BY id', [conv.id]);
+  const blockedByMe = await isBlocked(uid, otherId);
 
   res.json({
     id: conv.id,
     role: conv.seller_id === uid ? 'seller' : 'buyer',
+    blockedByMe,
+    canMessage: !blockedByMe && !(await isBlocked(otherId, uid)),
     item: { ...item, cover: thumbUrl(cover?.filename) },
     other: publicUser(other),
     messages: messages.map((m) => ({
@@ -776,6 +861,7 @@ app.get('/api/conversations/:id', auth(true), async (req, res) => {
 
 app.post('/api/conversations/:id/messages', auth(true), async (req, res) => {
   const conv = await getConversation(idParam(req.params.id), req.user);
+  await assertCanMessage(req.user, conv.buyer_id === req.user.id ? conv.seller_id : conv.buyer_id);
   const body = text(req.body?.body, { field: 'Mensaje', min: 1, max: 1000, required: true });
   res.status(201).json(await addMessage({ run }, conv.id, req.user.id, body));
 });

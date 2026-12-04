@@ -1,7 +1,7 @@
 // Textos legales. Son un borrador razonable para arrancar: conviene que los
 // revise un abogado antes de publicar en las tiendas.
-const CONTACT = 'hola@pasalo.com.py';
-const UPDATED = '6 de noviembre de 2026';
+const CONTACT = 'jeshiriquelme02@gmail.com';
+const UPDATED = '4 de diciembre de 2026';
 
 export function Terms() {
   return (
@@ -18,8 +18,8 @@ export function Terms() {
 
       <h2>2. Tu cuenta</h2>
       <p>
-        Tenés que ser mayor de 18 años, usar datos verdaderos y cuidar tu contraseña. Sos responsable de lo que se hace con tu
-        cuenta. Podés eliminarla cuando quieras desde "Mi cuenta"; al hacerlo se borran tus publicaciones, fotos, favoritos y
+        Para crear una cuenta tenés que aceptar estos términos y la política de privacidad. Tenés que ser mayor de 18 años,
+        usar datos verdaderos y cuidar tu contraseña. Sos responsable de lo que se hace con tu cuenta. Podés eliminarla cuando quieras desde "Mi cuenta"; al hacerlo se borran tus publicaciones, fotos, favoritos y
         mensajes.
       </p>
 
@@ -37,8 +37,9 @@ export function Terms() {
       <h2>4. Conducta</h2>
       <p>
         Tratá a los demás con respeto. No se permite acoso, discriminación, spam, estafas ni intentos de engañar a otras
-        personas. Cualquier usuario puede denunciar una publicación; podemos retirar contenido o suspender cuentas que
-        incumplan estas reglas, sin aviso previo.
+        personas, ni en las publicaciones ni en los mensajes. Cualquier usuario puede denunciar una publicación, un mensaje o
+        a otro usuario, y también bloquearlo para que no pueda volver a escribirle. Revisamos las denuncias y podemos retirar
+        contenido o suspender cuentas que incumplan estas reglas, sin aviso previo.
       </p>
 
       <h2>5. Seguridad en las operaciones</h2>
@@ -68,7 +69,8 @@ export function Privacy() {
         <li><strong>Cuenta:</strong> nombre, email, ciudad, contraseña (cifrada, nunca en texto plano) y, si lo cargás, tu número de celular.</li>
         <li><strong>Si entrás con Google:</strong> Google nos comparte solo tu nombre, tu correo y un identificador de tu cuenta. No vemos tu contraseña de Google ni nada más de tu cuenta.</li>
         <li><strong>Publicaciones:</strong> fotos, títulos, descripciones, precios y estado de tus artículos. Al subir una foto le borramos los datos ocultos que agrega el celular, como el lugar donde se sacó.</li>
-        <li><strong>Actividad:</strong> favoritos, mensajes con otros usuarios y denuncias.</li>
+        <li><strong>Actividad:</strong> favoritos, mensajes con otros usuarios, denuncias y usuarios que bloqueaste. Si alguien denuncia un mensaje, guardamos una copia de ese mensaje junto a la denuncia para poder revisarla.</li>
+        <li><strong>Aceptación:</strong> la fecha en la que aceptaste los términos y esta política al crear tu cuenta.</li>
         <li><strong>Técnicos:</strong> datos mínimos para que el servicio funcione, como la sesión iniciada.</li>
       </ul>
 
@@ -97,7 +99,7 @@ export function Privacy() {
       <h2>Cuánto tiempo y cómo borrarlos</h2>
       <p>
         Guardamos tus datos mientras tengas la cuenta. Podés eliminarla en cualquier momento desde "Mi cuenta": se borran tu
-        perfil, publicaciones, fotos, favoritos y mensajes de forma definitiva. También podés pedirlo escribiendo a{' '}
+        perfil, publicaciones, fotos, favoritos, mensajes, denuncias y bloqueos de forma definitiva. También podés pedirlo escribiendo a{' '}
         <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
       </p>
 

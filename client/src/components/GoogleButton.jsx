@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { IS_NATIVE_APP } from '../api.js';
 import { useAuth } from '../auth.jsx';
 
@@ -75,6 +76,10 @@ export default function GoogleButton({ onDone, text = 'continue_with' }) {
   return (
     <div className="google-auth">
       <div ref={box} className="google-btn" />
+      <p className="muted small center google-terms">
+        Al continuar con Google aceptás los <Link to="/terminos">Términos</Link> y la{' '}
+        <Link to="/privacidad">Política de privacidad</Link>.
+      </p>
       {error && <div className="alert alert-error">{error}</div>}
       <div className="divider"><span>o con tu correo</span></div>
     </div>

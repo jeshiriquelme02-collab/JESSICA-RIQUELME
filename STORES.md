@@ -164,7 +164,7 @@ Tenelo listo antes de empezar, se tarda más en esto que en compilar:
 - **Correo de soporte** y, en Apple, un teléfono de contacto.
 - **Formulario de datos** (Google "Seguridad de los datos", Apple "Privacidad de la app"): declarar que se recogen nombre, email, teléfono (opcional), fotos y mensajes; que se usan para el funcionamiento de la app; que no se comparten con terceros ni se usan para publicidad; que el usuario puede pedir su borrado.
 - **Cuenta de prueba** para los revisores: creá una cuenta demo con publicaciones y poné el email y la contraseña en las notas de revisión.
-- **Contenido generado por usuarios**: ambas tiendas preguntan si hay moderación. Respuesta: sí, botón de denuncia, términos que prohíben contenido ilegal y bloqueo de cuentas.
+- **Contenido generado por usuarios**: ambas tiendas preguntan si hay moderación. Respuesta: sí. Para registrarse hay que aceptar los términos; se puede denunciar una publicación, un usuario o un mensaje; cualquier usuario puede bloquear a otro (deja de recibir sus mensajes); los términos prohíben contenido ilegal y se pueden suspender cuentas.
 
 ## Después de publicar
 
