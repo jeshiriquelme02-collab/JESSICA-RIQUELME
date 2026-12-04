@@ -69,7 +69,8 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
    - Captures d'écran : 8 captures 1080×2160 prêtes dans `tienda/google-play/capturas/` (Play en demande au moins 2).
      Elles montrent des annonces de démonstration (photos remplacées par des pictogrammes) : suffisantes pour
      publier, à remplacer par de vraies annonces quand il y en aura.
-   - Catégorie : *Shopping*. E-mail de contact : à définir (voir aussi `client/src/pages/Legal.jsx`).
+   - Catégorie : *Shopping* (la même que Vinted). Pays : Paraguay seulement au lancement ; le reste de l'Amérique
+     du Sud plus tard, après adaptation de la monnaie et des villes. E-mail de contact : à définir (voir aussi `client/src/pages/Legal.jsx`).
 4. **Contenu de l'application** (menu Règles → Contenu de l'application), tout est obligatoire :
    - **Règles de confidentialité** : `https://pasalo.kazflow.com/privacidad`
      (STORES.md mentionne encore `pasalo.com.py` : c'est le futur domaine, pas encore actif).

@@ -125,7 +125,9 @@ Enregistre. Vérifie qu'aucun champ n'affiche d'erreur de longueur ou de dimensi
 
 **Présence sur le Play Store → Paramètres de la fiche** :
 
-- Type : Application. Catégorie : **Shopping**. Tags : Shopping (et « Mode » s'il est proposé).
+- Type : Application. Catégorie : **Shopping** (« Compras »). C'est la catégorie de Vinted sur Google Play
+  (`fr.vinted`, vérifié le 4 décembre 2026) : Jessica veut que PasalO soit classée au même endroit.
+- Tags : Shopping, et les tags liés à la mode ou à la seconde main s'ils sont proposés.
 - Site web : `https://pasalo.kazflow.com`
 - Adresse e-mail de contact : **à demander à Briac.** Elle doit exister et être relevée. Si elle n'est pas encore
   décidée, laisse le champ en attente et signale-le dans le rapport (c'est bloquant pour la production).
@@ -198,7 +200,13 @@ CONFIRMATION avant d'enregistrer chaque déclaration.
 
 ### 7. Pays
 
-**Production → Pays/régions** : ajouter **Paraguay** uniquement.
+**Production → Pays/régions** : ajouter **Paraguay** uniquement pour le lancement. Faire de même pour le test
+interne si Play Console le demande.
+
+Plus tard, Jessica veut ouvrir au reste de l'**Amérique du Sud**. Ne pas ajouter ces pays maintenant : l'app
+affiche les prix en guaraníes et ne propose que des villes du Paraguay. Avant d'ajouter un pays il faudra adapter
+la monnaie et la liste des villes dans le code (et prévoir le portugais pour le Brésil), puis ajouter le pays ici
+et, si besoin, une fiche traduite. Le signaler dans le rapport comme étape future, sans rien bloquer.
 
 ### 8. Contrôle de sécurité du code (demandé par Briac avant l'ouverture au public)
 
