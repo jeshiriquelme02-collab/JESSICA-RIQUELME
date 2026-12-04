@@ -4,7 +4,6 @@ import { useAuth } from '../auth.jsx';
 import { safeNext } from './Login.jsx';
 import { Award } from 'lucide-react';
 import GoogleButton from '../components/GoogleButton.jsx';
-import Logo from '../components/Logo.jsx';
 
 export default function Register() {
   const { user, register, meta } = useAuth();
@@ -34,7 +33,7 @@ export default function Register() {
 
   return (
     <div className="auth-card">
-      <Logo size={44} />
+      <span className="logo-text auth-brand">PasalO</span>
       <h1>Crear cuenta</h1>
       <p className="muted">Gratis y sin comisión. En un minuto ya podés publicar.</p>
       {meta?.foundersLeft > 0 && (

@@ -1,4 +1,4 @@
-# 🍓 PasalO
+# PasalO
 
 Lo que ya no usás, hacelo plata. El marketplace de segunda mano de Paraguay.
 

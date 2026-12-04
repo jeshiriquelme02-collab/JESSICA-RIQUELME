@@ -7,7 +7,6 @@ import { formatGs, formatNumber } from '../format.js';
 import { categoryIcon } from '../icons.js';
 import ItemFeed from '../components/ItemFeed.jsx';
 import EmptyState from '../components/EmptyState.jsx';
-import Logo from '../components/Logo.jsx';
 import RoperoCalc from '../components/RoperoCalc.jsx';
 
 function Hero() {
@@ -21,9 +20,6 @@ function Hero() {
 
   return (
     <section className="hero">
-      <div className="hero-berry" aria-hidden="true">
-        <Logo size={520} />
-      </div>
       <div className="hero-copy">
         <span className="eyebrow">
           <Sparkles size={14} /> Comprá y vendé usado, entre paraguayos

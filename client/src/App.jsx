@@ -5,7 +5,6 @@ import { RequireAuth } from './auth.jsx';
 import Header from './components/Header.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import EmptyState from './components/EmptyState.jsx';
-import Logo from './components/Logo.jsx';
 import Home from './pages/Home.jsx';
 import ItemDetail from './pages/ItemDetail.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
@@ -56,7 +55,6 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <Logo size={28} />
             <div>
               <strong>PasalO</strong>
               <p>Lo que ya no usás, hacelo plata. Sin comisión, entre paraguayos.</p>

@@ -9,7 +9,7 @@
   --ink: #17140f;
   --ink-2: #6b665c;
   --line: #e7e2d8;
-  /* Paleta frutilla: rojos de la cáscara, rosado de la pulpa, verde de la hoja.
+  /* Paleta: rojos fuertes, rosado suave y verde hoja.
      El amarillo (--new) se usa solo en la etiqueta "Nuevo". */
   --brand: #d61f26;
   --brand-soft: #fbe9e3;
@@ -331,16 +331,17 @@ textarea {
   flex-shrink: 0;
 }
 
-.logo-mark {
-  display: block;
-  flex-shrink: 0;
-}
-
 .logo-text {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.6rem;
   letter-spacing: -0.04em;
+}
+
+/* El nombre arriba de "Ingresar" y "Crear cuenta" */
+.auth-brand {
+  display: block;
+  font-size: 1.5rem;
 }
 
 .search {
@@ -451,25 +452,6 @@ textarea {
   color: var(--hero-ink);
   overflow: hidden;
   border: 1px solid var(--line);
-}
-
-/* Frutilla gigante de fondo, como marca de agua */
-.hero-berry {
-  position: absolute;
-  right: 4%;
-  top: -130px;
-  opacity: 0.22;
-  transform: rotate(-10deg);
-  pointer-events: none;
-}
-
-@media (max-width: 960px) {
-  .hero-berry {
-    right: -120px;
-    top: auto;
-    bottom: -160px;
-    opacity: 0.16;
-  }
 }
 
 .hero-copy,

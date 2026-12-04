@@ -40,7 +40,7 @@ npm run app:ios
 
 Abre Xcode con el proyecto. Después:
 
-1. Arriba, elegí un simulador (por ejemplo *iPhone 16*) y tocá ▶. Tiene que abrir PasalO con la frutilla.
+1. Arriba, elegí un simulador (por ejemplo *iPhone 16*) y tocá ▶. Tiene que abrir PasalO, con el nombre en la pantalla de inicio.
 2. **En tu propio iPhone, gratis**: Xcode → *Settings → Accounts* → agregá tu Apple ID. En el proyecto *App* → *Signing & Capabilities* → *Team*: tu nombre (*Personal Team*). Conectá el iPhone por cable, elegilo arriba y ▶. En el iPhone: *Ajustes → General → VPN y gestión de dispositivos* → confiar en el desarrollador. Con cuenta gratuita la instalación dura 7 días.
 3. **Manifiesto de privacidad** (lo exige la App Store): *File → New → File from Template… → App Privacy*, guardalo dentro de `App/` con el target *App* marcado. Declarar como datos recogidos: nombre, email, teléfono (opcional), fotos y contenido del usuario; usados para la funcionalidad de la app; **sin tracking**.
 4. **Para publicar en la App Store** hace falta **Apple Developer Program (USD 99/año)**. Con esa cuenta: *Team* = la cuenta paga → subir `CFBundleShortVersionString`/`CURRENT_PROJECT_VERSION` si corresponde → *Product → Archive* → *Distribute App → App Store Connect*. Lo que piden en App Store Connect está en [STORES.md](STORES.md).

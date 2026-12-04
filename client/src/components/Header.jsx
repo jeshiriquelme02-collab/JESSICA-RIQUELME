@@ -3,7 +3,6 @@ import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { Heart, MessageCircle, Plus, Search } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
 import Avatar from './Avatar.jsx';
-import Logo from './Logo.jsx';
 
 export default function Header() {
   const { user, unread } = useAuth();
@@ -24,7 +23,6 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="logo" aria-label="PasalO, inicio">
-          <Logo size={38} />
           <span className="logo-text">PasalO</span>
         </Link>
 
