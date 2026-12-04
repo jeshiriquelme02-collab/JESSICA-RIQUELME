@@ -9,7 +9,7 @@ import EmptyState from '../components/EmptyState.jsx';
 import RoperoCalc from '../components/RoperoCalc.jsx';
 
 // Fotos del cartel de inicio (client/public/portada). La primera queda detrás de la tarjeta.
-const HERO_PHOTOS = ['edificio', 'espejo', 'lobby'];
+const HERO_PHOTOS = ['edificio', 'cebra', 'lobby', 'espejo'];
 
 function Hero() {
   return (
