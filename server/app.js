@@ -807,8 +807,8 @@ if (DIST) {
   const siteTags = [
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="PasalO" />`,
-    `<meta property="og:title" content="PasalO · Lo que ya no usás, hacelo plata" />`,
-    `<meta property="og:description" content="Comprá y vendé usado en Paraguay. Publicás gratis en un minuto y la plata es toda tuya: sin comisión." />`,
+    `<meta property="og:title" content="PasalO · Lo que ya no usás, pasalo" />`,
+    `<meta property="og:description" content="Comprá y vendé usado en Paraguay. Publicás gratis en un minuto, sin comisión." />`,
     `<meta property="og:image" content="${PUBLIC_URL}/icons/compartir.jpg" />`,
     `<meta property="og:image:width" content="1024" />`,
     `<meta property="og:image:height" content="500" />`,

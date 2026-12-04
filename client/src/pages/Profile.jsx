@@ -60,8 +60,8 @@ export default function Profile() {
         empty={
           <EmptyState
             icon={Package}
-            title={isMe ? 'Tu ropero todavía no da plata' : 'Este usuario no tiene publicaciones'}
-            text={isMe ? 'Esa remera que no usás vale unos Gs. 30.000. Empezá por ahí.' : undefined}
+            title={isMe ? 'Todavía no publicaste nada' : 'Este usuario no tiene publicaciones'}
+            text={isMe ? 'Empezá por esa prenda linda que ya no usás.' : undefined}
           >
             {isMe && <Link to="/vender" className="btn btn-primary">Publicar lo primero</Link>}
           </EmptyState>

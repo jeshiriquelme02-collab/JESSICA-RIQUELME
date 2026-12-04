@@ -57,7 +57,7 @@ export default function App() {
           <div className="footer-brand">
             <div>
               <strong>PasalO</strong>
-              <p>Lo que ya no usás, hacelo plata. Sin comisión, entre paraguayos.</p>
+              <p>Lo que ya no usás, pasalo. Sin comisión, entre paraguayos.</p>
             </div>
           </div>
           <p className="footer-note">

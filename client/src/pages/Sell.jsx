@@ -85,7 +85,7 @@ export default function Sell() {
 
   return (
     <div className="narrow">
-      <h1 className="page-title">Hacelo plata</h1>
+      <h1 className="page-title">Publicá tu artículo</h1>
       <p className="muted">Unas fotos, un precio y listo. Sin comisión: lo que pidas es tuyo.</p>
 
       <form className="form" onSubmit={submit}>

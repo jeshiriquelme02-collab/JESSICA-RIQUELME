@@ -21,7 +21,7 @@ function Hero() {
       </div>
       <div className="hero-copy">
         <h1>
-          Lo que ya no usás, <em>hoy es plata.</em>
+          Lo que ya no usás, <em>PasalO.</em>
         </h1>
         <p>Publicás gratis en un minuto. Sin comisión.</p>
         <div className="hero-actions">
@@ -180,7 +180,7 @@ export default function Home() {
           query={params.toString()}
           onTotal={setTotal}
           empty={
-            <EmptyState icon={SearchX} title="No encontramos nada con esos filtros" text="Probá con otra búsqueda. ¿Tenés uno guardado? Publicalo y hacelo plata.">
+            <EmptyState icon={SearchX} title="No encontramos nada con esos filtros" text="Probá con otra búsqueda. ¿Tenés uno guardado? Publicalo y pasalo.">
               <Link to="/vender" className="btn btn-primary">Vender el mío</Link>
             </EmptyState>
           }

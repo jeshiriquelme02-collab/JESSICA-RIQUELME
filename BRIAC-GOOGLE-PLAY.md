@@ -43,7 +43,7 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
    testeurs. Permet d'installer l'app depuis le Play Store sur vos téléphones avant publication.
 3. **Fiche du Play Store** (Croissance → Fiche principale du Play Store) :
    - Nom : `PasalO`
-   - Description courte (80 car.) : `Lo que ya no usás, hacelo plata. Comprá y vendé usado en Paraguay, sin comisión.`
+   - Description courte (80 car.) : `Lo que ya no usás, pasalo. Comprá y vendé usado en Paraguay, sin comisión.`
    - Description longue : marketplace d'occasion au Paraguay ; photos, prix en guaraníes, paiement en main propre,
      sans commission, chat et WhatsApp avec le vendeur, favoris, échanges acceptés.
    - Icône 512×512 : `client/resources/icon-only.png`

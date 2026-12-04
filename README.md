@@ -1,6 +1,6 @@
 # PasalO
 
-Lo que ya no usás, hacelo plata. El marketplace de segunda mano de Paraguay.
+Lo que ya no usás, pasalo. El marketplace de segunda mano de Paraguay.
 
 Marketplace de segunda mano para Paraguay, al estilo Vinted. Los usuarios se registran, suben sus artículos con fotos, y los compradores los encuentran, los guardan en favoritos y le escriben al vendedor por chat o WhatsApp.
 
