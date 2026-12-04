@@ -64,9 +64,15 @@ el keystore y te diga qué pegar en cada secreto.
 
 **Sin cuenta de Apple** ya se puede compilar y ver la app: el flujo **iPhone virtual**
 (`.github/workflows/iphone-simulador.yml`) la compila en una Mac de GitHub, la abre en un iPhone
-virtual y guarda capturas (modo claro y oscuro) en la rama `ios-capturas` del repositorio y como
-archivo `PasalO-iphone-capturas` en la página de la ejecución. Corre solo cuando cambia algo en
-`client/ios/`, o a mano desde Actions. Las Mac de GitHub suelen tener cola: puede tardar.
+virtual y guarda capturas (modo claro y oscuro) en el repositorio y como archivo
+`PasalO-iphone-capturas-…` en la página de la ejecución. Corre solo cuando cambia algo en
+`client/ios/`, o a mano desde Actions.
+
+Se pide en dos tipos de Mac a la vez porque las Mac de GitHub suelen estar saturadas: la Intel
+(`macos-15-intel`) guarda sus capturas en la rama `ios-capturas-intel` y la nueva
+(`macos-latest`) en `ios-capturas`. El 4/12/2026 solo arrancó la Intel (unos 10 minutos); la
+nueva esperó 15 minutos en cola y GitHub la canceló. Resultado de ese día: compila sin errores
+con Xcode 26.3 y la pantalla de inicio se ve bien en un iPhone 17 Pro Max virtual (iOS 26.2).
 
 Para que la app corra en un **iPhone de verdad** (TestFlight o App Store) hace falta **Apple
 Developer Program (USD 99/año)**. Sin esa cuenta no hay forma de instalarla en un iPhone. Con la
