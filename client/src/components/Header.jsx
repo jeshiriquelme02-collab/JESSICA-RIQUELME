@@ -54,7 +54,7 @@ export default function Header() {
           ) : (
             <Link to="/entrar" className="btn btn-ghost">Ingresar</Link>
           )}
-          <Link to="/vender" className="btn btn-primary">
+          <Link to="/vender" className="btn btn-brand">
             <Plus size={18} strokeWidth={2.5} /> Vender
           </Link>
         </nav>

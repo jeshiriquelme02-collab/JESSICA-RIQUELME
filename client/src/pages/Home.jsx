@@ -1,47 +1,35 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Camera, LayoutGrid, MessageCircle, Plus, Repeat, SearchX, SlidersHorizontal, Sparkles, Tag } from 'lucide-react';
-import { api } from '../api.js';
+import { Camera, LayoutGrid, MessageCircle, Repeat, SearchX, SlidersHorizontal, Tag } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
-import { formatGs, formatNumber } from '../format.js';
+import { formatNumber } from '../format.js';
 import { categoryIcon } from '../icons.js';
 import ItemFeed from '../components/ItemFeed.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import RoperoCalc from '../components/RoperoCalc.jsx';
 
+// Fotos del cartel de inicio (client/public/portada). La primera queda detrás de la tarjeta.
+const HERO_PHOTOS = ['edificio', 'espejo', 'lobby', 'ascensor'];
+
 function Hero() {
-  const [covers, setCovers] = useState([]);
-
-  useEffect(() => {
-    api('/items?sort=popular')
-      .then((d) => setCovers(d.items.filter((i) => i.cover).slice(0, 3)))
-      .catch(() => {});
-  }, []);
-
   return (
     <section className="hero">
+      <div className="hero-photos" aria-hidden="true">
+        {HERO_PHOTOS.map((name) => (
+          <img key={name} className={`hero-photo hero-photo-${name}`} src={`/portada/${name}.webp`} alt="" decoding="async" />
+        ))}
+      </div>
       <div className="hero-copy">
-        <span className="eyebrow">
-          <Sparkles size={14} /> Comprá y vendé usado, entre paraguayos
-        </span>
         <h1>
           Lo que ya no usás, <em>hoy es plata.</em>
         </h1>
-        <p>Ropa, zapatillas, celulares, cosas de la casa. Publicás gratis en un minuto y la plata es toda tuya: sin comisión.</p>
+        <p>Publicás gratis en un minuto. Sin comisión.</p>
         <div className="hero-actions">
           <Link to="/vender" className="btn btn-brand btn-lg">
-            <Plus size={20} strokeWidth={2.5} /> Vender ahora
+            Vender ahora
           </Link>
-          <a href="#explorar" className="btn btn-glass btn-lg">Ver ofertas</a>
+          <a href="#explorar" className="hero-link">Ver ofertas</a>
         </div>
-      </div>
-      <div className="hero-stack" aria-hidden="true">
-        {covers.map((item, i) => (
-          <div key={item.id} className={`hero-card hero-card-${i}`}>
-            <img src={item.cover} alt="" />
-            <span className="hero-price">{formatGs(item.price)}</span>
-          </div>
-        ))}
       </div>
     </section>
   );
