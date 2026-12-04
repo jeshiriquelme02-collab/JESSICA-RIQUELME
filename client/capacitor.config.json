@@ -9,7 +9,8 @@
     "allowMixedContent": false
   },
   "ios": {
-    "contentInset": "automatic"
+    "contentInset": "automatic",
+    "includePlugins": []
   },
   "plugins": {
     "SplashScreen": {
@@ -18,6 +19,15 @@
       "backgroundColor": "#f7f5f0",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false
+    },
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": false,
+        "twitter": false
+      },
+      "logLevel": 1
     }
   }
 }

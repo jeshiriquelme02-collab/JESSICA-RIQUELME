@@ -4,6 +4,7 @@ import { useAuth } from '../auth.jsx';
 import { safeNext } from './Login.jsx';
 import { Award } from 'lucide-react';
 import GoogleButton from '../components/GoogleButton.jsx';
+import ClosetBackground from '../components/ClosetBackground.jsx';
 
 export default function Register() {
   const { user, register, meta } = useAuth();
@@ -32,6 +33,8 @@ export default function Register() {
   };
 
   return (
+    <div className="auth-shell">
+      <ClosetBackground />
     <div className="auth-card">
       <span className="logo-text auth-brand">PasalO</span>
       <h1>Crear cuenta</h1>
@@ -91,6 +94,7 @@ export default function Register() {
       <p className="center muted">
         ¿Ya tenés cuenta? <Link to={`/entrar?next=${encodeURIComponent(next)}`}>Ingresá</Link>
       </p>
+    </div>
     </div>
   );
 }

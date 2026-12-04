@@ -101,6 +101,23 @@ La alternativa es hacerlo desde una Mac con Xcode siguiendo [MAC.md](MAC.md). El
 configurado solo para iPhone (sin iPad) para la primera versión: así no hacen falta capturas de
 iPad; se puede habilitar después.
 
+## Ingreso con Google en la app de Android
+
+En el sitio web el botón «Continuar con Google» es el oficial de Google. Dentro de la app Google no lo permite,
+así que la app usa el selector de cuentas del celular (complemento `@capgo/capacitor-social-login`, solo Google,
+solo Android). El servidor comprueba la misma credencial de siempre.
+
+El botón está **oculto en la app** hasta que se cumplan estos pasos:
+
+1. En Google Cloud (el mismo proyecto del ingreso con Google del sitio) → **Credenciales** → **Crear credenciales**
+   → **ID de cliente de OAuth** → tipo **Android**. Nombre del paquete: `py.com.pasalo.app`. Huella SHA-1 de la
+   clave de subida: `AD:56:F6:88:32:1D:A2:89:6A:38:51:20:B6:67:3A:B5:AA:39:BF:20`
+2. Repetir con la huella SHA-1 de la **clave de firma de apps de Google Play** (Play Console → Integridad de la
+   app → Firma de apps). La tiene Briac.
+3. Agregar `GOOGLE_ANDROID=1` en `.env.production` y publicar el sitio. No hace falta una versión nueva de la app.
+
+Si al tocar el botón da error, casi siempre es una huella que falta o que no coincide con la app instalada.
+
 ## Probar en un celular virtual (PC de Jessica)
 
 La PC tiene instalado el emulador de Android en `D:/Android` (SDK + Java 21) y un teléfono virtual

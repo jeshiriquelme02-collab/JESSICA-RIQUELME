@@ -29,6 +29,10 @@ const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 // Ingreso con Google (opcional): el ID de cliente es público, no es una clave secreta
 const GOOGLE_CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || '').trim();
+// La app de Android usa el selector de cuentas del celular. Solo funciona si la firma de la app está
+// cargada en Google Cloud (cliente OAuth de tipo Android); hasta entonces el botón queda oculto en la app.
+// Se activa poniendo GOOGLE_ANDROID=1 en .env.production.
+const GOOGLE_ANDROID = Boolean(GOOGLE_CLIENT_ID) && process.env.GOOGLE_ANDROID === '1';
 const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 
 // ---------------------------------------------------------------- utilidades
@@ -376,6 +380,7 @@ app.get('/api/meta', async (req, res) => {
     founders: FOUNDERS,
     foundersLeft: await foundersLeft(),
     googleClientId: GOOGLE_CLIENT_ID || null,
+    googleNative: GOOGLE_ANDROID,
   });
 });
 

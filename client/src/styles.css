@@ -21,6 +21,9 @@
   --hero-bg: #17140f;
   --hero-ink: #f7f5f0;
   --hero-em: #ef5b5f;
+  /* Fondo del closet: siempre rosado, también con el celular en modo oscuro */
+  --closet-bg: #fbe9e3;
+  --closet-shelf: #e8cdc3;
   --danger: #c0261c;
   --danger-soft: #fdecea;
   --ok: #215c29;
@@ -453,24 +456,36 @@ textarea {
 .hero-photos {
   position: absolute;
   inset: 0;
-  background: var(--brand-soft);
+  background: var(--closet-bg);
 }
 
-.hero-closet {
+.closet-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.hero-closet-shelf {
-  fill: #e8cdc3;
+.closet-shelf {
+  fill: var(--closet-shelf);
 }
 
-@media (prefers-color-scheme: dark) {
-  .hero-closet-shelf {
-    fill: #5c2a2d;
-  }
+/* Ingresar y registrarse: la tarjeta va apoyada sobre el closet */
+.auth-shell {
+  position: relative;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 36px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--closet-bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.auth-shell .auth-card {
+  position: relative;
+  margin: 0 auto;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.22);
 }
 
 /* Los cuadros: a la derecha de la tarjeta, con marco blanco y apenas inclinados */
@@ -756,6 +771,14 @@ textarea {
   display: grid;
   gap: 12px;
   margin: 18px 0 4px;
+}
+
+.google-native {
+  gap: 10px;
+  background: #fff;
+  color: #1f1f1f;
+  border: 1px solid #dadce0;
+  font-weight: 600;
 }
 
 .google-btn {
@@ -2376,7 +2399,18 @@ textarea {
     color: var(--ink);
   }
 
-  /* En el celular: dos fotos arriba y la tarjeta blanca montada sobre ellas */
+  /* Arriba queda a la vista el primer estante del closet */
+  .auth-shell {
+    margin: 8px 0 0;
+    padding: 148px 12px 22px;
+    border-radius: 22px;
+  }
+
+  .auth-shell .auth-card {
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.18);
+  }
+
+  /* En el celular: el closet de fondo, las dos fotos como cuadros y la tarjeta blanca montada encima */
   .hero {
     display: block;
     min-height: 0;
@@ -2390,36 +2424,31 @@ textarea {
   .hero-photos {
     position: relative;
     inset: auto;
-    height: min(108vw, 440px);
+    height: min(104vw, 430px);
     border-radius: 22px;
     overflow: hidden;
   }
 
-  .hero-closet {
-    display: none;
-  }
-
   .hero-frames {
-    position: static;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    height: 100%;
-    padding: 0;
-    background: var(--surface);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 16px 0;
   }
 
   .hero-photo,
   .hero-photo-lobby {
     display: block;
-    width: 100%;
-    height: 100%;
+    width: 45%;
+    height: auto;
     min-height: 0;
-    aspect-ratio: auto;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
+    aspect-ratio: 27 / 42;
+    border-width: 5px;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.22);
   }
 
   .hero-copy {

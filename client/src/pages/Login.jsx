@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import GoogleButton from '../components/GoogleButton.jsx';
+import ClosetBackground from '../components/ClosetBackground.jsx';
 
 export function safeNext(params) {
   const next = params.get('next') ?? '/';
@@ -34,6 +35,8 @@ export default function Login() {
   };
 
   return (
+    <div className="auth-shell">
+      <ClosetBackground />
     <div className="auth-card">
       <span className="logo-text auth-brand">PasalO</span>
       <h1>Ingresar</h1>
@@ -54,6 +57,7 @@ export default function Login() {
       <p className="center muted">
         ¿No tenés cuenta? <Link to={`/registro?next=${encodeURIComponent(next)}`}>Registrate gratis</Link>
       </p>
+    </div>
     </div>
   );
 }

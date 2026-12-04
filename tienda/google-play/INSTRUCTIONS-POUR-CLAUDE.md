@@ -48,8 +48,9 @@ Site en production : <https://pasalo.kazflow.com>.
   Pas d'achats intégrés, pas d'abonnement, pas de biens numériques.
 - **Aucune publicité**, aucun SDK publicitaire ou d'analyse, aucun identifiant publicitaire.
 - **Aucun service tiers** : tout tourne sur le serveur de Kazflow (base SQLite, photos sur disque).
-- Connexion dans l'app Android : **e-mail + mot de passe** uniquement. (Le bouton Google existe sur le site web,
-  pas dans l'app.)
+- Connexion dans l'app Android : **e-mail + mot de passe**. La 1.7 contient aussi la connexion Google native,
+  mais le bouton reste **caché** tant que Jessica ne l'a pas activé côté serveur (il faut d'abord l'empreinte SHA-1
+  de la clé de signature de Play, voir tâche 3). Pour les déclarations et pour les reviewers : e-mail + mot de passe.
 - Sans compte on peut parcourir et chercher. Il faut un compte pour publier, discuter, mettre en favori.
 - Contenu généré par les utilisateurs : annonces (photos, titre, description, prix), messages privés entre deux
   utilisateurs, profil public (nom, ville, date d'inscription, annonces).
@@ -67,7 +68,7 @@ Site en production : <https://pasalo.kazflow.com>.
 - La ville est choisie par l'utilisateur dans une liste : ce n'est pas la position de l'appareil.
 - Les photos sont recodées en WebP côté serveur et leurs métadonnées EXIF (dont le GPS) sont supprimées.
 - Connexions chiffrées (HTTPS). Mots de passe hachés avec scrypt.
-- Version à publier : `versionName 1.6`, `versionCode 7`.
+- Version à publier : `versionName 1.7`, `versionCode 8` (si la 1.6 (7) est déjà envoyée, la 1.7 est une mise à jour).
 
 ## Tâches
 
@@ -98,13 +99,16 @@ l'exportation) et de créer l'application.
 
 1. **Tests → Test interne → Créer une release**.
 2. Signature : laisser **Play App Signing** activé (choix par défaut).
-3. Envoyer `app-release.aab`. Play Console doit afficher le package `py.com.pasalo.app`, version `7 (1.6)`.
-4. Nom de la release : `1.6 (7)`.
+3. Envoyer `app-release.aab`. Play Console doit afficher le package `py.com.pasalo.app`, version `8 (1.7)`.
+4. Nom de la release : `1.7 (8)`.
 5. Notes de version, langue `es-419` : le bloc « NOVEDADES DE ESTA VERSIÓN » de `textos-de-la-ficha.txt`.
 6. Onglet **Testeurs** : créer une liste `PasalO interno`. Demande à Briac les adresses Gmail à y mettre
    (la sienne et celle de Jessica au minimum).
 7. CONFIRMATION, puis **Enregistrer et publier** la release de test interne.
-8. Donne à Briac le lien d'inscription au test (« Copier le lien ») pour qu'il l'envoie à Jessica.
+8. Une fois l'app créée et un premier `.aab` envoyé : ouvre **Intégrité de l'application → Signature
+   d'application** et relève l'**empreinte SHA-1 du certificat de la clé de signature d'application**. Mets-la dans
+   le rapport pour Jessica (ce n'est pas un secret) : elle en a besoin pour activer la connexion Google dans l'app.
+9. Donne à Briac le lien d'inscription au test (« Copier le lien ») pour qu'il l'envoie à Jessica.
 
 Si Play Console refuse l'AAB, copie le message d'erreur exact dans ton rapport et arrête cette tâche.
 

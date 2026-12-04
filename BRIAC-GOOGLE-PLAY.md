@@ -33,12 +33,13 @@ Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte)
 | `PasalO-android-google-play` | `app-release.aab` + `app-release.apk` (signés) | **Le `.aab` est le fichier à envoyer sur Play Console** ; l'`.apk` sert à installer directement sur un téléphone |
 | `PasalO-android-prueba` | `app-debug.apk` | Build de test, signature debug, pas pour le store |
 
-Version actuelle : `versionCode 7`, `versionName "1.6"` (`client/android/app/build.gradle`). Si une version
-précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.6.
+Version actuelle : `versionCode 8`, `versionName "1.7"` (`client/android/app/build.gradle`). Si une version
+précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.7 ; si la 1.6 est déjà en test
+interne, la 1.7 s'ajoute comme mise à jour.
 
 Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
 toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
-annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF. Sur ordinateur, le bandeau a en plus un dressing dessiné en fond et les photos sont présentées comme des cadres ; sur téléphone (donc dans l'app) rien ne change. La 1.6 ajoute ce que Google exige pour les apps avec messagerie : dans le chat et sur le profil, « Denunciar usuario » et « Bloquear usuario » ; sous chaque message reçu, un petit drapeau « Denunciar este mensaje » ; à l'inscription, une case obligatoire « Acepto los Términos y condiciones y la Política de privacidad » ; et l'adresse de contact `jeshiriquelme02@gmail.com` dans les pages légales.
+annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF. Sur ordinateur, le bandeau a en plus un dressing dessiné en fond et les photos sont présentées comme des cadres ; sur téléphone (donc dans l'app) rien ne change. La 1.6 ajoute ce que Google exige pour les apps avec messagerie : dans le chat et sur le profil, « Denunciar usuario » et « Bloquear usuario » ; sous chaque message reçu, un petit drapeau « Denunciar este mensaje » ; à l'inscription, une case obligatoire « Acepto los Términos y condiciones y la Política de privacidad » ; et l'adresse de contact `jeshiriquelme02@gmail.com` dans les pages légales. La 1.7 montre le dressing dessiné aussi sur téléphone (bandeau d'accueil et écrans « Ingresar » / « Crear cuenta »), toujours en rose même en mode sombre, et prépare la connexion Google dans l'app Android (plugin `@capgo/capacitor-social-login`, Credential Manager). **Ce bouton Google reste caché dans l'app** tant que le serveur n'a pas `GOOGLE_ANDROID=1` : il faut d'abord déclarer la signature de l'app dans Google Cloud (voir « Connexion Google dans l'app » plus bas).
 Pour une nouvelle version : incrémenter `versionCode`, pousser, et reprendre l'artifact.
 
 ## 2. Clé de signature (keystore)
@@ -104,3 +105,22 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
 - Pour l'iPhone, il faudrait un compte **Apple Developer** (99 USD/an) : Kazflow en a-t-il un ?
 
 Le détail complet (en espagnol) est dans `STORES.md` et `MAC.md` du dépôt.
+
+## Connexion Google dans l'app Android (à partir de la 1.7)
+
+Sur le site, « Continuar con Google » fonctionne déjà. Dans l'app, Google interdit ce bouton web dans un WebView :
+la 1.7 embarque donc la connexion native (sélecteur de comptes du téléphone). Le serveur vérifie le même jeton
+qu'aujourd'hui (`/api/auth/google`, audience = client OAuth « Application Web »), rien ne change côté serveur.
+
+Pour que cela marche, Google exige un client OAuth de type **Android** par signature, dans le même projet Google
+Cloud que le client Web (c'est Jessica qui a ce projet) : nom du package `py.com.pasalo.app` + empreinte SHA-1.
+
+- Clé d'envoi (APK signé téléchargé depuis GitHub Actions) : `AD:56:F6:88:32:1D:A2:89:6A:38:51:20:B6:67:3A:B5:AA:39:BF:20`
+- **Clé de signature d'application de Google Play** : à copier dans Play Console → *Intégrité de l'application* →
+  *Signature d'application* → « Empreinte du certificat SHA-1 ». **Briac, merci de l'envoyer à Jessica** (ce n'est
+  pas un secret) : sans elle le bouton échouerait pour l'app installée depuis le Play Store.
+
+Quand les deux clients Android existent, Jessica (son Claude) ajoute `GOOGLE_ANDROID=1` dans `.env.production` et
+republie : le bouton apparaît dans l'app sans nouvelle version. Tant que ce n'est pas fait, l'app reste en
+e-mail + mot de passe, comme la 1.6. Pas de connexion Google sur iPhone (Apple exigerait « Sign in with Apple »).
+
