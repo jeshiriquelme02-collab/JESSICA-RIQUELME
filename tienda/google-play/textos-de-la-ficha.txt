@@ -1,0 +1,64 @@
+PasalO · Textos para la ficha de Google Play
+(copiar y pegar tal cual; están en español porque la ficha es para Paraguay)
+
+==================================================
+NOMBRE DE LA APP (máx. 30 caracteres)
+==================================================
+PasalO
+
+==================================================
+DESCRIPCIÓN BREVE (máx. 80 caracteres)
+==================================================
+Lo que ya no usás, pasalo. Comprá y vendé usado en Paraguay, sin comisión.
+
+==================================================
+DESCRIPCIÓN COMPLETA (máx. 4000 caracteres)
+==================================================
+Lo que ya no usás, PasalO.
+
+PasalO es el lugar para comprar y vender usado en Paraguay: ropa, calzado, carteras, accesorios y mucho más. Publicás gratis en un minuto y no pagás comisión: lo que acordás con la otra persona es lo que recibís.
+
+CÓMO FUNCIONA
+1. Sacale una foto a lo que ya no usás.
+2. Ponele tu precio en guaraníes.
+3. Coordiná la entrega y cobrá en mano.
+
+PARA VENDER
+• Publicar es gratis y lleva un minuto.
+• Sin comisión: PasalO no se queda con nada de tu venta.
+• Indicá el estado de la prenda, la ciudad y si aceptás cambio.
+• Respondé las consultas por el chat de la app.
+• Marcá tu publicación como vendida cuando la entregues.
+
+PARA COMPRAR
+• Buscá por nombre, categoría, ciudad o precio.
+• Mirá las fotos en grande y el perfil de quien vende.
+• Escribile por el chat de la app o por WhatsApp.
+• Guardá en Favoritos lo que te gusta para verlo después.
+• Pagás directamente a quien vende, en mano.
+
+PENSADA PARA PARAGUAY
+• Precios en guaraníes.
+• Ciudades de todo el país.
+• Trato directo entre personas, sin intermediarios.
+
+SEGURIDAD Y CONFIANZA
+• Podés denunciar cualquier publicación que no corresponda.
+• Tus datos no se comparten con terceros ni se usan para publicidad.
+• Podés eliminar tu cuenta y tus datos cuando quieras, desde "Mi cuenta".
+
+Dale una segunda vida a esa prenda linda que ya no usás. PasalO.
+
+==================================================
+OTROS DATOS DE LA FICHA
+==================================================
+Categoría: Compras (Shopping)
+Etiquetas sugeridas: Compras, Moda
+Sitio web: https://pasalo.kazflow.com
+Política de privacidad: https://pasalo.kazflow.com/privacidad
+Correo de contacto: (falta definir; ver punto 4 de la guía)
+
+==================================================
+NOVEDADES DE ESTA VERSIÓN (notas de la versión, máx. 500 caracteres)
+==================================================
+Primera versión de PasalO: publicá gratis, chateá con quien vende y guardá tus favoritos.

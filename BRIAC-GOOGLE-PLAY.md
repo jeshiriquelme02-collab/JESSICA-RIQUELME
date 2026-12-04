@@ -3,11 +3,24 @@
 Salut Briac. Tout est prêt côté code pour publier l'app Android de PasalO (`py.com.pasalo.app`)
 avec le compte développeur Google Play **Kazflow**. Voici ce qu'il te reste à faire.
 
+Jessica t'envoie aussi `PasalO-google-play-para-Briac.zip` : ce guide, les textes de la fiche prêts à coller,
+l'icône 512×512, l'image d'en-tête et les 8 captures. Les mêmes fichiers sont dans `tienda/google-play/` du dépôt.
+
+**À régler avec Jessica avant d'envoyer en révision** (détails plus bas) :
+
+1. une adresse e-mail de contact qui fonctionne (la fiche Play en exige une, et les pages légales affichent
+   encore `hola@pasalo.com.py`, un domaine pas encore actif) ;
+2. un compte de démonstration sur le site pour les reviewers de Google ;
+3. ta copie du dossier `pasalo-keystore/` (à transmettre par un canal sûr, pas dans le dépôt).
+
 ## 1. Récupérer le fichier à publier
 
 GitHub compile l'app à chaque push sur `main` (workflow « App móvil »). Prendre l'exécution réussie (coche verte) la plus récente :
 
 <https://github.com/jeshiriquelme02-collab/JESSICA-RIQUELME/actions/workflows/app-movil.yml>
+
+Dernière exécution vérifiée le 4 décembre 2026 : n° 21, commit `db94c27`, signature OK, les deux artifacts présents :
+<https://github.com/jeshiriquelme02-collab/JESSICA-RIQUELME/actions/runs/47377478403>
 
 Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte) :
 
@@ -21,7 +34,7 @@ précédente n'a pas encore été envoyée sur Play Console, envoyer directement
 
 Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
 toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
-annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF.
+annonces, galerie de photos à faire glisser, zones sûres (encoche, barre de gestes) respectées, et dans le chat le champ de saisie reste toujours visible (1.2). La 1.3 change les couleurs : rouge fraise plus franc, vert feuille, et une étiquette jaune « Nuevo » sur les articles neufs. La 1.4 retire le logo à la fraise partout : l'icône de l'app est maintenant un « P » blanc sur fond rouge, l'écran de démarrage affiche le nom, et les captures et l'image d'en-tête de `tienda/google-play/` ont été refaites. La 1.5 remplace le bandeau d'accueil par des photos (une amie de Jessica, avec son accord) et une carte blanche par-dessus, façon Vinted ; les photos sont dans `client/public/portada/`, sans métadonnées EXIF. Sur ordinateur, le bandeau a en plus un dressing dessiné en fond et les photos sont présentées comme des cadres ; sur téléphone (donc dans l'app) rien ne change.
 Pour une nouvelle version : incrémenter `versionCode`, pousser, et reprendre l'artifact.
 
 ## 2. Clé de signature (keystore)
@@ -44,9 +57,9 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
 3. **Fiche du Play Store** (Croissance → Fiche principale du Play Store) :
    - Nom : `PasalO`
    - Description courte (80 car.) : `Lo que ya no usás, pasalo. Comprá y vendé usado en Paraguay, sin comisión.`
-   - Description longue : marketplace d'occasion au Paraguay ; photos, prix en guaraníes, paiement en main propre,
-     sans commission, chat et WhatsApp avec le vendeur, favoris, échanges acceptés.
-   - Icône 512×512 : `client/resources/icon-only.png`
+   - Description longue : texte complet en espagnol, prêt à coller, dans `tienda/google-play/textos-de-la-ficha.txt`
+     (avec aussi le nom, la description courte et les notes de version).
+   - Icône 512×512 : `tienda/google-play/icono-512x512.png`
    - Graphique de présentation 1024×500 : prêt, `tienda/google-play/imagen-de-cabecera-1024x500.png`.
    - Captures d'écran : 8 captures 1080×2160 prêtes dans `tienda/google-play/capturas/` (Play en demande au moins 2).
      Elles montrent des annonces de démonstration (photos remplacées par des pictogrammes) : suffisantes pour
@@ -74,6 +87,8 @@ enregistre la nôtre comme clé d'upload. Si elle est perdue un jour, elle se r�
   (imposé aux comptes personnels créés après nov. 2023) ne devrait pas s'appliquer. À vérifier dans Play Console.
 - Les textes légaux (`/terminos`, `/privacidad`) sont des brouillons : à relire avant la mise en production,
   et mettre une vraie adresse e-mail de contact dans `client/src/pages/Legal.jsx`.
+- Permissions Android demandées : `INTERNET` et `CAMERA` (prendre en photo l'article à publier). Pas de
+  localisation, pas de contacts, pas de notifications. `minSdk 24`, `targetSdk 36`.
 - La connexion Google n'est pas disponible dans l'app native (seulement e-mail + mot de passe) ; prévu plus tard
   via un plugin Capacitor. Rien à déclarer de particulier.
 - Pour l'iPhone, il faudrait un compte **Apple Developer** (99 USD/an) : Kazflow en a-t-il un ?
