@@ -34,6 +34,7 @@ export default function App() {
           <Route path="/u/:id" element={<Profile />} />
           <Route path="/entrar" element={<Login />} />
           <Route path="/registro" element={<Register />} />
+          <Route path="/articulo/:id/editar" element={<RequireAuth><Sell /></RequireAuth>} />
           <Route path="/vender" element={<RequireAuth><Sell /></RequireAuth>} />
           <Route path="/favoritos" element={<RequireAuth><Favorites /></RequireAuth>} />
           <Route path="/mensajes" element={<RequireAuth><Inbox /></RequireAuth>} />

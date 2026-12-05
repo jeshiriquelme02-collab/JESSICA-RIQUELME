@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, BadgeCheck, CalendarDays, ChevronRight, MapPin, Megaphone, MessageCircle, PackageX, Repeat, ShieldCheck, Trash2 } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, CalendarDays, ChevronRight, MapPin, Megaphone, MessageCircle, PackageX, Pencil, Repeat, ShieldCheck, Trash2 } from 'lucide-react';
 import { api } from '../api.js';
 import { clearFeeds, patchFeedItem } from '../feedCache.js';
 import { useAuth } from '../auth.jsx';
@@ -209,6 +209,9 @@ export default function ItemDetail() {
                     <small className="muted">Los interesados pueden proponerte un trueque.</small>
                   </span>
                 </label>
+                <Link to={`/articulo/${item.id}/editar`} className="btn btn-block">
+                  <Pencil size={16} /> Editar publicación
+                </Link>
                 <button className="btn btn-danger" onClick={remove}>
                   <Trash2 size={16} /> Eliminar publicación
                 </button>

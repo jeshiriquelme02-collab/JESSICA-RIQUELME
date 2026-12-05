@@ -170,6 +170,38 @@ async function main() {
   const notOwnerEdit = await fatima('PATCH', `/api/items/${id}`, { json: { status: 'sold' } });
   check('Otra persona no puede modificar tu publicación', notOwnerEdit.status === 403 || notOwnerEdit.status === 404, `respondió ${notOwnerEdit.status}`);
 
+  // --- editar la publicación (datos y fotos)
+  const editForm = (order, files, title = 'Bicicleta editada') => {
+    const f = itemForm(files[0] ?? photo);
+    f.delete('photos');
+    for (const file of files) f.append('photos', new Blob([file], { type: 'image/jpeg' }), 'foto.jpg');
+    f.set('title', title);
+    f.set('price', '300000');
+    f.set('brand', 'Nike');
+    f.set('size', 'Calzado 40');
+    f.append('order', JSON.stringify(order));
+    return f;
+  };
+  const photoId = (await visitor('GET', `/api/items/${id}`)).body.photoIds[0];
+  const notOwnerPut = await fatima('PUT', `/api/items/${id}`, { form: editForm([photoId], []) });
+  check('Otra persona no puede editar tu publicación', notOwnerPut.status === 403 || notOwnerPut.status === 404, `respondió ${notOwnerPut.status}`);
+  const badOrder = await lorena('PUT', `/api/items/${id}`, { form: editForm([999999], []) });
+  check('Editar con fotos que no son de la publicación se rechaza', badOrder.status === 400, `respondió ${badOrder.status}`);
+  const noPhotos = await lorena('PUT', `/api/items/${id}`, { form: editForm([], []) });
+  check('No se puede dejar una publicación sin fotos', noPhotos.status === 400, `respondió ${noPhotos.status}`);
+  const edited = await lorena('PUT', `/api/items/${id}`, { form: editForm(['new', photoId], [photo]) });
+  const afterEdit = (await visitor('GET', `/api/items/${id}`)).body;
+  check(
+    'El dueño puede editar datos y agregar una foto (la nueva queda de portada)',
+    edited.status === 200 && afterEdit.title === 'Bicicleta editada' && afterEdit.price === 300000 && afterEdit.brand === 'Nike' && afterEdit.size === 'Calzado 40' && afterEdit.photos.length === 2 && afterEdit.photoIds[1] === photoId,
+    `respondió ${edited.status}: ${JSON.stringify(edited.body)}`
+  );
+  const removed = await lorena('PUT', `/api/items/${id}`, { form: editForm([photoId], [], 'Bicicleta de prueba') });
+  const afterRemove = (await visitor('GET', `/api/items/${id}`)).body;
+  check('El dueño puede quitar una foto', removed.status === 200 && afterRemove.photos.length === 1 && afterRemove.photoIds[0] === photoId, `respondió ${removed.status}`);
+  check('Al quitar una foto se borra su archivo', fs.readdirSync(env.PHOTOS_DIR).filter((f) => f.endsWith('.webp') && !f.endsWith('.t.webp')).length === 1);
+  check('La lista de talles y marcas viene en /api/meta', meta.body.brands?.includes('Shein') && meta.body.sizeGroups?.length > 0 && meta.body.sizeGroupsByCategory?.mujer?.length > 0);
+
   // --- favoritos
   const fav = await fatima('POST', `/api/items/${id}/favorite`);
   const favs = await fatima('GET', '/api/favorites');

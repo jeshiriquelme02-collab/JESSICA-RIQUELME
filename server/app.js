@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { all, get, ready, run, transaction } from './db.js';
 import { PHOTOS_DIR, PhotoError, removePhotos, storePhotos, thumbOrFull } from './photos.js';
-import { CATEGORIES, CITIES, CONDITIONS, STATUSES } from './constants.js';
+import { BRANDS, CATEGORIES, CITIES, CONDITIONS, SIZE_GROUPS, SIZE_GROUPS_BY_CATEGORY, STATUSES } from './constants.js';
 
 // La app de Express. index.js la arranca en process.env.PORT.
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -192,7 +192,7 @@ const upload = multer({
   },
 });
 
-const itemPhotos = (itemId, conn) => all('SELECT filename, public_id FROM item_photos WHERE item_id = ? ORDER BY position', [itemId], conn);
+const itemPhotos = (itemId, conn) => all('SELECT id, filename, public_id FROM item_photos WHERE item_id = ? ORDER BY position', [itemId], conn);
 
 // ---------------------------------------------------------------- artículos
 
@@ -375,6 +375,9 @@ app.get('/api/meta', async (req, res) => {
     conditions: CONDITIONS,
     statuses: STATUSES,
     cities: CITIES,
+    sizeGroups: SIZE_GROUPS,
+    sizeGroupsByCategory: SIZE_GROUPS_BY_CATEGORY,
+    brands: BRANDS,
     maxPhotos: MAX_PHOTOS,
     maxPhotoMb: MAX_PHOTO_MB,
     founders: FOUNDERS,
@@ -597,6 +600,7 @@ app.get('/api/items/:id', auth(false), async (req, res) => {
     swap: Boolean(item.swap),
     createdAt: item.created_at,
     photos: photos.map((p) => photoUrl(p.filename)),
+    photoIds: photos.map((p) => p.id),
     favorites,
     isFavorite: (await favoriteSet(req.user, [id])).has(id),
     isOwner: req.user?.id === item.user_id,
@@ -643,6 +647,64 @@ app.patch('/api/items/:id', auth(true), async (req, res) => {
   if (keys.length === 0) fail(400, 'No hay cambios para guardar');
   await run(`UPDATE items SET ${keys.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`, [...keys.map((k) => updates[k]), id]);
   res.json({ ok: true, ...updates });
+});
+
+// Editar una publicación completa: datos y fotos. `order` es la lista final de fotos, de
+// portada a última: un número es una foto que ya estaba, "new" es la siguiente foto subida.
+app.put('/api/items/:id', auth(true), upload.array('photos', MAX_PHOTOS), async (req, res) => {
+  const id = idParam(req.params.id);
+  await getOwnedItem(id, req.user);
+  const files = req.files ?? [];
+  const data = validateItem(req.body ?? {});
+  let order;
+  try {
+    order = JSON.parse(req.body?.order);
+  } catch {
+    order = null;
+  }
+  if (!Array.isArray(order) || order.length < 1 || order.length > MAX_PHOTOS) fail(400, `Dejá entre 1 y ${MAX_PHOTOS} fotos`);
+
+  const existing = await itemPhotos(id);
+  const byId = new Map(existing.map((p) => [p.id, p]));
+  const seen = new Set();
+  let newCount = 0;
+  for (const token of order) {
+    if (token === 'new') {
+      newCount++;
+    } else {
+      const n = Number(token);
+      if (!byId.has(n) || seen.has(n)) fail(400, 'Las fotos no coinciden con la publicación');
+      seen.add(n);
+    }
+  }
+  if (newCount !== files.length) fail(400, 'Las fotos no coinciden con la publicación');
+
+  const stored = await storePhotos(files);
+  try {
+    await transaction(async (tx) => {
+      await tx.run(
+        `UPDATE items SET title = ?, description = ?, price = ?, category = ?, condition = ?, size = ?, brand = ?, city = ?, swap = ? WHERE id = ?`,
+        [data.title, data.description, data.price, data.category, data.condition, data.size, data.brand, data.city, data.swap, id]
+      );
+      for (const p of existing) {
+        if (!seen.has(p.id)) await tx.run('DELETE FROM item_photos WHERE id = ?', [p.id]);
+      }
+      let next = 0;
+      for (const [position, token] of order.entries()) {
+        if (token === 'new') {
+          const p = stored[next++];
+          await tx.run('INSERT INTO item_photos (item_id, filename, public_id, position) VALUES (?, ?, ?, ?)', [id, p.filename, p.publicId, position]);
+        } else {
+          await tx.run('UPDATE item_photos SET position = ? WHERE id = ?', [position, Number(token)]);
+        }
+      }
+    });
+  } catch (err) {
+    await removePhotos(stored);
+    throw err;
+  }
+  await removePhotos(existing.filter((p) => !seen.has(p.id)));
+  res.json({ ok: true });
 });
 
 // Denunciar una publicación (las tiendas exigen un mecanismo para contenido inapropiado)

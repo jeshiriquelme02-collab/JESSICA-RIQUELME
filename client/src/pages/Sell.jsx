@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ImagePlus, Repeat, Star, X } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { formatNumber } from '../format.js';
 import { compressImage } from '../images.js';
 import { clearFeeds } from '../feedCache.js';
+import BrandField from '../components/BrandField.jsx';
+import SizeField from '../components/SizeField.jsx';
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 // Las fotos se achican antes de subir, así que se aceptan originales grandes del celular
@@ -14,8 +16,9 @@ const RAW_MAX_MB = 25;
 export default function Sell() {
   const { user, meta } = useAuth();
   const navigate = useNavigate();
+  const { id: editId } = useParams(); // con id: se está editando una publicación
   const fileInput = useRef(null);
-  const [photos, setPhotos] = useState([]); // { file, url }
+  const [photos, setPhotos] = useState([]); // { file, url } nuevas, o { id, url } ya guardadas
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -29,15 +32,43 @@ export default function Sell() {
   });
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(Boolean(editId));
+
+  // Al editar: cargar la publicación y rellenar el formulario
+  useEffect(() => {
+    if (!editId) return;
+    api(`/items/${editId}`)
+      .then((item) => {
+        if (!item.isOwner) return navigate(`/articulo/${editId}`, { replace: true });
+        setForm({
+          title: item.title,
+          description: item.description ?? '',
+          price: String(item.price),
+          category: item.category,
+          condition: item.condition,
+          size: item.size ?? '',
+          brand: item.brand ?? '',
+          city: item.city,
+          swap: item.swap,
+        });
+        setPhotos(item.photos.map((url, i) => ({ id: item.photoIds[i], url })));
+        setLoading(false);
+      })
+      .catch((e) => {
+        setError(e.message);
+        setLoading(false);
+      });
+  }, [editId]);
 
   const maxPhotos = meta?.maxPhotos ?? 5;
 
   // Liberar las vistas previas al salir de la página
   const photosRef = useRef(photos);
   photosRef.current = photos;
-  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
+  useEffect(() => () => photosRef.current.forEach((p) => p.file && URL.revokeObjectURL(p.url)), []);
 
   const set = (name) => (e) => setForm({ ...form, [name]: e.target.value });
+  const setCategory = (e) => setForm({ ...form, category: e.target.value, size: '' });
 
   const addPhotos = (fileList) => {
     setError('');
@@ -50,7 +81,7 @@ export default function Sell() {
   };
 
   const removePhoto = (i) => {
-    URL.revokeObjectURL(photos[i].url);
+    if (photos[i].file) URL.revokeObjectURL(photos[i].url);
     setPhotos(photos.filter((_, j) => j !== i));
   };
 
@@ -72,21 +103,30 @@ export default function Sell() {
     setSaving(true);
     try {
       const data = new FormData();
-      for (const p of photos) data.append('photos', await compressImage(p.file));
+      for (const p of photos) if (p.file) data.append('photos', await compressImage(p.file));
       Object.entries(form).forEach(([k, v]) => data.append(k, v));
-      const d = await api('/items', { method: 'POST', form: data });
-      clearFeeds();
-      navigate(`/articulo/${d.id}`);
+      if (editId) {
+        data.append('order', JSON.stringify(photos.map((p) => (p.file ? 'new' : p.id))));
+        await api(`/items/${editId}`, { method: 'PUT', form: data });
+        clearFeeds();
+        navigate(`/articulo/${editId}`);
+      } else {
+        const d = await api('/items', { method: 'POST', form: data });
+        clearFeeds();
+        navigate(`/articulo/${d.id}`);
+      }
     } catch (err) {
       setError(err.message);
       setSaving(false);
     }
   };
 
+  if (loading) return <div className="loading">Cargando…</div>;
+
   return (
     <div className="narrow">
-      <h1 className="page-title">Publicá tu artículo</h1>
-      <p className="muted">Unas fotos, un precio y listo. Sin comisión: lo que pidas es tuyo.</p>
+      <h1 className="page-title">{editId ? 'Editar publicación' : 'Publicá tu artículo'}</h1>
+      <p className="muted">{editId ? 'Cambiá lo que quieras: fotos, precio, descripción…' : 'Unas fotos, un precio y listo. Sin comisión: lo que pidas es tuyo.'}</p>
 
       <form className="form" onSubmit={submit}>
         <section className="form-section">
@@ -146,7 +186,7 @@ export default function Sell() {
           <div className="row">
             <label className="field">
               <span>Categoría</span>
-              <select value={form.category} onChange={set('category')} required>
+              <select value={form.category} onChange={setCategory} required>
                 <option value="" disabled>Elegí una</option>
                 {meta?.categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.label}</option>
@@ -164,14 +204,8 @@ export default function Sell() {
             </label>
           </div>
           <div className="row">
-            <label className="field">
-              <span>Marca <em className="muted">(opcional)</em></span>
-              <input value={form.brand} onChange={set('brand')} maxLength={40} placeholder="Ej.: Adidas" />
-            </label>
-            <label className="field">
-              <span>Talle <em className="muted">(opcional)</em></span>
-              <input value={form.size} onChange={set('size')} maxLength={20} placeholder="Ej.: M, 38, 6 años" />
-            </label>
+            <BrandField meta={meta} value={form.brand} onChange={(brand) => setForm({ ...form, brand })} />
+            <SizeField meta={meta} category={form.category} value={form.size} onChange={(size) => setForm({ ...form, size })} />
           </div>
         </section>
 
@@ -208,7 +242,7 @@ export default function Sell() {
         {error && <div className="alert alert-error">{error}</div>}
 
         <button className="btn btn-primary btn-lg btn-block" disabled={saving}>
-          {saving ? 'Publicando…' : 'Publicar gratis'}
+          {saving ? (editId ? 'Guardando…' : 'Publicando…') : editId ? 'Guardar cambios' : 'Publicar gratis'}
         </button>
       </form>
     </div>
