@@ -90,3 +90,38 @@ export const BRANDS = [
   'Dr. Martens', 'Crocs', 'The North Face', 'Columbia', 'Champion', 'Hollister', 'American Eagle',
   'Abercrombie & Fitch', 'Michael Kors', 'Coach', 'Tous', 'Pandora', 'Swarovski',
 ];
+
+// Ayudas para publicar con pocos toques: qué es el artículo, marcas más comunes por categoría
+// y frases listas para la descripción.
+export const ITEM_TYPES = {
+  mujer: ['Vestido', 'Remera', 'Blusa', 'Pantalón', 'Jean', 'Pollera', 'Short', 'Campera', 'Buzo', 'Conjunto', 'Camisa', 'Body', 'Abrigo'],
+  hombre: ['Remera', 'Camisa', 'Pantalón', 'Jean', 'Bermuda', 'Short', 'Campera', 'Buzo', 'Camiseta de fútbol', 'Traje'],
+  ninos: ['Body', 'Vestido', 'Conjunto', 'Remera', 'Pantalón', 'Short', 'Campera', 'Buzo', 'Pijama', 'Mameluco', 'Zapatillas'],
+  calzados: ['Zapatillas', 'Sandalias', 'Zapatos', 'Botas', 'Ojotas', 'Tacos', 'Botines', 'Mocasines'],
+  accesorios: ['Cartera', 'Mochila', 'Bolso', 'Billetera', 'Cinturón', 'Reloj', 'Lentes de sol', 'Gorra', 'Joyas', 'Pañuelo'],
+  electronica: ['Celular', 'Auriculares', 'Tablet', 'Notebook', 'Parlante', 'Cargador', 'Consola', 'Cámara', 'Smartwatch'],
+  hogar: ['Sillón', 'Mesa', 'Silla', 'Lámpara', 'Cortinas', 'Vajilla', 'Ventilador', 'Heladera', 'Cuadro', 'Colchón'],
+  deportes: ['Pelota', 'Bicicleta', 'Camiseta', 'Zapatillas deportivas', 'Raqueta de pádel', 'Mancuernas', 'Patines', 'Guantes'],
+  libros: ['Libro', 'Colección de libros', 'Juego de mesa', 'Rompecabezas', 'Videojuego', 'Cómic'],
+};
+
+export const TOP_BRANDS = {
+  mujer: ['Shein', 'Zara', 'H&M', 'Nike', 'Adidas', 'Mango', 'Forever 21', 'Levi\'s', 'Hering', 'Puma', 'Bershka', 'Renner'],
+  hombre: ['Nike', 'Adidas', 'Puma', 'Zara', 'Levi\'s', 'Lacoste', 'Tommy Hilfiger', 'Polo', 'H&M', 'Shein', 'Hering', 'Wrangler'],
+  ninos: ['Carter\'s', 'Cheeky', 'Zara', 'Nike', 'Adidas', 'Puma', 'Shein', 'H&M', 'Chicco', 'OshKosh', 'Mimo & Co'],
+  calzados: ['Nike', 'Adidas', 'Puma', 'Vizzano', 'Havaianas', 'Converse', 'Vans', 'New Balance', 'Skechers', 'Fila', 'Crocs', 'Azaleia'],
+  accesorios: ['Michael Kors', 'Guess', 'Coach', 'Pandora', 'Swarovski', 'Tous', 'Shein', 'Zara', 'Nike', 'Adidas'],
+  deportes: ['Nike', 'Adidas', 'Puma', 'Umbro', 'Topper', 'Fila', 'Under Armour', 'Kappa', 'Reebok', 'Mizuno'],
+  electronica: ['Samsung', 'Apple', 'Xiaomi', 'Motorola', 'Sony', 'JBL', 'LG', 'Huawei'],
+};
+
+export const DESCRIPTION_PHRASES = [
+  'Usado una sola vez.',
+  'Como nuevo, sin detalles.',
+  'Lavado y listo para usar.',
+  'Tiene un detalle chico, se ve en las fotos.',
+  'Se puede probar antes de comprar.',
+  'Entrego en mano.',
+  'Precio conversable.',
+  'Escribime y te cuento más.',
+];

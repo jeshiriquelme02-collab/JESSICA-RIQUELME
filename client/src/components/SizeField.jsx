@@ -1,8 +1,7 @@
 import { useState } from 'react';
+import Chips from './Chips.jsx';
 
-const OTHER = '__otro';
-
-// Talle con listas ya armadas según la categoría (letras, pantalón, calzado, niños…).
+// Talle con botones según la categoría (letras, pantalón, calzado, niños…).
 // Si la categoría no lleva talle predeterminado, o el talle no está en la lista, se escribe a mano.
 export default function SizeField({ meta, category, value, onChange }) {
   const groups = (meta?.sizeGroupsByCategory?.[category] ?? [])
@@ -12,12 +11,12 @@ export default function SizeField({ meta, category, value, onChange }) {
   const [forceCustom, setForceCustom] = useState(false);
   const custom = forceCustom || (value !== '' && !listed);
 
-  const label = <span>Talle <em className="muted">(opcional)</em></span>;
+  if (!category) return null;
 
   if (groups.length === 0) {
     return (
       <label className="field">
-        {label}
+        <span>Talle o medida <em className="muted">(opcional)</em></span>
         <input value={value} onChange={(e) => onChange(e.target.value)} maxLength={20} placeholder="Ej.: 128 GB, 2 plazas" />
       </label>
     );
@@ -25,30 +24,35 @@ export default function SizeField({ meta, category, value, onChange }) {
 
   return (
     <div className="field">
-      {label}
-      <select
-        aria-label="Talle"
-        value={custom ? OTHER : value}
-        onChange={(e) => {
-            if (e.target.value === OTHER) {
-              setForceCustom(true);
-              onChange('');
-            } else {
+      <span>Talle <em className="muted">(opcional)</em></span>
+      {groups.map((g) => (
+        <div key={g.id} className="chip-group">
+          <small className="muted">{g.label}</small>
+          <Chips
+            label={g.label}
+            options={g.sizes.map((s) => ({ value: s, label: s.replace(/^(Pantalón|Calzado) /, '') }))}
+            value={value}
+            allowClear
+            onChange={(v) => {
               setForceCustom(false);
-              onChange(e.target.value);
-            }
+              onChange(v);
+            }}
+          />
+        </div>
+      ))}
+      <div className="chips">
+        <button
+          type="button"
+          className={`chip ${custom ? 'is-active' : ''}`}
+          aria-pressed={custom}
+          onClick={() => {
+            setForceCustom(!custom);
+            if (!custom) onChange('');
           }}
         >
-          <option value="">Sin talle</option>
-          {groups.map((g) => (
-            <optgroup key={g.id} label={g.label}>
-              {g.sizes.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </optgroup>
-          ))}
-          <option value={OTHER}>Otro talle…</option>
-      </select>
+          Otro talle…
+        </button>
+      </div>
       {custom && (
         <input value={value} onChange={(e) => onChange(e.target.value)} maxLength={20} placeholder="Escribí el talle" aria-label="Otro talle" autoFocus />
       )}

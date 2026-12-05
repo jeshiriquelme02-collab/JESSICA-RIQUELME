@@ -6,8 +6,15 @@ import { useAuth } from '../auth.jsx';
 import { formatNumber } from '../format.js';
 import { compressImage } from '../images.js';
 import { clearFeeds } from '../feedCache.js';
+import Chips from '../components/Chips.jsx';
 import BrandField from '../components/BrandField.jsx';
 import SizeField from '../components/SizeField.jsx';
+
+// Precios de atajo (guaraníes) para no tener que tipear
+const QUICK_PRICES = [30000, 50000, 80000, 100000, 150000, 200000, 300000, 500000];
+
+const composeTitle = (kind, brand, size) =>
+  [kind, brand.trim(), size && `talle ${size.replace(/^(Pantalón|Calzado) /, '')}`].filter(Boolean).join(' ').slice(0, 80);
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 // Las fotos se achican antes de subir, así que se aceptan originales grandes del celular
@@ -33,6 +40,8 @@ export default function Sell() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(Boolean(editId));
+  const [kind, setKind] = useState(''); // qué es el artículo (Vestido, Zapatillas…)
+  const [titleAuto, setTitleAuto] = useState(!editId); // el título se arma solo hasta que lo escriben a mano
 
   // Al editar: cargar la publicación y rellenar el formulario
   useEffect(() => {
@@ -68,7 +77,30 @@ export default function Sell() {
   useEffect(() => () => photosRef.current.forEach((p) => p.file && URL.revokeObjectURL(p.url)), []);
 
   const set = (name) => (e) => setForm({ ...form, [name]: e.target.value });
-  const setCategory = (e) => setForm({ ...form, category: e.target.value, size: '' });
+  // Cambia campos y, si el título se arma solo, lo vuelve a armar
+  const update = (patch, nextKind = kind) => {
+    const next = { ...form, ...patch };
+    if (titleAuto && nextKind) next.title = composeTitle(nextKind, next.brand, next.size);
+    setForm(next);
+  };
+  const setCategory = (category) => {
+    if (category === form.category) return;
+    setKind('');
+    setForm({ ...form, category, size: '', brand: '', title: titleAuto ? '' : form.title });
+  };
+  const pickKind = (value) => {
+    const k = value === kind ? '' : value;
+    setKind(k);
+    if (k) {
+      setTitleAuto(true);
+      setForm({ ...form, title: composeTitle(k, form.brand, form.size) });
+    }
+  };
+  const addPhrase = (phrase) => {
+    if (form.description.includes(phrase)) return;
+    const sep = form.description && !/\s$/.test(form.description) ? ' ' : '';
+    setForm({ ...form, description: (form.description + sep + phrase).slice(0, 2000) });
+  };
 
   const addPhotos = (fileList) => {
     setError('');
@@ -100,6 +132,10 @@ export default function Sell() {
     e.preventDefault();
     setError('');
     if (photos.length === 0) return setError('Agregá al menos una foto.');
+    if (!form.category) return setError('Elegí qué vendés: Mujer, Hombre, Calzados…');
+    if (!form.condition) return setError('Elegí en qué estado está.');
+    if (form.title.trim().length < 3) return setError('Falta el título: elegí qué es o escribilo.');
+    if (!form.price) return setError('Poné el precio.');
     setSaving(true);
     try {
       const data = new FormData();
@@ -172,63 +208,84 @@ export default function Sell() {
         </section>
 
         <section className="form-section">
+          <h3>¿Qué vendés?</h3>
+          <Chips
+            label="Categoría"
+            options={(meta?.categories ?? []).map((c) => ({ value: c.id, label: c.label, icon: c.icon }))}
+            value={form.category}
+            onChange={setCategory}
+          />
+          {meta?.itemTypes?.[form.category] && (
+            <div className="field">
+              <span>¿Qué es? <em className="muted">(toca uno y el título se arma solo)</em></span>
+              <Chips label="Tipo de artículo" options={meta.itemTypes[form.category]} value={kind} onChange={pickKind} />
+            </div>
+          )}
+        </section>
+
+        {form.category && (
+          <section className="form-section">
+            <div className="field">
+              <span>Estado</span>
+              <Chips label="Estado" options={(meta?.conditions ?? []).map((c) => ({ value: c.id, label: c.label }))} value={form.condition} onChange={(condition) => setForm({ ...form, condition })} />
+            </div>
+            <BrandField meta={meta} category={form.category} value={form.brand} onChange={(brand) => update({ brand })} />
+            <SizeField meta={meta} category={form.category} value={form.size} onChange={(size) => update({ size })} />
+          </section>
+        )}
+
+        <section className="form-section">
           <label className="field">
             <span>Título</span>
-            <input value={form.title} onChange={set('title')} placeholder="Ej.: Zapatillas Nike talle 42" required minLength={3} maxLength={80} />
+            <input
+              value={form.title}
+              onChange={(e) => {
+                setTitleAuto(false);
+                setForm({ ...form, title: e.target.value });
+              }}
+              placeholder="Ej.: Zapatillas Nike talle 42"
+              minLength={3}
+              maxLength={80}
+            />
+            {titleAuto && form.title && <small className="muted">Se armó solo con lo que elegiste. Podés cambiarlo si querés.</small>}
           </label>
+          <div className="field">
+            <label htmlFor="desc">Descripción <em className="muted">(opcional)</em></label>
+            <div className="chips">
+              {(meta?.descriptionPhrases ?? []).map((p) => (
+                <button key={p} type="button" className={`chip chip-add ${form.description.includes(p) ? 'is-active' : ''}`} onClick={() => addPhrase(p)}>
+                  + {p.replace(/\.$/, '')}
+                </button>
+              ))}
+            </div>
+            <textarea id="desc" value={form.description} onChange={set('description')} rows={4} maxLength={2000} placeholder="Tocá las frases de arriba o escribí lo que quieras: el estado, las medidas, cómo lo entregás." />
+          </div>
+        </section>
+
+        <section className="form-section">
+          <div className="field">
+            <span>Precio</span>
+            <Chips
+              label="Precios rápidos"
+              options={QUICK_PRICES.map((p) => ({ value: String(p), label: formatNumber(p) }))}
+              value={form.price}
+              onChange={(price) => setForm({ ...form, price })}
+            />
+            <div className="input-prefix">
+              <span>Gs.</span>
+              <input inputMode="numeric" value={form.price ? formatNumber(Number(form.price)) : ''} onChange={onPrice} placeholder="Otro monto, ej.: 120.000" aria-label="Precio" />
+            </div>
+            <small className="muted">Mirá cuánto piden por cosas parecidas y poné un poco menos: se vende más rápido.</small>
+          </div>
           <label className="field">
-            <span>Descripción</span>
-            <textarea value={form.description} onChange={set('description')} rows={4} maxLength={2000} placeholder="Contá el estado, las medidas, si tiene algún detalle y cómo lo entregás. Cuanto más claro, más rápido se vende." />
+            <span>Ciudad</span>
+            <select value={form.city} onChange={set('city')} required>
+              <option value="" disabled>Elegí tu ciudad</option>
+              {meta?.cities.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
           </label>
-        </section>
-
-        <section className="form-section">
-          <div className="row">
-            <label className="field">
-              <span>Categoría</span>
-              <select value={form.category} onChange={setCategory} required>
-                <option value="" disabled>Elegí una</option>
-                {meta?.categories.map((c) => (
-                  <option key={c.id} value={c.id}>{c.label}</option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>Estado</span>
-              <select value={form.condition} onChange={set('condition')} required>
-                <option value="" disabled>Elegí uno</option>
-                {meta?.conditions.map((c) => (
-                  <option key={c.id} value={c.id}>{c.label}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <div className="row">
-            <BrandField meta={meta} value={form.brand} onChange={(brand) => setForm({ ...form, brand })} />
-            <SizeField meta={meta} category={form.category} value={form.size} onChange={(size) => setForm({ ...form, size })} />
-          </div>
-        </section>
-
-        <section className="form-section">
-          <div className="row">
-            <label className="field">
-              <span>Precio</span>
-              <div className="input-prefix">
-                <span>Gs.</span>
-                <input inputMode="numeric" value={form.price ? formatNumber(Number(form.price)) : ''} onChange={onPrice} placeholder="150.000" required />
-              </div>
-              <small className="muted">Mirá cuánto piden por cosas parecidas y poné un poco menos: se vende más rápido.</small>
-            </label>
-            <label className="field">
-              <span>Ciudad</span>
-              <select value={form.city} onChange={set('city')} required>
-                <option value="" disabled>Elegí tu ciudad</option>
-                {meta?.cities.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-          </div>
           <label className="check">
             <input type="checkbox" checked={form.swap} onChange={(e) => setForm({ ...form, swap: e.target.checked })} />
             <span className="check-icon"><Repeat size={18} /></span>

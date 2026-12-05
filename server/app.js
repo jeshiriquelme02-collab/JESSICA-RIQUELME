@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { all, get, ready, run, transaction } from './db.js';
 import { PHOTOS_DIR, PhotoError, removePhotos, storePhotos, thumbOrFull } from './photos.js';
-import { BRANDS, CATEGORIES, CITIES, CONDITIONS, SIZE_GROUPS, SIZE_GROUPS_BY_CATEGORY, STATUSES } from './constants.js';
+import { BRANDS, CATEGORIES, CITIES, CONDITIONS, DESCRIPTION_PHRASES, ITEM_TYPES, SIZE_GROUPS, SIZE_GROUPS_BY_CATEGORY, STATUSES, TOP_BRANDS } from './constants.js';
 
 // La app de Express. index.js la arranca en process.env.PORT.
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -378,6 +378,9 @@ app.get('/api/meta', async (req, res) => {
     sizeGroups: SIZE_GROUPS,
     sizeGroupsByCategory: SIZE_GROUPS_BY_CATEGORY,
     brands: BRANDS,
+    itemTypes: ITEM_TYPES,
+    topBrands: TOP_BRANDS,
+    descriptionPhrases: DESCRIPTION_PHRASES,
     maxPhotos: MAX_PHOTOS,
     maxPhotoMb: MAX_PHOTO_MB,
     founders: FOUNDERS,
