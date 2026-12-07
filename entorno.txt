@@ -1,0 +1,5 @@
+Mac: macos-15-intel (x86_64)
+Xcode 26.3
+Build version 17C529
+Modelo: com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max · Sistema: com.apple.CoreSimulator.SimRuntime.iOS-26-2
+Commit: 69db3722d0528e5d0282b493cbf88e45b04ce795 · 2026-12-07 13:46 UTC

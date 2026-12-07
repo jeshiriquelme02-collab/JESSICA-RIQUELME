@@ -1,0 +1,250 @@
+2026-12-07 13:41:37.867 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:41:37.867 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:41:37.868 Df App[8113:7431] [com.apple.xpc:connection] [0x108d190d0] invalidated after the last release of the connection object
+2026-12-07 13:41:37.868 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180300 - ProcessAssertion::processAssertionWasInvalidated() PID=0
+2026-12-07 13:41:37.869 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180180 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Foreground Assertion' for process with PID=8128
+2026-12-07 13:41:37.870 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180300 - ~ProcessAssertion: Releasing process assertion 'GPUProcess Background Assertion' for process with PID=0
+2026-12-07 13:41:37.870 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x0 - ProcessAssertion: RBS Foreground assertion for process with PID=0 was invalidated
+2026-12-07 13:41:37.890 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127] [schemeHandler=3, webPageID=8, frameID=8589934593, taskID=38] WebURLSchemeTaskProxy::didComplete
+2026-12-07 13:41:37.890 Df App[8113:74d9] [com.apple.WebKit:ResourceLoading] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=38 SubResourceLoader::didFinishLoading
+2026-12-07 13:41:37.893 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: AttemptingToWaitOnClosedConnection
+2026-12-07 13:41:37.893 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:41:37.893 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x11926b720 - GPUProcessConnection::didClose
+2026-12-07 13:41:37.893 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x1190b3d40
+2026-12-07 13:41:37.900 Df App[8113:7431] [com.apple.WebKit:ViewState] 0x10a808c00 (pageProxyID=7) -[WKWebView _didCommitLayerTree:] - finally received commit 16.81s after visible content rect update request; transactionID 6
+2026-12-07 13:41:37.901 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:41:37.901 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:41:37.901 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:41:37.902 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:41:37.902 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:41:37.902 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:41:37.902 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:41:37.902 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191101e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:41:37.903 Df App[8113:7874] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: E97EB11F-836C-412E-82A3-18A213090EFA])
+2026-12-07 13:41:37.938 A  App[8113:7446] (RunningBoardServices) assertionsDidInvalidate
+2026-12-07 13:41:37.938 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180240 - ProcessAssertion: RBS Background assertion for process with PID=8128 was invalidated
+2026-12-07 13:41:37.938 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180240 - ProcessAssertion::processAssertionWasInvalidated() PID=8128
+2026-12-07 13:41:37.940 A  App[8113:771b] (RunningBoardServices) processDidExit
+2026-12-07 13:41:37.940 Df App[8113:771b] [com.apple.runningboard:process] Firing exit handlers for 8128 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:41:37.941 Df App[8113:771b] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:50F1BF45-EF6D-418A-8185-D0F52A0503B6]{definition:com.apple.WebKit.GPU[extension][client]}:8128]
+2026-12-07 13:41:52.894 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: Timeout
+2026-12-07 13:41:52.894 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:41:52.894 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-07 13:41:52.894 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-07 13:41:52.894 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 0 became unresponsive, terminating it
+2026-12-07 13:41:52.894 Df App[8113:7431] [com.apple.WebKit:Process] AuxiliaryProcessProxy::terminate: PID=0
+2026-12-07 13:41:52.894 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:41:52.894 Df App[8113:7431] [com.apple.WebKit:Process] 0x10a81f408 - WebProcessPool::gpuProcessDidExit: PID=0, reason=Unresponsive
+2026-12-07 13:41:52.894 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:41:52.894 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:41:52.895 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::didDisconnectFromProcess:
+2026-12-07 13:41:52.895 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:41:52.895 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:41:52.895 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:41:52.915 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=106] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-07 13:41:52.915 Df App[8113:74d9] [com.apple.WebKit:ResourceLoading] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=106 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-07 13:41:52.915 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-07 13:41:52.917 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=2, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-07 13:41:52.918 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=106] WebResourceLoader::WebResourceLoader
+2026-12-07 13:41:52.918 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=107] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-07 13:41:52.918 Df App[8113:74d9] [com.apple.WebKit:ResourceLoading] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=107 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-07 13:41:52.919 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: URL will be scheduled with the NetworkProcess
+2026-12-07 13:41:52.919 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8, resourceID=8] WebLoaderStrategy::scheduleLoad: Resource is being scheduled with the NetworkProcess (priority=2, existingNetworkResourceLoadIdentifierToResume=0)
+2026-12-07 13:41:52.920 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=107] WebResourceLoader::WebResourceLoader
+2026-12-07 13:41:52.920 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:41:52.921 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x1190b3d40 - GPUProcessConnection::didClose
+2026-12-07 13:41:52.923 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:41:52.923 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x11914b100
+2026-12-07 13:41:52.924 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:41:52.926 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:41:52.926 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:41:52.927 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:41:52.927 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:41:52.928 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191101e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:41:52.931 Df App[8113:771b] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: A72C0AD3-D101-4DBB-A965-3A67CBBF1DBF])
+2026-12-07 13:42:07.848 E  App[8113:7431] [com.apple.browserEngineKit:general] Failed to terminate process: Error Domain=com.apple.extensionKit.errorDomain Code=18 "(null)" UserInfo={NSUnderlyingError=0x600000c7a910 {Error Domain=RBSRequestErrorDomain Code=3 "No such process found" UserInfo={NSLocalizedFailureReason=No such process found}}}
+2026-12-07 13:42:07.848 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119180240 - ~ProcessAssertion: Releasing process assertion 'XPCConnectionTerminationWatchdog' for process with PID=8128
+2026-12-07 13:42:07.920 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: Timeout
+2026-12-07 13:42:07.920 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:42:07.921 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-07 13:42:07.921 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-07 13:42:07.921 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 0 became unresponsive, terminating it
+2026-12-07 13:42:07.921 Df App[8113:7431] [com.apple.WebKit:Process] AuxiliaryProcessProxy::terminate: PID=0
+2026-12-07 13:42:07.921 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:07.921 Df App[8113:7431] [com.apple.WebKit:Process] 0x10a81f408 - WebProcessPool::gpuProcessDidExit: PID=0, reason=Unresponsive
+2026-12-07 13:42:07.922 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:07.922 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=107] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-07 13:42:07.922 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:07.922 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::didDisconnectFromProcess:
+2026-12-07 13:42:07.923 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:42:07.923 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=106] WebResourceLoader::didReceiveResponse: (httpStatusCode=200)
+2026-12-07 13:42:07.923 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:42:07.924 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=107] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-07 13:42:07.924 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:42:07.925 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=106] WebResourceLoader::didReceiveData: Started receiving data
+2026-12-07 13:42:07.925 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=107] WebResourceLoader::didFinishResourceLoad: (length=7134)
+2026-12-07 13:42:07.926 Df App[8113:74d9] [com.apple.WebKit:ResourceLoading] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=107 SubResourceLoader::didFinishLoading
+2026-12-07 13:42:07.926 Df App[8113:74d9] [com.apple.WebKit:Network] WebContent[8127]: [webPageID=8, frameID=8589934593, resourceID=106] WebResourceLoader::didFinishResourceLoad: (length=829)
+2026-12-07 13:42:07.926 Df App[8113:74d9] [com.apple.WebKit:ResourceLoading] WebContent[8127]: [pageID=8, frameID=8589934593, resourceID=106 SubResourceLoader::didFinishLoading
+2026-12-07 13:42:07.944 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x11914b100 - GPUProcessConnection::didClose
+2026-12-07 13:42:07.944 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x1190b02a0
+2026-12-07 13:42:07.945 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:42:07.945 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:42:07.945 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:42:07.945 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:42:07.945 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:07.946 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:42:07.946 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:42:07.947 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191103c0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:42:07.948 Df App[8113:7cf5] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 70C4FDA8-E17A-4705-83C2-DBF82A811889])
+2026-12-07 13:42:22.945 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: Timeout
+2026-12-07 13:42:22.945 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:42:22.946 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-07 13:42:22.946 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-07 13:42:22.946 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 0 became unresponsive, terminating it
+2026-12-07 13:42:22.946 Df App[8113:7431] [com.apple.WebKit:Process] AuxiliaryProcessProxy::terminate: PID=0
+2026-12-07 13:42:22.946 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:22.946 Df App[8113:7431] [com.apple.WebKit:Process] 0x10a81f408 - WebProcessPool::gpuProcessDidExit: PID=0, reason=Unresponsive
+2026-12-07 13:42:22.947 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:22.949 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:22.950 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::didDisconnectFromProcess:
+2026-12-07 13:42:22.952 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:42:22.954 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:42:22.955 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:42:22.973 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x1190b02a0 - GPUProcessConnection::didClose
+2026-12-07 13:42:22.974 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x1197cfe20
+2026-12-07 13:42:22.974 Df App[8113:7431] [com.apple.WebKit:ViewState] 0x10a808c00 (pageProxyID=7) -[WKWebView _didCommitLayerTree:] - finally received commit 45.07s after visible content rect update request; transactionID 7
+2026-12-07 13:42:22.975 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:42:22.975 Df App[8113:83f1] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 82464FFC-2595-4BC9-9901-020D7403C632])
+2026-12-07 13:42:22.975 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:42:22.975 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:42:22.975 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:42:22.976 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:22.976 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:42:22.976 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:42:22.976 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191101e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:42:37.974 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: Timeout
+2026-12-07 13:42:37.974 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:42:37.975 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-07 13:42:37.975 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-07 13:42:37.975 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 0 became unresponsive, terminating it
+2026-12-07 13:42:37.975 Df App[8113:7431] [com.apple.WebKit:Process] AuxiliaryProcessProxy::terminate: PID=0
+2026-12-07 13:42:37.975 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:37.975 Df App[8113:7431] [com.apple.WebKit:Process] 0x10a81f408 - WebProcessPool::gpuProcessDidExit: PID=0, reason=Unresponsive
+2026-12-07 13:42:37.975 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:37.975 Df App[8113:74d9] [com.apple.WebKit:PerformanceLogging] WebContent[8127]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 29065216 bytes of memory after the page load.
+2026-12-07 13:42:37.976 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:37.976 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::didDisconnectFromProcess:
+2026-12-07 13:42:37.977 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:42:37.977 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:42:37.978 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:42:38.030 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x1197cfe20 - GPUProcessConnection::didClose
+2026-12-07 13:42:38.030 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x119726680
+2026-12-07 13:42:38.030 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:42:38.031 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:42:38.031 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:42:38.033 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4180 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:42:38.033 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c41e0 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:38.034 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:42:38.034 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:42:38.034 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191103c0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:42:45.005 A  App[8113:877f] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-07 13:42:53.030 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::connection() - waitForAndDispatchImmediately returned error: Timeout
+2026-12-07 13:42:53.030 Df App[8113:74d9] [com.apple.WebKit:RemoteLayerBuffers] WebContent[8127] [renderingBackend=11] RemoteRenderingBackendProxy::didBecomeUnresponsive
+2026-12-07 13:42:53.030 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessConnectionDidBecomeUnresponsive
+2026-12-07 13:42:53.030 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::childConnectionDidBecomeUnresponsive:
+2026-12-07 13:42:53.031 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::didBecomeUnresponsive: GPUProcess with PID 0 became unresponsive, terminating it
+2026-12-07 13:42:53.031 Df App[8113:7431] [com.apple.WebKit:Process] AuxiliaryProcessProxy::terminate: PID=0
+2026-12-07 13:42:53.031 E  App[8113:7431] [com.apple.WebKit:Process] 0x1191103c0 - GPUProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:53.031 Df App[8113:7431] [com.apple.WebKit:Process] 0x10a81f408 - WebProcessPool::gpuProcessDidExit: PID=0, reason=Unresponsive
+2026-12-07 13:42:53.031 E  App[8113:7431] [com.apple.WebKit:Process] 0x1190e00c0 - [PID=8127] WebProcessProxy::gpuProcessExited: reason=Unresponsive
+2026-12-07 13:42:53.032 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c41e0 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:53.032 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::didDisconnectFromProcess:
+2026-12-07 13:42:53.033 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4180 - [PID=0, throttler=0x119110450] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:42:53.034 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::invalidateAllActivities: BEGIN (foregroundActivityCount: 0, backgroundActivityCount: 0)
+2026-12-07 13:42:53.034 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110450 - [PID=0] ProcessThrottler::invalidateAllActivities: END
+2026-12-07 13:42:53.049 E  App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x119726680 - GPUProcessConnection::didClose
+2026-12-07 13:42:53.049 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] GPUProcessConnection::create - 0x119566760
+2026-12-07 13:42:53.054 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/Caches/com.apple.WebKit.GPU'
+2026-12-07 13:42:53.054 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/com.apple.WebKit.GPU'
+2026-12-07 13:42:53.054 Df App[8113:7431] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-07 13:42:53.057 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-07 13:42:53.057 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c4120 - [PID=0, throttler=0x119110270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-07 13:42:53.058 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/tmp/py.com.pasalo.app/WebKit/MediaCache'
+2026-12-07 13:42:53.058 Df App[8113:7431] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/80DC4F9C-FCA9-4664-91D3-FCA37EEA0060/data/Containers/Data/Application/2744DA10-E68E-4D01-A15F-993A79947B1D/Library/WebKit/py.com.pasalo.app/WebsiteData/MediaKeys/v1'
+2026-12-07 13:42:53.058 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1191101e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-07 13:42:57.206 Df App[8113:7874] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:E97EB11F-836C-412E-82A3-18A213090EFA]{definition:com.apple.WebKit.GPU[extension][client]}:10246]
+2026-12-07 13:42:57.221 Df App[8113:7874] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: E97EB11F-836C-412E-82A3-18A213090EFA]) pid: 10246.
+2026-12-07 13:42:57.223 Df App[8113:7874] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:42:57.224 Df App[8113:7874] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 5B6E3732-668B-4BF5-ABE0-88392FF91D13])
+2026-12-07 13:42:57.224 Df App[8113:7431] [com.apple.extensionkit:launch] Assertion for extension process 'ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: E97EB11F-836C-412E-82A3-18A213090EFA]) pid: 10246' invalidated
+2026-12-07 13:42:57.238 A  App[8113:8b83] (RunningBoardServices) processDidExit
+2026-12-07 13:42:57.238 Df App[8113:8b83] [com.apple.runningboard:process] Firing exit handlers for 10246 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:42:57.239 Df App[8113:906c] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:E97EB11F-836C-412E-82A3-18A213090EFA]{definition:com.apple.WebKit.GPU[extension][client]}:10246]
+2026-12-07 13:42:57.376 Df App[8113:771b] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:A72C0AD3-D101-4DBB-A965-3A67CBBF1DBF]{definition:com.apple.WebKit.GPU[extension][client]}:10736]
+2026-12-07 13:42:57.400 Df App[8113:771b] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: A72C0AD3-D101-4DBB-A965-3A67CBBF1DBF]) pid: 10736.
+2026-12-07 13:42:57.400 Df App[8113:771b] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 811D98C4-C585-4E7E-B29E-3A2499F4AEC1])
+2026-12-07 13:42:57.534 Df App[8113:7cf5] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:70C4FDA8-E17A-4705-83C2-DBF82A811889]{definition:com.apple.WebKit.GPU[extension][client]}:10737]
+2026-12-07 13:42:57.552 Df App[8113:7cf5] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 70C4FDA8-E17A-4705-83C2-DBF82A811889]) pid: 10737.
+2026-12-07 13:42:57.553 Df App[8113:7cf5] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:42:57.554 Df App[8113:7cf5] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:42:57.554 Df App[8113:7431] [com.apple.extensionkit:launch] Assertion for extension process 'ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: A72C0AD3-D101-4DBB-A965-3A67CBBF1DBF]) pid: 10736' invalidated
+2026-12-07 13:42:57.563 Df App[8113:7431] [com.apple.extensionkit:launch] Assertion for extension process 'ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 70C4FDA8-E17A-4705-83C2-DBF82A811889]) pid: 10737' invalidated
+2026-12-07 13:42:57.584 A  App[8113:7cf5] (RunningBoardServices) processDidExit
+2026-12-07 13:42:57.584 Df App[8113:7cf5] [com.apple.runningboard:process] Firing exit handlers for 10737 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:42:57.584 Df App[8113:7cf5] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:70C4FDA8-E17A-4705-83C2-DBF82A811889]{definition:com.apple.WebKit.GPU[extension][client]}:10737]
+2026-12-07 13:42:57.601 A  App[8113:7cf5] (RunningBoardServices) processDidExit
+2026-12-07 13:42:57.601 Df App[8113:7cf5] [com.apple.runningboard:process] Firing exit handlers for 10736 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:42:57.601 Df App[8113:7cf5] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:A72C0AD3-D101-4DBB-A965-3A67CBBF1DBF]{definition:com.apple.WebKit.GPU[extension][client]}:10736]
+2026-12-07 13:42:57.726 Df App[8113:83f1] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:82464FFC-2595-4BC9-9901-020D7403C632]{definition:com.apple.WebKit.GPU[extension][client]}:10738]
+2026-12-07 13:42:57.745 Df App[8113:83f1] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 82464FFC-2595-4BC9-9901-020D7403C632]) pid: 10738.
+2026-12-07 13:42:57.745 Df App[8113:8b83] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:42:57.747 Df App[8113:7431] [com.apple.extensionkit:launch] Assertion for extension process 'ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 82464FFC-2595-4BC9-9901-020D7403C632]) pid: 10738' invalidated
+2026-12-07 13:42:57.764 A  App[8113:83f1] (RunningBoardServices) processDidExit
+2026-12-07 13:42:57.764 Df App[8113:83f1] [com.apple.runningboard:process] Firing exit handlers for 10738 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:42:57.764 Df App[8113:83f1] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:82464FFC-2595-4BC9-9901-020D7403C632]{definition:com.apple.WebKit.GPU[extension][client]}:10738]
+2026-12-07 13:43:01.702 Df App[8113:7874] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:5B6E3732-668B-4BF5-ABE0-88392FF91D13]{definition:com.apple.WebKit.GPU[extension][client]}:10769]
+2026-12-07 13:43:01.725 Df App[8113:7874] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 5B6E3732-668B-4BF5-ABE0-88392FF91D13]) pid: 10769.
+2026-12-07 13:43:01.726 Df App[8113:7874] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:43:01.727 Df App[8113:7431] [com.apple.extensionkit:launch] Assertion for extension process 'ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 5B6E3732-668B-4BF5-ABE0-88392FF91D13]) pid: 10769' invalidated
+2026-12-07 13:43:01.740 A  App[8113:7874] (RunningBoardServices) processDidExit
+2026-12-07 13:43:01.740 Df App[8113:7874] [com.apple.runningboard:process] Firing exit handlers for 10769 with context <RBSProcessExitContext| specific, status:<RBSProcessExitStatus| domain:runningboard(15) code:0>>
+2026-12-07 13:43:01.740 Df App[8113:7874] [com.apple.runningboard:process] Calling process death completion block for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:5B6E3732-668B-4BF5-ABE0-88392FF91D13]{definition:com.apple.WebKit.GPU[extension][client]}:10769]
+2026-12-07 13:43:01.913 Df App[8113:771b] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<py.com.pasalo.app((null))>:8113])>{vt hash: 223737757}[uuid:811D98C4-C585-4E7E-B29E-3A2499F4AEC1]{definition:com.apple.WebKit.GPU[extension][client]}:10770]
+2026-12-07 13:43:01.976 Df App[8113:771b] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 811D98C4-C585-4E7E-B29E-3A2499F4AEC1]) pid: 10770.
+2026-12-07 13:43:01.976 Df App[8113:771b] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:43:01.990 Df App[8113:7431] [com.apple.xpc:connection] [0x10933d260] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-07 13:43:03.272 Df App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::didFinishLaunching:
+2026-12-07 13:43:03.272 F  App[8113:7431] [com.apple.WebKit:Process] GPU process (0x1191101e0) took 10.218970 seconds to launch
+2026-12-07 13:43:03.272 A  App[8113:7431] (libsystem_trace.dylib) Activity for state dumps
+2026-12-07 13:43:03.272 Df App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::connectionWillOpen:
+2026-12-07 13:43:03.272 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=10770] ProcessThrottler::didConnectToProcess
+2026-12-07 13:43:03.272 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x119110270 - [PID=10770] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=2)
+2026-12-07 13:43:03.273 Df App[8113:7431] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-07 13:43:03.273 Df App[8113:7431] [com.apple.WebKit:Process] 0x119064100 - NetworkProcessProxy::sendXPCEndpointToProcess(0x1191101e0) state = 1 has connection = 1 XPC endpoint message = 0x600003e18e00
+2026-12-07 13:43:03.274 Df App[8113:7874] [com.apple.WebKit:ProcessSuspension] 0x119180180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=10770
+2026-12-07 13:43:03.274 Sd App[8113:0] (EB73264B-09AE-3310-B642-B0B5D9390089) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-07 13:43:03.276 A  App[8113:7cf5] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-07 13:43:03.285 Df App[8113:7874] [com.apple.WebKit:ProcessSuspension] 0x119180180 - ProcessAssertion() Successfully granted capability
+2026-12-07 13:43:03.305 Df App[8113:7431] [com.apple.WebKit:ProcessSuspension] 0x1190c40c0 - [PID=10770, throttler=0x119110270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-07 13:43:04.176 Df App[8113:7431] [com.apple.WebKit:Process] 0x1191101e0 - GPUProcessProxy::didCreateContextForVisibilityPropagation: webPageProxyID: 7, pagePID: 8, contextID: 3
+2026-12-07 13:43:04.176 Df App[8113:7431] [com.apple.WebKit:Process] Created visibility propagation interaction <_UIVisibilityPropagationInteraction: 0x6000026160a0> for process with PID=10770
+2026-12-07 13:43:04.178 Df App[8113:74d9] [com.apple.WebKit:Process] WebContent[8127] 0x119566760 - GPUProcessConnection::didInitialize
+2026-12-07 13:43:04.179 Df App[8113:74d9] [com.apple.WebKit:PerformanceLogging] WebContent[8127]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.3% CPU after the page load.
+2026-12-07 13:43:06.145 Df App[8113:7431] [com.apple.WebKit:ViewState] 0x10a808c00 (pageProxyID=7) -[WKWebView _didCommitLayerTree:] - finally received commit 13.09s after visible content rect update request; transactionID 9
+2026-12-07 13:43:56.037 Df App[8113:7431] [com.apple.runningboard:process] Hit the server for a process handle 369583f00001fb1 that resolved to: [app<py.com.pasalo.app((null))>:8113]
+2026-12-07 13:43:56.038 Df App[8113:7431] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:py.com.pasalo.app-default  persistentID: EAFF142C-C2A6-47EF-B53E-1EE7CDF023ED
+2026-12-07 13:43:56.038 Df App[8113:7431] [com.apple.UIKit:InterfaceStyle] Scene did update interface style to 2, <UIWindowScene: 0x108d0c200> (EAFF142C-C2A6-47EF-B53E-1EE7CDF023ED)
+2026-12-07 13:43:56.135 Df App[8113:7431] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 2, <UIWindowScene: 0x108d0c200> (EAFF142C-C2A6-47EF-B53E-1EE7CDF023ED)
+2026-12-07 13:43:56.141 Df App[8113:7431] [com.apple.UIKit:InterfaceStyle] Push traits update to screen for new style 2, <UIWindowScene: 0x108d0c200> (EAFF142C-C2A6-47EF-B53E-1EE7CDF023ED)
+2026-12-07 13:43:57.216 Df App[8113:7431] [com.apple.UIKit:EventEnvironment] Enqueuing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x10944c940>; contextId: 0x59B115F7
+2026-12-07 13:43:57.219 Df App[8113:7431] [com.apple.UIKit:EventEnvironment] Performing clear events of window: <_UIWindowSceneUserInterfaceStyleAnimationSnapshotWindow: 0x10944c940>; contextId: 0x0
+2026-12-07 13:44:35.509 Df App[8113:a1a2] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-07 13:44:35.509 Df App[8113:a1a2] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
