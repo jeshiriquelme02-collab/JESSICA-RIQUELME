@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ImagePlus, Repeat, Star, X } from 'lucide-react';
+import { ImagePlus, Lightbulb, Repeat, Star, X } from 'lucide-react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { formatNumber } from '../format.js';
@@ -15,6 +15,9 @@ const QUICK_PRICES = [30000, 50000, 80000, 100000, 150000, 200000, 300000, 50000
 
 const composeTitle = (kind, brand, size) =>
   [kind, brand.trim(), size && `talle ${size.replace(/^(Pantalón|Calzado) /, '')}`].filter(Boolean).join(' ').slice(0, 80);
+
+// Categorías de ropa y calzado: se muestra el consejo para sacar buenas fotos
+const WEAR_CATEGORIES = new Set(['mujer', 'hombre', 'ninos', 'calzados', 'accesorios']);
 
 const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp'];
 // Las fotos se achican antes de subir, así que se aceptan originales grandes del celular
@@ -194,6 +197,19 @@ export default function Sell() {
               </button>
             )}
           </div>
+          {(!form.category || WEAR_CATEGORIES.has(form.category)) && (
+            <div className="photo-tip">
+              <Lightbulb size={18} />
+              <div>
+                <strong>Para que se venda más rápido</strong>
+                <ul>
+                  <li>Ponelo sobre una superficie lisa y clara: sábana blanca, pared o piso limpio.</li>
+                  <li>Luz de día, sin sombras fuertes y sin otras cosas alrededor.</li>
+                  <li>Una foto de frente, una de la etiqueta o marca y una de algún detalle.</li>
+                </ul>
+              </div>
+            </div>
+          )}
           <input
             ref={fileInput}
             type="file"

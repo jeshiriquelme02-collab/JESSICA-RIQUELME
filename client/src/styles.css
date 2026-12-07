@@ -2785,3 +2785,29 @@ textarea {
 .chip-group small {
   font-weight: 500;
 }
+
+/* Consejo para sacar buenas fotos */
+.photo-tip {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.photo-tip > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand-ink);
+}
+
+.photo-tip ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--ink-2);
+}
