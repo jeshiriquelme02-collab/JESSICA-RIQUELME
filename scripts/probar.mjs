@@ -115,6 +115,8 @@ async function main() {
   // --- seguridad
   const anon = await visitor('POST', '/api/items/1/favorite');
   check('Sin cuenta no se puede modificar nada', anon.status === 401);
+  const csp = (await fetch(`${BASE}/`)).headers.get('content-security-policy') ?? '';
+  check('La vista previa de la foto elegida no la bloquea la política de seguridad (img-src con blob:)', /img-src[^;]*blob:/.test(csp), csp.match(/img-src[^;]*/)?.[0]);
   const badLogin = await visitor('POST', '/api/auth/login', { json: { email: 'lorena@demo.test', password: 'incorrecta' } });
   check('Una contraseña incorrecta no entra', badLogin.status === 401);
   const foreign = await visitor('POST', '/api/auth/login', { json: { email: 'lorena@demo.test', password }, origin: 'https://otro-sitio.example' });

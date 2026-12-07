@@ -284,7 +284,8 @@ app.use(
         // El script de Google inyecta etiquetas <style>: sin 'unsafe-inline' el botón se rompe.
         // Solo afecta a estilos; los scripts siguen limitados al sitio y a Google.
         styleSrc: ["'self'", "'unsafe-inline'", `${GOOGLE_GSI}style`],
-        imgSrc: ["'self'", 'data:'],
+        // blob: es la vista previa de la foto que se acaba de elegir (la crea la propia página en el celular)
+        imgSrc: ["'self'", 'data:', 'blob:'],
         fontSrc: ["'self'"],
         connectSrc: ["'self'", GOOGLE_GSI],
         frameSrc: [GOOGLE_GSI],
