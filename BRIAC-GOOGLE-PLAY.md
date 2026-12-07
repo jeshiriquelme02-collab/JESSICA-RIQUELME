@@ -33,9 +33,9 @@ Section **Artifacts** (il faut être connecté à GitHub, n'importe quel compte)
 | `PasalO-android-google-play` | `app-release.aab` + `app-release.apk` (signés) | **Le `.aab` est le fichier à envoyer sur Play Console** ; l'`.apk` sert à installer directement sur un téléphone |
 | `PasalO-android-prueba` | `app-debug.apk` | Build de test, signature debug, pas pour le store |
 
-Version actuelle : `versionCode 9`, `versionName "1.8"` (`client/android/app/build.gradle`). Si une version
-précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.8 ; si la 1.7 est déjà en test
-interne, la 1.8 s'ajoute comme mise à jour.
+Version actuelle : `versionCode 10`, `versionName "1.9"` (`client/android/app/build.gradle`). Si une version
+précédente n'a pas encore été envoyée sur Play Console, envoyer directement la 1.9 ; si la 1.8 est déjà en test
+interne, la 1.9 s'ajoute comme mise à jour. La 1.9 apporte : modifier une annonce (texte et photos), formulaire de vente avec boutons (catégorie, état, marque, taille, prix), tailles et marques prédéfinies, nouvelle catégorie « Vehículos » et conseils pour les photos. Aucun texte de la fiche Play ne change.
 
 Nouveautés depuis la 1.0 : mise en page corrigée sur téléphone (plus de débordement horizontal, barre du bas
 toujours visible), bouton Retour d'Android géré, position de défilement conservée, chargement continu des
