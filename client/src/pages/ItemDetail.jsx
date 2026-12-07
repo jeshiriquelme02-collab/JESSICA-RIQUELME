@@ -107,8 +107,8 @@ export default function ItemDetail() {
 
   const details = [
     ['Marca', item.brand],
-    ['Talle', item.size],
-    ['Estado', labelOf(meta?.conditions, item.condition)],
+    [meta?.sizeLabels?.[item.category] ?? 'Talle', item.size],
+    ['Estado', labelOf(meta?.conditionsByCategory?.[item.category] ?? meta?.conditions, item.condition)],
     ['Categoría', labelOf(meta?.categories, item.category)],
   ].filter(([, v]) => v);
 

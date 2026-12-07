@@ -200,6 +200,7 @@ async function main() {
   const afterRemove = (await visitor('GET', `/api/items/${id}`)).body;
   check('El dueño puede quitar una foto', removed.status === 200 && afterRemove.photos.length === 1 && afterRemove.photoIds[0] === photoId, `respondió ${removed.status}`);
   check('Al quitar una foto se borra su archivo', fs.readdirSync(env.PHOTOS_DIR).filter((f) => f.endsWith('.webp') && !f.endsWith('.t.webp')).length === 1);
+  check('Existe la categoría Vehículos con año, marcas y estados propios', meta.body.categories.some((c) => c.id === 'vehiculos') && meta.body.sizeGroupsByCategory?.vehiculos?.length > 0 && meta.body.topBrands?.vehiculos?.includes('Toyota') && meta.body.conditionsByCategory?.vehiculos?.length > 0);
   check('La lista de talles y marcas viene en /api/meta', meta.body.brands?.includes('Shein') && meta.body.sizeGroups?.length > 0 && meta.body.sizeGroupsByCategory?.mujer?.length > 0);
 
   // --- favoritos

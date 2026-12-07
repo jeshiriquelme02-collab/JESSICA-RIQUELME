@@ -12,9 +12,10 @@ import SizeField from '../components/SizeField.jsx';
 
 // Precios de atajo (guaraníes) para no tener que tipear
 const QUICK_PRICES = [30000, 50000, 80000, 100000, 150000, 200000, 300000, 500000];
+const QUICK_PRICES_BY_CATEGORY = { vehiculos: [20000000, 40000000, 60000000, 80000000, 100000000, 150000000, 200000000, 300000000] };
 
-const composeTitle = (kind, brand, size) =>
-  [kind, brand.trim(), size && `talle ${size.replace(/^(Pantalón|Calzado) /, '')}`].filter(Boolean).join(' ').slice(0, 80);
+const composeTitle = (kind, brand, size, category) =>
+  [kind, brand.trim(), size && (category === 'vehiculos' ? size : `talle ${size.replace(/^(Pantalón|Calzado) /, '')}`)].filter(Boolean).join(' ').slice(0, 80);
 
 // Categorías de ropa y calzado: se muestra el consejo para sacar buenas fotos
 const WEAR_CATEGORIES = new Set(['mujer', 'hombre', 'ninos', 'calzados', 'accesorios']);
@@ -83,7 +84,7 @@ export default function Sell() {
   // Cambia campos y, si el título se arma solo, lo vuelve a armar
   const update = (patch, nextKind = kind) => {
     const next = { ...form, ...patch };
-    if (titleAuto && nextKind) next.title = composeTitle(nextKind, next.brand, next.size);
+    if (titleAuto && nextKind) next.title = composeTitle(nextKind, next.brand, next.size, next.category);
     setForm(next);
   };
   const setCategory = (category) => {
@@ -96,7 +97,7 @@ export default function Sell() {
     setKind(k);
     if (k) {
       setTitleAuto(true);
-      setForm({ ...form, title: composeTitle(k, form.brand, form.size) });
+      setForm({ ...form, title: composeTitle(k, form.brand, form.size, form.category) });
     }
   };
   const addPhrase = (phrase) => {
@@ -197,6 +198,19 @@ export default function Sell() {
               </button>
             )}
           </div>
+          {form.category === 'vehiculos' && (
+            <div className="photo-tip">
+              <Lightbulb size={18} />
+              <div>
+                <strong>Fotos que generan confianza</strong>
+                <ul>
+                  <li>Frente, costado y atrás, con el vehículo limpio y a la luz del día.</li>
+                  <li>Adentro: tablero (que se vea el kilometraje), asientos y baúl.</li>
+                  <li>Mostrá cualquier detalle o rayón: genera confianza y evita pérdidas de tiempo.</li>
+                </ul>
+              </div>
+            </div>
+          )}
           {(!form.category || WEAR_CATEGORIES.has(form.category)) && (
             <div className="photo-tip">
               <Lightbulb size={18} />
@@ -243,7 +257,7 @@ export default function Sell() {
           <section className="form-section">
             <div className="field">
               <span>Estado</span>
-              <Chips label="Estado" options={(meta?.conditions ?? []).map((c) => ({ value: c.id, label: c.label }))} value={form.condition} onChange={(condition) => setForm({ ...form, condition })} />
+              <Chips label="Estado" options={(meta?.conditionsByCategory?.[form.category] ?? meta?.conditions ?? []).map((c) => ({ value: c.id, label: c.label }))} value={form.condition} onChange={(condition) => setForm({ ...form, condition })} />
             </div>
             <BrandField meta={meta} category={form.category} value={form.brand} onChange={(brand) => update({ brand })} />
             <SizeField meta={meta} category={form.category} value={form.size} onChange={(size) => update({ size })} />
@@ -268,13 +282,13 @@ export default function Sell() {
           <div className="field">
             <label htmlFor="desc">Descripción <em className="muted">(opcional)</em></label>
             <div className="chips">
-              {(meta?.descriptionPhrases ?? []).map((p) => (
+              {(meta?.descriptionPhrasesByCategory?.[form.category] ?? meta?.descriptionPhrases ?? []).map((p) => (
                 <button key={p} type="button" className={`chip chip-add ${form.description.includes(p) ? 'is-active' : ''}`} onClick={() => addPhrase(p)}>
                   + {p.replace(/\.$/, '')}
                 </button>
               ))}
             </div>
-            <textarea id="desc" value={form.description} onChange={set('description')} rows={4} maxLength={2000} placeholder="Tocá las frases de arriba o escribí lo que quieras: el estado, las medidas, cómo lo entregás." />
+            <textarea id="desc" value={form.description} onChange={set('description')} rows={4} maxLength={2000} placeholder={form.category === 'vehiculos' ? 'Escribí el kilometraje, el motor, el combustible y lo que quieras contar. Tocá las frases de arriba para sumarlas.' : 'Tocá las frases de arriba o escribí lo que quieras: el estado, las medidas, cómo lo entregás.'} />
           </div>
         </section>
 
@@ -283,7 +297,7 @@ export default function Sell() {
             <span>Precio</span>
             <Chips
               label="Precios rápidos"
-              options={QUICK_PRICES.map((p) => ({ value: String(p), label: formatNumber(p) }))}
+              options={(QUICK_PRICES_BY_CATEGORY[form.category] ?? QUICK_PRICES).map((p) => ({ value: String(p), label: formatNumber(p) }))}
               value={form.price}
               onChange={(price) => setForm({ ...form, price })}
             />

@@ -10,6 +10,7 @@ export const CATEGORIES = [
   { id: 'hogar', label: 'Hogar', icon: '🛋️' },
   { id: 'deportes', label: 'Deportes', icon: '⚽' },
   { id: 'libros', label: 'Libros y juegos', icon: '📚' },
+  { id: 'vehiculos', label: 'Vehículos', icon: '🚗' },
   { id: 'otros', label: 'Otros', icon: '📦' },
 ];
 
@@ -65,6 +66,7 @@ export const SIZE_GROUPS = [
   { id: 'pantalon_hombre', label: 'Pantalón / jean (números)', sizes: range(36, 54, 2, 'Pantalón ') },
   { id: 'calzado', label: 'Calzado', sizes: range(34, 47, 1, 'Calzado ') },
   { id: 'ninos_ropa', label: 'Ropa de niños (edad)', sizes: ['0-3 meses', '3-6 meses', '6-9 meses', '9-12 meses', '12-18 meses', '18-24 meses', '2 años', '3 años', '4 años', '5 años', '6 años', '7 años', '8 años', '10 años', '12 años', '14 años', '16 años'] },
+  { id: 'anio', label: 'Año', sizes: [...range(2026, 2010, -1), 'Anterior a 2010'] },
   { id: 'ninos_calzado', label: 'Calzado de niños', sizes: range(16, 33, 1, 'Calzado ') },
 ];
 
@@ -76,6 +78,20 @@ export const SIZE_GROUPS_BY_CATEGORY = {
   calzados: ['calzado', 'ninos_calzado'],
   accesorios: ['letras'],
   deportes: ['letras', 'calzado', 'ninos_ropa'],
+  vehiculos: ['anio'],
+};
+
+// En vehículos el "talle" es el año
+export const SIZE_LABELS = { vehiculos: 'Año' };
+
+// Estados que se ofrecen en vez de la lista general (un auto no es "nuevo con etiqueta")
+export const CONDITIONS_BY_CATEGORY = {
+  vehiculos: [
+    { id: 'nuevo', label: '0 km' },
+    { id: 'muy_bueno', label: 'Muy bueno' },
+    { id: 'bueno', label: 'Bueno' },
+    { id: 'aceptable', label: 'Aceptable' },
+  ],
 };
 
 // Marcas que se ven en Paraguay (ropa, calzado y deportes). Si no está, se escribe a mano.
@@ -89,6 +105,8 @@ export const BRANDS = [
   'Rusty', 'Mormaii', 'Cheeky', 'Mimo & Co', 'Carter\'s', 'OshKosh', 'Chicco', 'Gymboree', 'Cat', 'Timberland',
   'Dr. Martens', 'Crocs', 'The North Face', 'Columbia', 'Champion', 'Hollister', 'American Eagle',
   'Abercrombie & Fitch', 'Michael Kors', 'Coach', 'Tous', 'Pandora', 'Swarovski',
+  'Toyota', 'Nissan', 'Hyundai', 'Kia', 'Honda', 'Suzuki', 'Chevrolet', 'Volkswagen', 'Ford', 'Mitsubishi', 'Mazda',
+  'Renault', 'Fiat', 'Peugeot', 'Jeep', 'BMW', 'Mercedes-Benz', 'Audi', 'Yamaha', 'Kenton', 'Haojue', 'Zanella', 'Bajaj',
 ];
 
 // Ayudas para publicar con pocos toques: qué es el artículo, marcas más comunes por categoría
@@ -102,6 +120,7 @@ export const ITEM_TYPES = {
   electronica: ['Celular', 'Auriculares', 'Tablet', 'Notebook', 'Parlante', 'Cargador', 'Consola', 'Cámara', 'Smartwatch'],
   hogar: ['Sillón', 'Mesa', 'Silla', 'Lámpara', 'Cortinas', 'Vajilla', 'Ventilador', 'Heladera', 'Cuadro', 'Colchón'],
   deportes: ['Pelota', 'Bicicleta', 'Camiseta', 'Zapatillas deportivas', 'Raqueta de pádel', 'Mancuernas', 'Patines', 'Guantes'],
+  vehiculos: ['Auto', 'Camioneta', 'Moto', 'Utilitario', 'Camión', 'Cuatriciclo', 'Repuestos', 'Accesorios para auto'],
   libros: ['Libro', 'Colección de libros', 'Juego de mesa', 'Rompecabezas', 'Videojuego', 'Cómic'],
 };
 
@@ -112,7 +131,15 @@ export const TOP_BRANDS = {
   calzados: ['Nike', 'Adidas', 'Puma', 'Vizzano', 'Havaianas', 'Converse', 'Vans', 'New Balance', 'Skechers', 'Fila', 'Crocs', 'Azaleia'],
   accesorios: ['Michael Kors', 'Guess', 'Coach', 'Pandora', 'Swarovski', 'Tous', 'Shein', 'Zara', 'Nike', 'Adidas'],
   deportes: ['Nike', 'Adidas', 'Puma', 'Umbro', 'Topper', 'Fila', 'Under Armour', 'Kappa', 'Reebok', 'Mizuno'],
+  vehiculos: ['Toyota', 'Nissan', 'Hyundai', 'Kia', 'Honda', 'Suzuki', 'Chevrolet', 'Volkswagen', 'Ford', 'Mitsubishi', 'Mazda', 'Renault', 'Fiat', 'Peugeot', 'Jeep', 'BMW', 'Mercedes-Benz', 'Yamaha', 'Kenton', 'Haojue'],
   electronica: ['Samsung', 'Apple', 'Xiaomi', 'Motorola', 'Sony', 'JBL', 'LG', 'Huawei'],
+};
+
+export const DESCRIPTION_PHRASES_BY_CATEGORY = {
+  vehiculos: [
+    'Papeles al día.', 'Único dueño.', 'Service al día.', 'Nafta.', 'Diésel.', 'Automático.', 'Mecánico.',
+    'Aire acondicionado.', 'Se puede ver y probar.', 'Precio conversable.', 'Escribime y coordinamos.',
+  ],
 };
 
 export const DESCRIPTION_PHRASES = [

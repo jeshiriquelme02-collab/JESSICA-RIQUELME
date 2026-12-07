@@ -12,6 +12,7 @@ export default function SizeField({ meta, category, value, onChange }) {
   const custom = forceCustom || (value !== '' && !listed);
 
   if (!category) return null;
+  const title = meta?.sizeLabels?.[category] ?? 'Talle';
 
   if (groups.length === 0) {
     return (
@@ -24,7 +25,7 @@ export default function SizeField({ meta, category, value, onChange }) {
 
   return (
     <div className="field">
-      <span>Talle <em className="muted">(opcional)</em></span>
+      <span>{title} <em className="muted">(opcional)</em></span>
       {groups.map((g) => (
         <div key={g.id} className="chip-group">
           <small className="muted">{g.label}</small>
@@ -50,11 +51,11 @@ export default function SizeField({ meta, category, value, onChange }) {
             if (!custom) onChange('');
           }}
         >
-          Otro talle…
+          {title === 'Año' ? 'Otro año…' : 'Otro talle…'}
         </button>
       </div>
       {custom && (
-        <input value={value} onChange={(e) => onChange(e.target.value)} maxLength={20} placeholder="Escribí el talle" aria-label="Otro talle" autoFocus />
+        <input value={value} onChange={(e) => onChange(e.target.value)} maxLength={20} placeholder={title === 'Año' ? 'Escribí el año' : 'Escribí el talle'} aria-label={`Otro ${title.toLowerCase()}`} autoFocus />
       )}
     </div>
   );

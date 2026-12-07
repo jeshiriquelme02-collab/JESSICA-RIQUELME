@@ -1,6 +1,7 @@
 import {
   Baby,
   BookOpen,
+  Car,
   Dumbbell,
   Footprints,
   Package,
@@ -21,6 +22,7 @@ export const CATEGORY_ICONS = {
   hogar: Sofa,
   deportes: Dumbbell,
   libros: BookOpen,
+  vehiculos: Car,
   otros: Package,
 };
 
