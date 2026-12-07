@@ -1,0 +1,1 @@
+2026-12-07 13:47:04.101 App[21142:62147] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/69E6732B-2D27-478A-A106-7A547227F082/data/Containers/Data/Application/D879D476-9AC2-4485-9431-C1D237F66628/Library/Cookies/py.com.pasalo.app.binarycookies
